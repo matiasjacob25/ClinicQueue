@@ -1,2 +1,2 @@
-# clinic-app-project
+# Clinic App
 For CSCB07
