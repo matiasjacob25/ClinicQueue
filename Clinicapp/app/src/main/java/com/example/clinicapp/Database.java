@@ -28,7 +28,7 @@ public abstract class Database {
         for(User a: data.values()){
             boolean pass=true;
             for(Filter f: filters){
-                pass&=filters.match(a);
+                pass&=f.match(a);
             }
             if(pass){
                 results.add(a);
