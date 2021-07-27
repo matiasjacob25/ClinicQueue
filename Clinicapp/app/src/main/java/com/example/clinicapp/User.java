@@ -1,12 +1,14 @@
 package com.example.clinicapp;
+import java.io.Serializable;
 import java.lang.Math;
-public class User {
-    static int offset=1;  //to avoid conflict
+public class User implements Serializable {
+    private static int max_set_id=-1;
     int id;
     String username;
     String password;
     public User(String username, String password){
-        id=Math.max(PatientDatabase.maxId(),DoctorDatabase.maxId())+(offset++);  //to be modified later
+        id=Math.max(Math.max(PatientDatabase.maxId(),DoctorDatabase.maxId()), max_set_id)+1;  //to be modified later
+        max_set_id=id;
         this.username=username;
         this.password=password;
     }

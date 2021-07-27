@@ -1,9 +1,15 @@
 package com.example.clinicapp;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.HashMap;
 import java.util.ArrayList;
 import java.lang.Math;
+import java.util.Collections;
+import android.content.Context;
 
-public abstract class Database {
+public abstract class Database implements Storable{
     protected HashMap<Integer, User> data=new HashMap<>();
     protected HashMap<Integer, User> data_removed=new HashMap<>();
     protected void addItem(User user){
@@ -37,14 +43,37 @@ public abstract class Database {
         }
         return results;
     }
-    protected int getMaxId(){
-        int ret=-1;
-        for(int a: data.keySet()){
-            ret=Math.max(ret,a);
+    protected int maxKey(){
+        return Math.max(Collections.max(data.keySet()),Collections.max(data_removed.keySet()));
+    }
+    @Override
+    public void save_data(Context c){
+        try {
+            ArrayList<Object> tmp = new ArrayList<>();
+            tmp.add(data);
+            tmp.add(data_removed);
+            FileOutputStream fos = c.openFileOutput(get_path(), Context.MODE_PRIVATE);
+            ObjectOutputStream oos=new ObjectOutputStream(fos);
+            oos.writeObject(tmp);
+            oos.close();
         }
-        for(int a:data_removed.keySet()){
-            ret=Math.max(ret,a);
+        catch(Exception e){
+          e.printStackTrace();
         }
-        return ret;
+    }
+    @Override
+    public void load_data(Context c){
+        try {
+            ArrayList<Object> tmp;
+            FileInputStream fos = c.openFileInput(get_path());
+            ObjectInputStream oos=new ObjectInputStream(fos);
+            tmp = (ArrayList<Object>)oos.readObject();
+            oos.close();
+            data=(HashMap<Integer, User>)tmp.get(0);
+            data_removed=(HashMap<Integer, User>)tmp.get(1);
+        }
+        catch(Exception e){
+            e.printStackTrace();
+        }
     }
 }
