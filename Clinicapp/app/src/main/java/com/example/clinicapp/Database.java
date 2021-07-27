@@ -3,15 +3,17 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.Serializable;
 import java.util.HashMap;
 import java.util.ArrayList;
 import java.lang.Math;
 import java.util.Collections;
 import android.content.Context;
 
+//Don't forget to call load_data first
 public abstract class Database implements Storable{
-    protected HashMap<Integer, User> data=new HashMap<>();
-    protected HashMap<Integer, User> data_removed=new HashMap<>();
+    protected HashMap<Integer, User> data=null;
+    protected HashMap<Integer, User> data_removed=null;
     protected void addItem(User user){
         data.put(user.id, user);
     }
@@ -28,6 +30,16 @@ public abstract class Database implements Storable{
             data_removed.put(tmp.id,tmp);
             data.remove(id);
         }
+    }
+    //return null if does not exist
+    //!! does not check data_removed
+    User findByUsername(String s){
+        for(User a: data.values()){
+            if(a.username.equals(s)){
+                return a;
+            }
+        }
+        return null;
     }
     //only look at un-removed data
     protected ArrayList<User> findByFilter(Filter[] filters){
@@ -46,6 +58,7 @@ public abstract class Database implements Storable{
     protected int maxKey(){
         return Math.max(Collections.max(data.keySet()),Collections.max(data_removed.keySet()));
     }
+
     @Override
     public void save_data(Context c){
         try {
@@ -63,11 +76,19 @@ public abstract class Database implements Storable{
     }
     @Override
     public void load_data(Context c){
+        FileInputStream fis;
         try {
-            ArrayList<Object> tmp;
-            FileInputStream fos = c.openFileInput(get_path());
+            fis = c.openFileInput(get_path());
+        }
+        catch(Exception e) {
+            //initialize
+            data = new HashMap<>();
+            data_removed=new HashMap<>();
+            return;
+        }
+        try{
             ObjectInputStream oos=new ObjectInputStream(fos);
-            tmp = (ArrayList<Object>)oos.readObject();
+            ArrayList<Object> tmp = (ArrayList<Object>)oos.readObject();
             oos.close();
             data=(HashMap<Integer, User>)tmp.get(0);
             data_removed=(HashMap<Integer, User>)tmp.get(1);
