@@ -1,5 +1,5 @@
 package com.example.clinicapp;
 
 public interface Filter {
-    public boolean Match(Object a);
+    public boolean match(Object a);
 }
