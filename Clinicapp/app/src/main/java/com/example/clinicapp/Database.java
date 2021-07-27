@@ -2,6 +2,7 @@ package com.example.clinicapp;
 import java.util.HashMap;
 import java.util.ArrayList;
 import java.lang.Math;
+
 public abstract class Database {
     protected HashMap<Integer, User> data=new HashMap<>();
     protected HashMap<Integer, User> data_removed=new HashMap<>();

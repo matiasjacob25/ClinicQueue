@@ -21,7 +21,7 @@ public class DoctorDatabase extends Database{
         return instance.getMaxId();
     }
     public static void save_data(){
-
+        //tba
     }
     public static void load_data(){
 

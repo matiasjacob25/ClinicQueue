@@ -5,7 +5,7 @@ public class User {
     String username;
     String password;
     public User(String username, String password){
-        id=Math.max(PatientDatabase.maxId(),DoctorDatabase.maxId())+1;
+        id=Math.max(PatientDatabase.maxId(),DoctorDatabase.maxId())+1;  //to be modified later
         this.username=username;
         this.password=password;
     }
