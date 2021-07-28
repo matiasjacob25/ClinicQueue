@@ -18,12 +18,10 @@ public class DoctorDatabase extends Database{
         return (Doctor)instance.findById(id);
     }
     public static int maxId(){
-        return instance.getMaxId();
+        return instance.maxKey();
     }
-    public static void save_data(){
-        //tba
-    }
-    public static void load_data(){
-
+    @Override
+    public String get_path() {
+        return "DoctorDatabase";
     }
 }

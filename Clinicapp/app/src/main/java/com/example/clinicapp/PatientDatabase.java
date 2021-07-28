@@ -1,3 +1,4 @@
+
 package com.example.clinicapp;
 
 public class PatientDatabase extends Database{
@@ -17,12 +18,10 @@ public class PatientDatabase extends Database{
         return (Patient)instance.findById(id);
     }
     public static int maxId(){
-        return instance.getMaxId();
+        return instance.maxKey();
     }
-    public static void save_data(){
-
-    }
-    public static void load_data(){
-
+    @Override
+    public String get_path(){
+        return "PatientDatabase";
     }
 }
