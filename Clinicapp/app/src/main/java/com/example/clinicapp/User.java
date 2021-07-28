@@ -12,4 +12,8 @@ public class User implements Serializable {
         this.username=username;
         this.password=password;
     }
+    @Override
+    public String toString(){
+        return "<< id: "+id+"username: "+username+"password: "+password+"max_set_id: "+max_set_id+" >>";
+    }
 }

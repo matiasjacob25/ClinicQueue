@@ -56,7 +56,10 @@ public abstract class Database implements Storable{
         return results;
     }
     protected int maxKey(){
-        return Math.max(Collections.max(data.keySet()),Collections.max(data_removed.keySet()));
+        int mx=-1;
+        if(!data.isEmpty())mx=Collections.max(data.keySet());
+        if(!data_removed.isEmpty())mx=Math.max(mx,Collections.max(data_removed.keySet()));
+        return mx;
     }
 
     @Override
@@ -87,7 +90,7 @@ public abstract class Database implements Storable{
             return;
         }
         try{
-            ObjectInputStream oos=new ObjectInputStream(fos);
+            ObjectInputStream oos=new ObjectInputStream(fis);
             ArrayList<Object> tmp = (ArrayList<Object>)oos.readObject();
             oos.close();
             data=(HashMap<Integer, User>)tmp.get(0);
@@ -96,5 +99,17 @@ public abstract class Database implements Storable{
         catch(Exception e){
             e.printStackTrace();
         }
+    }
+    @Override
+    public String toString(){
+        String ret="data: \n";
+        for(User f:data.values()){
+            ret+=f;
+        }
+        ret+=" data_removed: \n";
+        for(User f:data_removed.values()){
+            ret+=f;
+        }
+        return ret;
     }
 }
