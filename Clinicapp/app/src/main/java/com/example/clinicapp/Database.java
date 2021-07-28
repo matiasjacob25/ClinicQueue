@@ -1,14 +1,24 @@
 package com.example.clinicapp;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
+import android.util.Base64;
 import java.util.HashMap;
 import java.util.ArrayList;
 import java.lang.Math;
 import java.util.Collections;
 import android.content.Context;
+import android.util.Log;
+
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 //Don't forget to call load_data first
 public abstract class Database implements Storable{
@@ -61,10 +71,32 @@ public abstract class Database implements Storable{
         if(!data_removed.isEmpty())mx=Math.max(mx,Collections.max(data_removed.keySet()));
         return mx;
     }
-
+    private static String toByteString(Object tcpPacket){
+        ByteArrayOutputStream bs = new ByteArrayOutputStream();
+        try {
+            ObjectOutputStream objStream = new ObjectOutputStream(bs);
+            objStream.writeObject(tcpPacket);
+        }
+        catch(Exception e){
+            Log.i("unexpected error","toByteArray");
+        }
+        return Base64.encodeToString(bs.toByteArray(), Base64.DEFAULT);
+    }
+    private static Object byteToObj(String bytes){
+        try {
+            byte[] b=Base64.decode(bytes,Base64.DEFAULT);
+            ByteArrayInputStream bs = new ByteArrayInputStream(b);
+            ObjectInputStream objStream = new ObjectInputStream(bs);
+            return objStream.readObject();
+        }
+        catch(Exception e){
+            Log.i("unexpected error","byteToObj");
+        }
+        return null;
+    }
     @Override
     public void save_data(Context c){
-        try {
+        /*try {
             ArrayList<Object> tmp = new ArrayList<>();
             tmp.add(data);
             tmp.add(data_removed);
@@ -75,11 +107,40 @@ public abstract class Database implements Storable{
         }
         catch(Exception e){
           e.printStackTrace();
-        }
+        }*/
+        DatabaseReference ref = FirebaseDatabase.getInstance().getReference();
+        ArrayList<Object> tmp = new ArrayList<>();
+        tmp.add(data);
+        tmp.add(data_removed);
+        ref.child(get_path()).child("tmp1").setValue(toByteString(tmp));
     }
     @Override
     public void load_data(Context c){
-        FileInputStream fis;
+        DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child(get_path()).child("tmp1");
+        ref.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot dataSnapshot) {
+                // This method is called once with the initial value and again
+                // whenever data at this location is updated
+                ArrayList<Object> tmp = (ArrayList<Object>)byteToObj(dataSnapshot.getValue(String.class));
+                if(tmp==null){
+                    //initialize
+                    data = new HashMap<>();
+                    data_removed=new HashMap<>();
+                    return;
+                }
+                data=(HashMap<Integer, User>)tmp.get(0);
+                data_removed=(HashMap<Integer, User>)tmp.get(1);
+            }
+
+            @Override
+            public void onCancelled(DatabaseError error) {
+                // Failed to read value
+                //Log.w(TAG, "Failed to read value.", error.toException());
+            }
+        });
+
+        /*FileInputStream fis;
         try {
             fis = c.openFileInput(get_path());
         }
@@ -98,7 +159,7 @@ public abstract class Database implements Storable{
         }
         catch(Exception e){
             e.printStackTrace();
-        }
+        }*/
     }
     @Override
     public String toString(){
