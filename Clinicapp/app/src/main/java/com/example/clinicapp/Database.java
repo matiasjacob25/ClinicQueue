@@ -1,12 +1,11 @@
 package com.example.clinicapp;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.io.Serializable;
 import android.util.Base64;
+
+import java.io.Serializable;
 import java.util.HashMap;
 import java.util.ArrayList;
 import java.lang.Math;
@@ -71,43 +70,32 @@ public abstract class Database implements Storable{
         if(!data_removed.isEmpty())mx=Math.max(mx,Collections.max(data_removed.keySet()));
         return mx;
     }
-    private static String toByteString(Object tcpPacket){
-        ByteArrayOutputStream bs = new ByteArrayOutputStream();
+    private static String toByteString(Serializable tcpPacket){  //convert Object to String
         try {
+            ByteArrayOutputStream bs = new ByteArrayOutputStream();
             ObjectOutputStream objStream = new ObjectOutputStream(bs);
             objStream.writeObject(tcpPacket);
+            return Base64.encodeToString(bs.toByteArray(), Base64.DEFAULT);
         }
         catch(Exception e){
             Log.i("unexpected error","toByteArray");
+            return null;
         }
-        return Base64.encodeToString(bs.toByteArray(), Base64.DEFAULT);
     }
-    private static Object byteToObj(String bytes){
+    private static Serializable toObj(String bytes){  //convert String to Object
         try {
             byte[] b=Base64.decode(bytes,Base64.DEFAULT);
             ByteArrayInputStream bs = new ByteArrayInputStream(b);
             ObjectInputStream objStream = new ObjectInputStream(bs);
-            return objStream.readObject();
+            return (Serializable)objStream.readObject();
         }
         catch(Exception e){
             Log.i("unexpected error","byteToObj");
+            return null;
         }
-        return null;
     }
     @Override
     public void save_data(Context c){
-        /*try {
-            ArrayList<Object> tmp = new ArrayList<>();
-            tmp.add(data);
-            tmp.add(data_removed);
-            FileOutputStream fos = c.openFileOutput(get_path(), Context.MODE_PRIVATE);
-            ObjectOutputStream oos=new ObjectOutputStream(fos);
-            oos.writeObject(tmp);
-            oos.close();
-        }
-        catch(Exception e){
-          e.printStackTrace();
-        }*/
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference();
         ArrayList<Object> tmp = new ArrayList<>();
         tmp.add(data);
@@ -120,11 +108,9 @@ public abstract class Database implements Storable{
         ref.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(DataSnapshot dataSnapshot) {
-                // This method is called once with the initial value and again
-                // whenever data at this location is updated
-                ArrayList<Object> tmp = (ArrayList<Object>)byteToObj(dataSnapshot.getValue(String.class));
+                ArrayList<Object> tmp = (ArrayList<Object>)toObj(dataSnapshot.getValue(String.class));
                 if(tmp==null){
-                    //initialize
+                    Log.i("info","Initialize database");
                     data = new HashMap<>();
                     data_removed=new HashMap<>();
                     return;
@@ -136,40 +122,19 @@ public abstract class Database implements Storable{
             @Override
             public void onCancelled(DatabaseError error) {
                 // Failed to read value
-                //Log.w(TAG, "Failed to read value.", error.toException());
+                Log.i("onCancelled", "Failed to read value.");
             }
         });
-
-        /*FileInputStream fis;
-        try {
-            fis = c.openFileInput(get_path());
-        }
-        catch(Exception e) {
-            //initialize
-            data = new HashMap<>();
-            data_removed=new HashMap<>();
-            return;
-        }
-        try{
-            ObjectInputStream oos=new ObjectInputStream(fis);
-            ArrayList<Object> tmp = (ArrayList<Object>)oos.readObject();
-            oos.close();
-            data=(HashMap<Integer, User>)tmp.get(0);
-            data_removed=(HashMap<Integer, User>)tmp.get(1);
-        }
-        catch(Exception e){
-            e.printStackTrace();
-        }*/
     }
     @Override
-    public String toString(){
-        String ret="data: \n";
+    public String toString(){  //for debugging purpose
+        String ret="data: \n\n";
         for(User f:data.values()){
-            ret+=f;
+            ret+=f+"\n";
         }
-        ret+=" data_removed: \n";
+        ret+="\n data_removed: \n\n";
         for(User f:data_removed.values()){
-            ret+=f;
+            ret+=f+"\n";
         }
         return ret;
     }

@@ -14,6 +14,6 @@ public class User implements Serializable {
     }
     @Override
     public String toString(){
-        return "<< id: "+id+"username: "+username+"password: "+password+"max_set_id: "+max_set_id+" >>";
+        return "<< id: "+id+" username: "+username+" password: "+password+" max_set_id: "+max_set_id+" >>";
     }
 }
