@@ -69,7 +69,7 @@
             android:layout_marginTop="16dp"
             android:layout_marginBottom="48dp"
             android:onClick="openLoginActivity"
-            android:text="Already Have a Doctor Account? Login Here"
+            android:text="Already Have a Patient Account? Login Here"
             android:textColor="@android:color/holo_blue_dark"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
