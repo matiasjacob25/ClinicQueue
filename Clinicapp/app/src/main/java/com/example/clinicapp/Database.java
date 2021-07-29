@@ -26,7 +26,7 @@ public abstract class Database implements Storable, LoginChecker, SignupProcesso
         load_data();
     }
     protected void addItem(User user){
-        data.put(user.id, user);
+        data.put(user.id, user);save_data();
     }
     //return null if does not exist
     protected User findById(int id){
@@ -41,6 +41,7 @@ public abstract class Database implements Storable, LoginChecker, SignupProcesso
             data_removed.put(tmp.id,tmp);
             data.remove(id);
         }
+        save_data();//!!
     }
     //return null if does not exist
     //!! does not check data_removed
