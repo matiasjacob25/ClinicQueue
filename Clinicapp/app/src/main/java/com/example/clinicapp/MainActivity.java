@@ -11,13 +11,8 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        //edited by Koichi
-        //load database from the storage
-        PatientDatabase pd = PatientDatabase.getInstance();
-        pd.load_data(this);
-        DoctorDatabase dd=DoctorDatabase.getInstance();
-        dd.load_data(this);
-        //
+        PatientDatabase.getInstance();
+        DoctorDatabase.getInstance(); //how to get
     }
     //added by Koichi
     //to be deleted later

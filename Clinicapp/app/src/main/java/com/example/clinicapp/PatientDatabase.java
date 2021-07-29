@@ -2,7 +2,9 @@
 package com.example.clinicapp;
 
 public class PatientDatabase extends Database{
+    private boolean data_loaded=false;
     private PatientDatabase(){
+        super();
     }
     private static PatientDatabase instance=new PatientDatabase();
     public static PatientDatabase getInstance(){

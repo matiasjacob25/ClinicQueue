@@ -17,17 +17,17 @@ public class database_test extends AppCompatActivity {
     }
     public void saveDatabase(View view){
         PatientDatabase pd = PatientDatabase.getInstance();
-        pd.save_data(this);
+        pd.save_data();
         DoctorDatabase dd=DoctorDatabase.getInstance();
-        dd.save_data(this);
+        dd.save_data();
         TextView t=(TextView)(findViewById(R.id.database));
         t.setText("Save done!");
     }
     public void loadDatabase(View view){
         PatientDatabase pd = PatientDatabase.getInstance();
-        pd.load_data(this);
+        pd.load_data();
         DoctorDatabase dd=DoctorDatabase.getInstance();
-        dd.load_data(this);
+        dd.load_data();
         TextView t=(TextView)(findViewById(R.id.database));
         t.setText("load done!");
     }
