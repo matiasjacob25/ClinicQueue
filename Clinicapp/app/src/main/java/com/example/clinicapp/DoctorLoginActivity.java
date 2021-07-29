@@ -9,32 +9,13 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
 
-public class DoctorLoginActivity extends AppCompatActivity implements Login {
+public class DoctorLoginActivity extends AppCompatActivity implements Login{
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_doctor_login);
     }
-
-    @Override
-    public boolean validate(String email, String password) {
-        //get doctor database
-
-        // iterate through database or search key
-            /*
-            if (email == x && password == y) {
-                return true;
-            }
-            */
-
-        // for now use admin
-        if (email == "onurozkanapp@gmail.com" && password == "123456") {
-            return true;
-        }
-        return false;
-    }
-
     @Override
     public void login(View view) {
         //validate and log in
@@ -44,9 +25,9 @@ public class DoctorLoginActivity extends AppCompatActivity implements Login {
         EditText passwordEditText = (EditText) findViewById(R.id.editTextTextPassword);
         String passwordInput = passwordEditText.getText().toString();
 
-        boolean correctCredentials = validate(emailInput, passwordInput);
+        User correctCredentials = ((LoginChecker)DoctorDatabase.getInstance()).login(emailInput, passwordInput);
 
-        if (correctCredentials) {
+        if (correctCredentials!=null) {
             //Intent intent = new Intent(this, LoggedInPatientActivity.class);
             //startActivity(intent);
         } else {

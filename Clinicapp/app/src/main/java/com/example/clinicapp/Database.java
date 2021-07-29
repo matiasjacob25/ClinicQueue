@@ -19,7 +19,7 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
-public abstract class Database implements Storable{ private boolean data_loaded=false;
+public abstract class Database implements Storable, LoginChecker, SignupProcessor{ private boolean data_loaded=false;
     protected HashMap<Integer, User> data=new HashMap<Integer, User>();
     protected HashMap<Integer, User> data_removed=new HashMap<Integer, User>();
     Database(){
@@ -136,5 +136,18 @@ public abstract class Database implements Storable{ private boolean data_loaded=
             ret+=f+"\n";
         }
         return ret;
+    }
+    @Override
+    public User login(String username, String password){
+        User a = findByUsername(username);
+        if(a!=null && a.password.equals(password))return a;
+        return null;
+    }
+    @Override
+    public boolean signup(User a){
+        if(a==null)return false;
+        if(findByUsername(a.username)!=null)return false;
+        addItem(a);
+        return true;
     }
 }

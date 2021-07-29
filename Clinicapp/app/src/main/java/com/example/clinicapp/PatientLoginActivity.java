@@ -19,33 +19,6 @@ public class PatientLoginActivity extends AppCompatActivity implements Login {
     }
 
     @Override
-    public boolean validate(String email, String password) {
-        //get patient from the patient database
-        /*
-        if (patient does not exist) {
-            return false;
-        }
-         */
-
-        // ow get the info from the patient
-        //String patientEmail = patient.getEmail();
-        //String patientPassword = patient.getPassword();
-
-        // iterate through database or search key
-            /*
-            if (email == patientEmail && password == patientPassword) {
-                return true;
-            }
-            */
-
-        // for now use admin
-        if (email == "onurozkanapp@gmail.com" && password == "123456") {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
     public void login(View view) {
         //validate and log in
         EditText emailEditText = (EditText) findViewById(R.id.editTextTextEmailAddress);
@@ -54,10 +27,10 @@ public class PatientLoginActivity extends AppCompatActivity implements Login {
         EditText passwordEditText = (EditText) findViewById(R.id.editTextTextPassword);
         String passwordInput = passwordEditText.getText().toString();
 
-        // maybe pass the database?
-        boolean correctCredentials = validate(emailInput, passwordInput);
 
-        if (correctCredentials) {
+        User correctCredentials = ((LoginChecker)PatientDatabase.getInstance()).login(emailInput, passwordInput);
+
+        if (correctCredentials!=null) {
             //Intent intent = new Intent(this, LoggedInPatientActivity.class);
             //startActivity(intent);
         } else {

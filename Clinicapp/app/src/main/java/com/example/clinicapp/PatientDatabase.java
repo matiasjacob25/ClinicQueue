@@ -10,9 +10,6 @@ public class PatientDatabase extends Database{
     public static PatientDatabase getInstance(){
         return instance;
     }
-    public static void registerPatient(Patient a){
-        instance.addItem((User)a);
-    }
     public static void removePatient(int id){
         instance.removeItem(id);
     }
@@ -22,6 +19,7 @@ public class PatientDatabase extends Database{
     public static int maxId(){
         return instance.maxKey();
     }
+    public static Patient findPatientByUsername(String username){return (Patient)instance.findByUsername(username);}
     @Override
     public String get_path(){
         return "PatientDatabase";

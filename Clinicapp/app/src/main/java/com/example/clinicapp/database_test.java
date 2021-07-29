@@ -33,14 +33,19 @@ public class database_test extends AppCompatActivity {
     }
     public void appendDatabase(View view){
         EditText username = (EditText) findViewById(R.id.username);
-        String f = username.getText().toString();
-        String pw="random"+f;
-        Patient us=new Patient(f,pw);
-        Doctor dr=new Doctor("dr."+f,pw);
-        PatientDatabase.registerPatient(us);
-        DoctorDatabase.registerDoctor(dr);
+        EditText password = (EditText) findViewById(R.id.pwpw);
+        String us = username.getText().toString();
+        String pw=password.getText().toString();
+        Patient pa=new Patient(us,pw);
+        Doctor dr=new Doctor(us,pw);
+        boolean ok=PatientDatabase.getInstance().signup(pa)&DoctorDatabase.getInstance().signup(dr);
         TextView t=(TextView)(findViewById(R.id.database));
-        t.setText("append done!");
+        if(ok) {
+            t.setText("signup done!");
+        }
+        else{
+            t.setText("signup failed :(");
+        }
     }
     public void showDatabase(View view){
         TextView t=(TextView)(findViewById(R.id.database));
