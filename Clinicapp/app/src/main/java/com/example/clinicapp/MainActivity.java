@@ -5,19 +5,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 
 public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        //edited by Koichi
-        //load database from the storage
-        PatientDatabase pd = PatientDatabase.getInstance();
-        pd.load_data(this);
-        DoctorDatabase dd=DoctorDatabase.getInstance();
-        dd.load_data(this);
-        //
+        PatientDatabase.getInstance();
+        DoctorDatabase.getInstance(); //how to get
     }
     //added by Koichi
     //to be deleted later
@@ -26,6 +22,18 @@ public class MainActivity extends AppCompatActivity {
         startActivity(intent);
     }
     ///
+    //added by Onur
+    //OpenActivity interface?
+    public void openPatientLogin(View view) {
+        Intent intent = new Intent(this, PatientLoginActivity.class);
+        Button patientButton = (Button) findViewById(R.id.buttonPatient);
+        startActivity(intent);
+    }
 
+    public void openDoctorLogin(View view) {
+        Intent intent = new Intent(this, DoctorLoginActivity.class);
+        Button patientButton = (Button) findViewById(R.id.buttonDoctor);
+        startActivity(intent);
+    }
 
 }

@@ -9,7 +9,23 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.ClinicApp">
-        <activity android:name=".database_test"></activity>
+        <activity
+            android:name=".PatientSignupActivity"
+            android:label="@string/title_activity_patient_signup"
+            android:theme="@style/Theme.ClinicApp.NoActionBar"></activity>
+        <activity
+            android:name=".PatientLoginActivity"
+            android:label="@string/title_activity_patient_login"
+            android:theme="@style/Theme.ClinicApp.NoActionBar" />
+        <activity
+            android:name=".DoctorSignupActivity"
+            android:label="@string/title_activity_doctor_signup"
+            android:theme="@style/Theme.ClinicApp.NoActionBar" />
+        <activity
+            android:name=".DoctorLoginActivity"
+            android:label="@string/title_activity_doctor_login"
+            android:theme="@style/Theme.ClinicApp.NoActionBar" />
+        <activity android:name=".database_test" />
         <activity android:name=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
