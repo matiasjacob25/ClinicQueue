@@ -57,7 +57,7 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
         String fullName = fullNameEditText.getText().toString();
 
         EditText emailEditText = (EditText) findViewById(R.id.editTextTextEmailAddress);
-        String email = emailEditText.getText().toString();
+        String username = emailEditText.getText().toString();
 
         EditText passwordEditText = (EditText) findViewById(R.id.editTextTextPassword);
         String password = passwordEditText.getText().toString();
@@ -65,12 +65,17 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
         // have the gender
         String gender = getGender(view);
 
-        // Patient newPatient = new Patient();
+        Patient newPatient = new Patient(username, password);
+        boolean success = PatientDatabase.getInstance().signup(newPatient);
+        if(success){
+            //pass the new Patient to the database
+            Button patientButton = (Button) findViewById(R.id.buttonSignup);
+            startActivity(intent);
+        }
+        else{
+            //when signup is failed
 
-        //pass the new Patient to the database
-
-        Button patientButton = (Button) findViewById(R.id.buttonSignup);
-        startActivity(intent);
+        }
     }
 
     @Override
