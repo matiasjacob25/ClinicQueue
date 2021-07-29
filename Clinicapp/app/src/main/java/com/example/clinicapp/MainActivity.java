@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 
 public class MainActivity extends AppCompatActivity {
     @Override
@@ -21,6 +22,18 @@ public class MainActivity extends AppCompatActivity {
         startActivity(intent);
     }
     ///
+    //added by Onur
+    //OpenActivity interface?
+    public void openPatientLogin(View view) {
+        Intent intent = new Intent(this, PatientLoginActivity.class);
+        Button patientButton = (Button) findViewById(R.id.buttonPatient);
+        startActivity(intent);
+    }
 
+    public void openDoctorLogin(View view) {
+        Intent intent = new Intent(this, DoctorLoginActivity.class);
+        Button patientButton = (Button) findViewById(R.id.buttonDoctor);
+        startActivity(intent);
+    }
 
 }
