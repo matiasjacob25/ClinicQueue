@@ -19,10 +19,12 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
-//Don't forget to call load_data first
-public abstract class Database implements Storable{
-    protected HashMap<Integer, User> data=null;
-    protected HashMap<Integer, User> data_removed=null;
+public abstract class Database implements Storable{ private boolean data_loaded=false;
+    protected HashMap<Integer, User> data=new HashMap<Integer, User>();
+    protected HashMap<Integer, User> data_removed=new HashMap<Integer, User>();
+    Database(){
+        load_data();
+    }
     protected void addItem(User user){
         data.put(user.id, user);
     }
@@ -95,7 +97,7 @@ public abstract class Database implements Storable{
         }
     }
     @Override
-    public void save_data(Context c){
+    public void save_data(){
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference();
         ArrayList<Object> tmp = new ArrayList<>();
         tmp.add(data);
@@ -103,22 +105,19 @@ public abstract class Database implements Storable{
         ref.child(get_path()).child("tmp1").setValue(toByteString(tmp));
     }
     @Override
-    public void load_data(Context c){
+    public void load_data(){
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child(get_path()).child("tmp1");
         ref.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(DataSnapshot dataSnapshot) {
                 ArrayList<Object> tmp = (ArrayList<Object>)toObj(dataSnapshot.getValue(String.class));
                 if(tmp==null){
-                    Log.i("info","Initialize database");
-                    data = new HashMap<>();
-                    data_removed=new HashMap<>();
+                    Log.i("info","No database");
                     return;
                 }
                 data=(HashMap<Integer, User>)tmp.get(0);
                 data_removed=(HashMap<Integer, User>)tmp.get(1);
             }
-
             @Override
             public void onCancelled(DatabaseError error) {
                 // Failed to read value
