@@ -63,7 +63,7 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
         String password = passwordEditText.getText().toString();
 
         // have the gender
-        String gender = getGender(view);
+        //String gender = getGender(view);
 
         Patient newPatient = new Patient(username, password);
         boolean success = PatientDatabase.getInstance().signup(newPatient);
