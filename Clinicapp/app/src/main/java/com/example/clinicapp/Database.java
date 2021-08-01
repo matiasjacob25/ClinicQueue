@@ -68,7 +68,7 @@ public abstract class Database implements Storable, LoginChecker, SignupProcesso
         }
         return results;
     }
-    protected Set<Integer> listId(){
+    public Set<Integer> listId(){
         return data.keySet();
     }
     protected int maxKey(){
