@@ -10,7 +10,8 @@ import java.util.HashMap;
 import java.util.ArrayList;
 import java.lang.Math;
 import java.util.Collections;
-import android.content.Context;
+import java.util.Set;
+
 import android.util.Log;
 
 import com.google.firebase.database.DataSnapshot;
@@ -66,6 +67,9 @@ public abstract class Database implements Storable, LoginChecker, SignupProcesso
             }
         }
         return results;
+    }
+    protected Set<Integer> listId(){
+        return data.keySet();
     }
     protected int maxKey(){
         int mx=-1;
@@ -151,4 +155,5 @@ public abstract class Database implements Storable, LoginChecker, SignupProcesso
         addItem(a);
         return true;
     }
+
 }
