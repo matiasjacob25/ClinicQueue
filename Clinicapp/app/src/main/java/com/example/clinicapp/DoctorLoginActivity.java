@@ -30,8 +30,8 @@ public class DoctorLoginActivity extends AppCompatActivity implements Login{
 
         // if the entered username and password are correct log in as Doctor ow show error msg
         if (correctCredentials != null) {
-            //Intent intent = new Intent(this, LoggedInDoctorActivity.class);
-            //startActivity(intent);
+            Intent intent = new Intent(this, LoggedInDoctorActivity.class);
+            startActivity(intent);
         } else {
             Context context = getApplicationContext();
             CharSequence m = "Wrong email or password Please try again";
