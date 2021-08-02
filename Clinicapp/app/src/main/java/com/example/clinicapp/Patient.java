@@ -1,5 +1,7 @@
 package com.example.clinicapp;
 
+import java.util.Date;
+
 public class Patient extends User {
     private String name;
     private int age;
@@ -15,5 +17,21 @@ public class Patient extends User {
         this.age = age;
         this.birthday = birthday;
         this.gender = gender;
+    }
+
+    public String get_patient_name() {
+        return name;
+    }
+
+    public int get_patient_age() {
+        return age;
+    }
+
+    public Date get_patient_bday() {
+        return birthday;
+    }
+
+    public Gender get_patient_gender() {
+        return gender;
     }
 }
