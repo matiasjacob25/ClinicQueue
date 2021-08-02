@@ -2,14 +2,20 @@ package com.example.clinicapp;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
+import android.widget.TableLayout;
+import android.widget.TableRow;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 
 public class PatientBookAppointmentActivity extends AppCompatActivity {
 
@@ -47,5 +53,31 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
             public void onNothingSelected(AdapterView <?> parent) {
             }
         });
+
+        // get every doctor's id
+        Set<Integer> ids = DoctorDatabase.getInstance().listId();
+
+        // find the table layout
+        TableLayout layout = (TableLayout) findViewById(R.id.doctorList);
+
+        // maybe we want to list alphabetically??
+        for (int i : ids) {
+            // create a table row
+            TableRow tableRow = new TableRow(PatientBookAppointmentActivity.this);
+            // get the current doctor and set the name
+            Doctor curDoctor = DoctorDatabase.findDoctorById(i);
+            String curName = curDoctor.username;
+            // create a new TextView and set the text as the name of the current doctor
+            TextView textView = new TextView(PatientBookAppointmentActivity.this);
+            textView.setText(curName);
+            // add styling
+            textView.setPadding(10,10,10,10);
+            textView.setTextColor(Color.parseColor("#333333"));
+            //textView.setOnClickListener();
+            // add the TextView to the row
+            tableRow.addView(textView);
+            // then add the row to the layout
+            layout.addView(tableRow);
+        }
     }
 }
