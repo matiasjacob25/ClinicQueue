@@ -70,7 +70,7 @@ public class DoctorSignupActivity extends AppCompatActivity implements SignUp {
         String gender = getGender(view);
 
         // create the new Patient
-        Doctor newDoctor = new Doctor(username, password);
+        Doctor newDoctor = new Doctor(username, password, username+"bc");
 
         // check if the user can sign up
         boolean checkAndAddDoctor = ((SignupProcessor) DoctorDatabase.getInstance()).signup(newDoctor);

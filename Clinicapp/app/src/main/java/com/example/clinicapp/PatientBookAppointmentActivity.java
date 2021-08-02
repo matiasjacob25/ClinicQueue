@@ -15,6 +15,7 @@ import android.widget.Toast;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class PatientBookAppointmentActivity extends AppCompatActivity {
@@ -55,7 +56,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
         });
 
         // get every doctor's id
-        Set<Integer> ids = DoctorDatabase.getInstance().listId();
+        List<Integer> ids = DoctorDatabase.getInstance().findByFilter(null);
 
         // find the table layout
         TableLayout layout = (TableLayout) findViewById(R.id.doctorList);

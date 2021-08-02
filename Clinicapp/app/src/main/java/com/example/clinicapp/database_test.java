@@ -36,8 +36,8 @@ public class database_test extends AppCompatActivity {
         EditText password = (EditText) findViewById(R.id.pwpw);
         String us = username.getText().toString();
         String pw=password.getText().toString();
-        Patient pa=new Patient(us,pw);
-        Doctor dr=new Doctor(us,pw);
+        Patient pa=new Patient(us,pw, "aaa");
+        Doctor dr=new Doctor(us,pw, "abc");
         boolean ok=PatientDatabase.getInstance().signup(pa)&DoctorDatabase.getInstance().signup(dr);
         TextView t=(TextView)(findViewById(R.id.database));
         if(ok) {

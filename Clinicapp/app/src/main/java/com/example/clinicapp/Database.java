@@ -10,7 +10,10 @@ import java.util.HashMap;
 import java.util.ArrayList;
 import java.lang.Math;
 import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
+import java.util.ArrayList;
 
 import android.util.Log;
 
@@ -55,21 +58,23 @@ public abstract class Database implements Storable, LoginChecker, SignupProcesso
         return null;
     }
     //only look at un-removed data
-    protected ArrayList<User> findByFilter(Filter[] filters){
-        ArrayList<User> results=new ArrayList<User>();
-        for(User a: data.values()){
-            boolean pass=true;
-            for(Filter f: filters){
-                pass&=f.match(a);
+    //it will return ids in alphabetical order of name
+    //findByFilter(null): return list of all ids
+    protected List<Integer> findByFilter(Filter[] filters){
+        ArrayList<Integer> results=new ArrayList<Integer>();
+        for(User a: data.values()) {
+            boolean pass = true;
+            if (filters != null) {
+                for (Filter f : filters) {
+                    pass &= f.match(a);
+                }
             }
-            if(pass){
-                results.add(a);
+            if (pass) {
+                results.add(a.id);
             }
         }
+        Collections.sort(results);
         return results;
-    }
-    public Set<Integer> listId(){
-        return data.keySet();
     }
     protected int maxKey(){
         int mx=-1;

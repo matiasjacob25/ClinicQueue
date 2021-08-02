@@ -66,7 +66,7 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
         //String gender = getGender(view);
 
         // create the new Patient
-        Patient newPatient = new Patient(username, password);
+        Patient newPatient = new Patient(username, password, username+"name");
 
         // check if the user can sign up
         boolean checkAndAddPatient = ((SignupProcessor) PatientDatabase.getInstance()).signup(newPatient);
