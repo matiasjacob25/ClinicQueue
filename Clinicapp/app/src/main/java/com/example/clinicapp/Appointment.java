@@ -11,7 +11,7 @@ public class Appointment extends Id implements Serializable {
         super();
         this.patient=patient_id;
         this.doctor=doctor_id;
-        this.startTime=start;
+        this.startTime=startTime;
         this.endTime=endTime;
     }
     public Patient getPatient(){
