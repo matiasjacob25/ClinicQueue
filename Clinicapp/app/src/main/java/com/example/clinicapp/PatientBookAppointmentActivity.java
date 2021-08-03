@@ -58,6 +58,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
         // get every doctor's id alphabetically
         List<Integer> ids = DoctorDatabase.getInstance().findByFilter(null);
 
+
         // find the table layout
         TableLayout layout = (TableLayout) findViewById(R.id.doctorList);
 

@@ -64,7 +64,7 @@ public class database_test extends AppCompatActivity {
         EditText pid=(EditText)findViewById(R.id.Pid);
         EditText did=(EditText)findViewById(R.id.Did);
         EditText hour=(EditText)findViewById(R.id.Hour);
-        AccountManager.make_appointment(Integer.parseInt(pid.getText().toString()),Integer.parseInt(did.getText().toString()),new Date(2021,8,17,Integer.parseInt(hour.getText().toString()),0));
+        AccountManager.make_appointment(Integer.parseInt(pid.getText().toString()),Integer.parseInt(did.getText().toString()),new Date(2021,8,3,13,Integer.parseInt(hour.getText().toString())));
         TextView tt=(TextView)(findViewById(R.id.database));
         tt.setText("Appointment Done!");
     }

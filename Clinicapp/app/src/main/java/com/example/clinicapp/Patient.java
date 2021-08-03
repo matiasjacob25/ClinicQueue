@@ -42,6 +42,7 @@ public class Patient extends User implements Appointable<PatientAppointmentServi
     public void fillSchedule(PatientAppointmentService a){
         //I only added basic stuffs so modify it later
         boolean success=Appointments.add_appointment(a);
+        //if success==false, raise error
     }
     //will be called from Schedule class
     @Override
