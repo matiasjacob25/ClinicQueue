@@ -27,10 +27,10 @@ public abstract class Database implements Storable, LoginChecker, SignupProcesso
     protected HashMap<Integer, User> data=new HashMap<Integer, User>();
     protected HashMap<Integer, User> data_removed=new HashMap<Integer, User>();
     Database(){
-        load_data();
     }
     protected void addItem(User user){
-        data.put(user.id, user);save_data();
+        data.put(user.id, user);
+        DataSaver.save(this);
     }
     //return null if does not exist
     protected User findById(int id){
@@ -45,7 +45,7 @@ public abstract class Database implements Storable, LoginChecker, SignupProcesso
             data_removed.put(tmp.id,tmp);
             data.remove(id);
         }
-        save_data();//!!
+        DataSaver.save(this);
     }
     //return null if does not exist
     //!! does not check data_removed
@@ -82,58 +82,23 @@ public abstract class Database implements Storable, LoginChecker, SignupProcesso
         if(!data_removed.isEmpty())mx=Math.max(mx,Collections.max(data_removed.keySet()));
         return mx;
     }
-    private static String toByteString(Serializable tcpPacket){  //convert Object to String
-        try {
-            ByteArrayOutputStream bs = new ByteArrayOutputStream();
-            ObjectOutputStream objStream = new ObjectOutputStream(bs);
-            objStream.writeObject(tcpPacket);
-            return Base64.encodeToString(bs.toByteArray(), Base64.DEFAULT);
-        }
-        catch(Exception e){
-            Log.i("unexpected error","toByteArray");
-            return null;
-        }
-    }
-    private static Serializable toObj(String bytes){  //convert String to Object
-        try {
-            byte[] b=Base64.decode(bytes,Base64.DEFAULT);
-            ByteArrayInputStream bs = new ByteArrayInputStream(b);
-            ObjectInputStream objStream = new ObjectInputStream(bs);
-            return (Serializable)objStream.readObject();
-        }
-        catch(Exception e){
-            Log.i("unexpected error","byteToObj");
-            return null;
-        }
-    }
+
     @Override
-    public void save_data(){
-        DatabaseReference ref = FirebaseDatabase.getInstance().getReference();
+    public Serializable get_my_copy(){
         ArrayList<Object> tmp = new ArrayList<>();
         tmp.add(data);
         tmp.add(data_removed);
-        ref.child(get_path()).child("tmp1").setValue(toByteString(tmp));
+        return tmp;
     }
     @Override
-    public void load_data(){
-        DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child(get_path()).child("tmp1");
-        ref.addValueEventListener(new ValueEventListener() {
-            @Override
-            public void onDataChange(DataSnapshot dataSnapshot) {
-                ArrayList<Object> tmp = (ArrayList<Object>)toObj(dataSnapshot.getValue(String.class));
-                if(tmp==null){
-                    Log.i("info","No database");
-                    return;
-                }
-                data=(HashMap<Integer, User>)tmp.get(0);
-                data_removed=(HashMap<Integer, User>)tmp.get(1);
-            }
-            @Override
-            public void onCancelled(DatabaseError error) {
-                // Failed to read value
-                Log.i("onCancelled", "Failed to read value.");
-            }
-        });
+    public void load_data(Object a){
+        ArrayList<Object> tmp = (ArrayList<Object>)a;
+        if(tmp==null){
+            Log.i("info","No database");
+            return;
+        }
+        data=(HashMap<Integer, User>)tmp.get(0);
+        data_removed=(HashMap<Integer, User>)tmp.get(1);
     }
     @Override
     public String toString(){  //for debugging purpose
@@ -147,12 +112,15 @@ public abstract class Database implements Storable, LoginChecker, SignupProcesso
         }
         return ret;
     }
+    //return null if login failed
+    //return User object if login succeed
     @Override
     public User login(String username, String password){
         User a = findByUsername(username);
         if(a!=null && a.password.equals(password))return a;
         return null;
     }
+    //return true iff signup success
     @Override
     public boolean signup(User a){
         if(a==null)return false;

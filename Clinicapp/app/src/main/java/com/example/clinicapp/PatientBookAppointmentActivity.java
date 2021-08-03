@@ -28,17 +28,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
         Spinner spinner = findViewById(R.id.spinner);
 
         // get doctor names
-        ArrayList<String> arrayList = new ArrayList<>();
-
-        // add the names to the array or set the array as the doctors name array
-        arrayList.add("Cardiology");
-        arrayList.add("Dermatology");
-        arrayList.add("Emergency Medicine");
-        arrayList.add("General Surgery");
-        arrayList.add("Neurology");
-        arrayList.add("Neurology2");
-        arrayList.add("Neurology3");
-        arrayList.add("Neurology4");
+        List<String> arrayList = Specialization.getList();
 
         ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, arrayList);
         arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);

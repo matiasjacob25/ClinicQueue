@@ -17,17 +17,17 @@ public class database_test extends AppCompatActivity {
     }
     public void saveDatabase(View view){
         PatientDatabase pd = PatientDatabase.getInstance();
-        pd.save_data();
+        DataSaver.save(pd);
         DoctorDatabase dd=DoctorDatabase.getInstance();
-        dd.save_data();
+        DataSaver.save(dd);
         TextView t=(TextView)(findViewById(R.id.database));
         t.setText("Save done!");
     }
     public void loadDatabase(View view){
         PatientDatabase pd = PatientDatabase.getInstance();
-        pd.load_data();
+        DataSaver.load(pd);
         DoctorDatabase dd=DoctorDatabase.getInstance();
-        dd.load_data();
+        DataSaver.load(dd);
         TextView t=(TextView)(findViewById(R.id.database));
         t.setText("load done!");
     }
@@ -50,5 +50,12 @@ public class database_test extends AppCompatActivity {
     public void showDatabase(View view){
         TextView t=(TextView)(findViewById(R.id.database));
         t.setText(PatientDatabase.getInstance().toString());
+    }
+    public void addSpecialization(View view){
+        EditText t=(EditText)findViewById(R.id.textspec);
+        String sp = t.getText().toString();
+        Specialization.add_specialization(sp);
+        TextView tt=(TextView)(findViewById(R.id.database));
+        tt.setText("Specialization Done!");
     }
 }
