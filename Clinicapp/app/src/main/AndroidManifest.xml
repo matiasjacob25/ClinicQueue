@@ -24,20 +24,21 @@
         <activity
             android:name=".PatientSignupActivity"
             android:label="@string/title_activity_patient_signup"
-            android:theme="@style/Theme.ClinicApp.NoActionBar" />
+            android:parentActivityName="com.example.clinicapp.PatientLoginActivity"/>
         <activity
             android:name=".PatientLoginActivity"
             android:label="@string/title_activity_patient_login"
-            android:theme="@style/Theme.ClinicApp.NoActionBar" />
+            android:parentActivityName="com.example.clinicapp.MainActivity"/>
         <activity
             android:name=".DoctorSignupActivity"
             android:label="@string/title_activity_doctor_signup"
-            android:theme="@style/Theme.ClinicApp.NoActionBar" />
+            android:parentActivityName="com.example.clinicapp.DoctorLoginActivity"/>
         <activity
             android:name=".DoctorLoginActivity"
             android:label="@string/title_activity_doctor_login"
-            android:theme="@style/Theme.ClinicApp.NoActionBar" />
-        <activity android:name=".database_test" />
+            android:parentActivityName="com.example.clinicapp.MainActivity"/>
+        <activity android:name=".database_test"
+            android:parentActivityName="com.example.clinicapp.MainActivity"/>
         <activity android:name=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
