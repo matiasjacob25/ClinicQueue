@@ -1,0 +1,77 @@
+package com.example.clinicapp;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.content.Intent;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.TableLayout;
+import android.widget.TableRow;
+import android.widget.TextView;
+
+import java.util.List;
+
+public class LoggedInDoctorActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_logged_in_doctor);
+
+        //find the logged in Doctor
+        Doctor curDoctor = (Doctor)AccountManager.obtainCurrentUser();
+        TextView loginInfo=(TextView)findViewById(R.id.doctorLoginInfo);
+        loginInfo.setText("You are now logged in as: "+curDoctor.getUsername());
+
+        // add the upcoming appointments here
+        List<DoctorAppointmentService> appointments = curDoctor.getUpcomingAppointments();
+        // get the appointments
+
+        // find the table layout
+        TableLayout layout = (TableLayout) findViewById(R.id.appointmentList);
+
+
+
+        for (DoctorAppointmentService appointment : appointments) {
+            // create a table row
+            TableRow tableRow = new TableRow(LoggedInDoctorActivity.this);
+
+            // get the Doctor name
+            String doctorName = curDoctor.getName();
+
+            // get appointment details (date)
+            // ...
+
+            // create a new TextView for the date of the appointment
+            TextView textViewDate = new TextView(LoggedInDoctorActivity.this);
+            textViewDate.setText("");
+
+            // create a new TextView and set the text as the name of the current doctor
+            TextView textViewPatient = new TextView(LoggedInDoctorActivity.this);
+            textViewPatient.setText(doctorName);
+
+            // add styling
+            textViewDate.setPadding(10,10,10,10);
+            textViewDate.setTextColor(Color.parseColor("#566EF0"));
+            textViewDate.setGravity(1);
+            textViewPatient.setPadding(10,10,10,10);
+            textViewPatient.setTextColor(Color.parseColor("#333333"));
+
+            //textViewDate.setOnClickListener();
+            //textViewPatient.setOnClickListener();
+
+            // add TextViews to the row
+            tableRow.addView(textViewDate);
+            tableRow.addView(textViewPatient);
+            // then add the row to the layout
+            layout.addView(tableRow);
+        }
+
+    }
+
+    public void openDoctorSchedule(View view) {
+        Intent intent = new Intent(this, DoctorScheduleActivity.class);
+        startActivity(intent);
+    }
+}

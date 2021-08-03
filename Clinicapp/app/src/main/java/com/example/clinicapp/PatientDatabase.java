@@ -2,14 +2,13 @@
 package com.example.clinicapp;
 
 public class PatientDatabase extends Database{
+    private boolean data_loaded=false;
     private PatientDatabase(){
+        super();
     }
     private static PatientDatabase instance=new PatientDatabase();
     public static PatientDatabase getInstance(){
         return instance;
-    }
-    public static void registerPatient(Patient a){
-        instance.addItem((User)a);
     }
     public static void removePatient(int id){
         instance.removeItem(id);
@@ -20,6 +19,7 @@ public class PatientDatabase extends Database{
     public static int maxId(){
         return instance.maxKey();
     }
+    public static Patient findPatientByUsername(String username){return (Patient)instance.findByUsername(username);}
     @Override
     public String get_path(){
         return "PatientDatabase";

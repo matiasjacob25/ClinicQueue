@@ -1,61 +1,78 @@
 package com.example.clinicapp;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
+
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.ArrayList;
 import java.lang.Math;
 import java.util.Collections;
-import android.content.Context;
+import java.util.List;
 
-//Don't forget to call load_data first
-public abstract class Database implements Storable{
-    protected HashMap<Integer, User> data=null;
-    protected HashMap<Integer, User> data_removed=null;
-    protected void addItem(User user){
-        data.put(user.id, user);
+import android.util.Log;
+
+public abstract class Database implements Storable, LoginChecker, SignupProcessor, UserDatabase {
+    protected HashMap<Integer, Id> data=new HashMap<>();
+    protected HashMap<Integer, Id> data_removed=new HashMap<>();
+    Database(){
+    }
+    @Override
+    public void addItem(Id user){
+        data.put(user.getId(), user);
+        DataSaver.save(this);
     }
     //return null if does not exist
-    protected User findById(int id){
-        User tmp;
+    @Override
+    public Id findById(int id){
+        Id tmp;
         if((tmp=data.get(id))!=null)return tmp;
         if((tmp=data_removed.get(id))!=null)return tmp;
         return null;
     }
-    protected void removeItem(int id){
-        User tmp;
+    @Override
+    public void removeItem(int id){
+        Id tmp;
         if((tmp=data.get(id))!=null){
-            data_removed.put(tmp.id,tmp);
+            data_removed.put(tmp.getId(),tmp);
             data.remove(id);
         }
+        DataSaver.save(this);
     }
     //return null if does not exist
     //!! does not check data_removed
-    User findByUsername(String s){
-        for(User a: data.values()){
-            if(a.username.equals(s)){
-                return a;
+    @Override
+    public User findByUsername(String s){
+        for(Id a: data.values()){
+            if(((User)a).getUsername().equals(s)){
+                return (User)a;
             }
         }
         return null;
     }
     //only look at un-removed data
-    protected ArrayList<User> findByFilter(Filter[] filters){
-        ArrayList<User> results=new ArrayList<User>();
-        for(User a: data.values()){
-            boolean pass=true;
-            for(Filter f: filters){
-                pass&=f.match(a);
+    //it will return ids in alphabetical order of name
+    //findByFilter(null): return list of all ids
+    @Override
+    public List<Integer> findByFilter(Filter[] filters){
+        ArrayList<User> results=new ArrayList<>();
+        for(Id a: data.values()) {
+            boolean pass = true;
+            if (filters != null) {
+                for (Filter f : filters) {
+                    pass &= f.match((User)a);
+                }
             }
-            if(pass){
-                results.add(a);
+            if (pass) {
+                results.add((User)a);
             }
         }
-        return results;
+        Collections.sort(results);
+        ArrayList<Integer> ret=new ArrayList<>();
+        for(User f:results){
+            ret.add(f.getId());
+        }
+        return ret;
     }
-    protected int maxKey(){
+    @Override
+    public int maxKey(){
         int mx=-1;
         if(!data.isEmpty())mx=Collections.max(data.keySet());
         if(!data_removed.isEmpty())mx=Math.max(mx,Collections.max(data_removed.keySet()));
@@ -63,53 +80,49 @@ public abstract class Database implements Storable{
     }
 
     @Override
-    public void save_data(Context c){
-        try {
-            ArrayList<Object> tmp = new ArrayList<>();
-            tmp.add(data);
-            tmp.add(data_removed);
-            FileOutputStream fos = c.openFileOutput(get_path(), Context.MODE_PRIVATE);
-            ObjectOutputStream oos=new ObjectOutputStream(fos);
-            oos.writeObject(tmp);
-            oos.close();
-        }
-        catch(Exception e){
-          e.printStackTrace();
-        }
+    public Serializable get_my_copy(){
+        ArrayList<Object> tmp = new ArrayList<>();
+        tmp.add(data);
+        tmp.add(data_removed);
+        return tmp;
     }
     @Override
-    public void load_data(Context c){
-        FileInputStream fis;
-        try {
-            fis = c.openFileInput(get_path());
-        }
-        catch(Exception e) {
-            //initialize
-            data = new HashMap<>();
-            data_removed=new HashMap<>();
+    public void load_data(Object a){
+        ArrayList<Object> tmp = (ArrayList<Object>)a;
+        if(tmp==null){
+            Log.i("info","No database");
             return;
         }
-        try{
-            ObjectInputStream oos=new ObjectInputStream(fis);
-            ArrayList<Object> tmp = (ArrayList<Object>)oos.readObject();
-            oos.close();
-            data=(HashMap<Integer, User>)tmp.get(0);
-            data_removed=(HashMap<Integer, User>)tmp.get(1);
-        }
-        catch(Exception e){
-            e.printStackTrace();
-        }
+        data=(HashMap<Integer, Id>)tmp.get(0);
+        data_removed=(HashMap<Integer, Id>)tmp.get(1);
     }
     @Override
-    public String toString(){
-        String ret="data: \n";
-        for(User f:data.values()){
-            ret+=f;
-        }
-        ret+=" data_removed: \n";
-        for(User f:data_removed.values()){
-            ret+=f;
+    public String toString(){  //for debugging purpose
+        String ret="data: \n\n";
+        for(Id f:data.values()){
+            ret+=(User)f+"\n";
         }
         return ret;
+        /*ret+="\n data_removed: \n\n";
+        for(Id f:data_removed.values()){
+            ret+=(User)f+"\n";
+        }
+        return ret;*/
     }
+    //return -1 if login check failed
+    //return user id if login succeeded
+    @Override
+    public int loginCheck(String username, String password){
+        User a = findByUsername(username);
+        if(a!=null && a.getPassword().equals(password))return a.getId();
+        return -1;
+    }
+    @Override
+    public boolean signup(User a){
+        if(a==null)return false;
+        if(findByUsername(a.getUsername())!=null)return false;
+        addItem(a);
+        return true;
+    }
+
 }

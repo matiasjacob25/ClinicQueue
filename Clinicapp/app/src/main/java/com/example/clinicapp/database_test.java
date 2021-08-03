@@ -8,6 +8,8 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import java.util.Date;
+
 public class database_test extends AppCompatActivity {
 
     @Override
@@ -17,33 +19,54 @@ public class database_test extends AppCompatActivity {
     }
     public void saveDatabase(View view){
         PatientDatabase pd = PatientDatabase.getInstance();
-        pd.save_data(this);
+        DataSaver.save(pd);
         DoctorDatabase dd=DoctorDatabase.getInstance();
-        dd.save_data(this);
+        DataSaver.save(dd);
         TextView t=(TextView)(findViewById(R.id.database));
         t.setText("Save done!");
     }
     public void loadDatabase(View view){
         PatientDatabase pd = PatientDatabase.getInstance();
-        pd.load_data(this);
+        DataSaver.load(pd);
         DoctorDatabase dd=DoctorDatabase.getInstance();
-        dd.load_data(this);
+        DataSaver.load(dd);
         TextView t=(TextView)(findViewById(R.id.database));
         t.setText("load done!");
     }
     public void appendDatabase(View view){
         EditText username = (EditText) findViewById(R.id.username);
-        String f = username.getText().toString();
-        String pw="random"+f;
-        Patient us=new Patient(f,pw);
-        Doctor dr=new Doctor("dr."+f,pw);
-        PatientDatabase.registerPatient(us);
-        DoctorDatabase.registerDoctor(dr);
+        EditText password = (EditText) findViewById(R.id.pwpw);
+        String us = username.getText().toString();
+        String pw=password.getText().toString();
+        Patient pa=new Patient(us,pw, "aaa", 14, new Date(2021,8,17),new Gender("Male"));
+        Doctor dr=new Doctor(us,pw, "abc",new Gender("Male"),new Specialization(1));
+        boolean ok=PatientDatabase.getInstance().signup(pa)&DoctorDatabase.getInstance().signup(dr);
         TextView t=(TextView)(findViewById(R.id.database));
-        t.setText("append done!");
+        if(ok) {
+            t.setText("signup done!");
+        }
+        else{
+            t.setText("signup failed :(");
+        }
     }
     public void showDatabase(View view){
         TextView t=(TextView)(findViewById(R.id.database));
-        t.setText(PatientDatabase.getInstance().toString());
+        t.setText(PatientDatabase.getInstance().toString()+"\n doctor \n"+DoctorDatabase.getInstance().toString());
     }
+    public void addSpecialization(View view){
+        EditText t=(EditText)findViewById(R.id.textspec);
+        String sp = t.getText().toString();
+        Specialization.add_specialization(sp);
+        TextView tt=(TextView)(findViewById(R.id.database));
+        tt.setText("Specialization Done!");
+    }
+    public void addAppointment(View view){
+        EditText pid=(EditText)findViewById(R.id.Pid);
+        EditText did=(EditText)findViewById(R.id.Did);
+        EditText hour=(EditText)findViewById(R.id.Hour);
+        AccountManager.make_appointment(Integer.parseInt(pid.getText().toString()),Integer.parseInt(did.getText().toString()),new Date(2021,8,17,Integer.parseInt(hour.getText().toString()),0));
+        TextView tt=(TextView)(findViewById(R.id.database));
+        tt.setText("Appointment Done!");
+    }
+
 }
