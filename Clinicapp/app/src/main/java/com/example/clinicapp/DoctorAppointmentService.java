@@ -1,3 +1,4 @@
+
 package com.example.clinicapp;
 
 import java.util.Date;
@@ -7,3 +8,4 @@ public interface DoctorAppointmentService {
     public Date getStartTime();
     public Date getEndTime();
 }
+
