@@ -10,6 +10,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ClinicApp">
         <activity android:name=".CheckDoctorAvailibility"></activity>
+        <activity android:name=".DoctorInfoActivity"></activity>
+        <activity android:name=".PatientInfoActivity" />
         <activity
             android:name=".DoctorScheduleActivity"
             android:exported="true"
