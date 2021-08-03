@@ -1,8 +1,9 @@
 package com.example.clinicapp;
 
 import java.io.Serializable;
+import java.util.Date;
 
-public class Appointment extends Id implements Serializable {
+public class Appointment extends Id implements Serializable{
     private int patient;
     private int doctor;
     private Date startTime;

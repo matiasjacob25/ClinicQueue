@@ -41,7 +41,7 @@ public abstract class Database implements Storable, LoginChecker, SignupProcesso
     @Override
     public User findByUsername(String s){
         for(Id a: data.values()){
-            if(((User)a).username.equals(s)){
+            if(((User)a).getUsername().equals(s)){
                 return (User)a;
             }
         }
@@ -102,24 +102,25 @@ public abstract class Database implements Storable, LoginChecker, SignupProcesso
         for(Id f:data.values()){
             ret+=(User)f+"\n";
         }
-        ret+="\n data_removed: \n\n";
+        return ret;
+        /*ret+="\n data_removed: \n\n";
         for(Id f:data_removed.values()){
             ret+=(User)f+"\n";
         }
-        return ret;
+        return ret;*/
     }
     //return -1 if login check failed
     //return user id if login succeeded
     @Override
     public int loginCheck(String username, String password){
         User a = findByUsername(username);
-        if(a!=null && a.password.equals(password))return a.getId();
+        if(a!=null && a.getPassword().equals(password))return a.getId();
         return -1;
     }
     @Override
     public boolean signup(User a){
         if(a==null)return false;
-        if(findByUsername(a.username)!=null)return false;
+        if(findByUsername(a.getUsername())!=null)return false;
         addItem(a);
         return true;
     }

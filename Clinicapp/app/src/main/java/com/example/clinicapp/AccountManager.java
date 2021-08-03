@@ -1,6 +1,7 @@
 package com.example.clinicapp;
 
 import java.io.Serializable;
+import java.util.Date;
 
 public class AccountManager implements Storable{
     static private int current_user=-1;
@@ -18,6 +19,9 @@ public class AccountManager implements Storable{
     @Override
     public Serializable get_my_copy(){
         return (Integer)cur_available_id;
+    }
+    public static AccountManager getInstance(){
+        return instance;
     }
     public static int assignNewId(){
         cur_available_id++;
@@ -48,7 +52,24 @@ public class AccountManager implements Storable{
     }
     //return -1 if failed
     //return ids if succeeded
-    public int make_appointment(){
-        return -1;
+    public static int make_appointment(int patient_id, int doctor_id, Date time_slot){
+        Date start_time=time_slot;
+        Date end_time=new Date(start_time.getTime()+(1000*60*60-1));
+        Appointment a=new Appointment(patient_id,doctor_id,start_time,end_time);
+        AppointmentDatabase.addAppointment(a);
+        AppointmentService event = new AppointmentService(a.getId());
+        try{
+            //add to the doctor
+            ((Appointable)(DoctorDatabase.findDoctorById(doctor_id))).fillSchedule((DoctorAppointmentService)event);
+            DataSaver.save(DoctorDatabase.getInstance());
+            //add to the patient
+            ((Appointable)(PatientDatabase.findPatientById(patient_id))).fillSchedule((PatientAppointmentService)event);
+            DataSaver.save(PatientDatabase.getInstance());
+        }
+        catch(Exception e){
+            AppointmentDatabase.cancelAppointment(a.getId());
+            return -1;
+        }
+        return a.getId();
     }
 }

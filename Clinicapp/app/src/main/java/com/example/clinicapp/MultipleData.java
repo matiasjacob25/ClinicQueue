@@ -15,7 +15,7 @@ public class MultipleData implements Storable{
 
     public MultipleData(String[] items) {
         for(String it:items){
-            types.put(it,types.size());
+            types.put(it.toLowerCase(),types.size());
         }
         path=null;
     }

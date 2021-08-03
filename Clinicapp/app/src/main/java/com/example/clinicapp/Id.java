@@ -1,6 +1,8 @@
 package com.example.clinicapp;
 
-public abstract class Id{
+import java.io.Serializable;
+
+public abstract class Id implements Serializable {
     private int id;
     Id(){
         id=AccountManager.assignNewId();
