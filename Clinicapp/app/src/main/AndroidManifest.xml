@@ -11,16 +11,20 @@
         android:theme="@style/Theme.ClinicApp">
         <activity
             android:name=".DoctorScheduleActivity"
-            android:exported="true" />
+            android:exported="true"
+            android:parentActivityName="com.example.clinicapp.LoggedInDoctorActivity"/>
         <activity
             android:name=".LoggedInDoctorActivity"
-            android:exported="true" />
+            android:exported="true"
+            android:parentActivityName="com.example.clinicapp.DoctorLoginActivity"/>
         <activity
             android:name=".PatientBookAppointmentActivity"
-            android:exported="true" />
+            android:exported="true"
+            android:parentActivityName="com.example.clinicapp.LoggedInPatientActivity"/>
         <activity
             android:name=".LoggedInPatientActivity"
-            android:exported="true" />
+            android:exported="true"
+            android:parentActivityName="com.example.clinicapp.PatientLoginActivity"/>
         <activity
             android:name=".PatientSignupActivity"
             android:label="@string/title_activity_patient_signup"
