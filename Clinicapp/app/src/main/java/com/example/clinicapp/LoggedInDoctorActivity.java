@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TableLayout;
+import android.widget.TextView;
 
 public class LoggedInDoctorActivity extends AppCompatActivity {
 
@@ -14,12 +15,14 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_logged_in_doctor);
 
+        //find the logged in Doctor
+        Doctor curDoctor = (Doctor)AccountManager.obtainCurrentUser();
+        TextView loginInfo=(TextView)findViewById(R.id.doctorLoginInfo);
+        loginInfo.setText("You are now logged in as: "+curDoctor.username);
+
         // add the upcoming appointments here
 
         // get the appointments
-
-        // find the logged in Doctor
-        //Doctor doctor = DoctorDatabase.getInstance().findByUsername();
 
         /// we're gonna use DoctorAppointmentService probably here
         // Set<Appointment> appointments = DoctorDatabase.getInstance().getAppointments();

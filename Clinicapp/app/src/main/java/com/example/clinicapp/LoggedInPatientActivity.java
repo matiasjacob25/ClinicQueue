@@ -17,18 +17,25 @@ public class LoggedInPatientActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_logged_in_patient);
 
+        // find the patient
+        Patient curPatient = (Patient)AccountManager.obtainCurrentUser();
+        TextView loginInfo=(TextView)findViewById(R.id.patientLoginInfo);
+        loginInfo.setText("You are now logged in as: "+curPatient.username);
+
         // add the upcoming appointments here
 
         // get the appointments
 
-        // find the patient
-        //Patient curPatient = PatientDatabase.getInstance().findByUsername();
+
 
         /// we're gonna use PatientAppointmentService probably here
         // Set<Appointment> appointments = PatientDatabase.getInstance().getAppointments();
 
         // find the table layout
         TableLayout layout = (TableLayout) findViewById(R.id.appointmentList);
+
+
+
 
 
         /*

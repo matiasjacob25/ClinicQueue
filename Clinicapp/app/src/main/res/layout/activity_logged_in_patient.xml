@@ -6,6 +6,17 @@
     android:layout_height="match_parent"
     tools:context=".LoggedInPatientActivity">
 
+    <TextView
+        android:id="@+id/patientLoginInfo"
+        android:layout_width="355dp"
+        android:layout_height="28dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginLeft="32dp"
+        android:layout_marginBottom="16dp"
+        android:text="You are now logged in as: "
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
     <Button
         android:id="@+id/button"
         android:layout_width="wrap_content"

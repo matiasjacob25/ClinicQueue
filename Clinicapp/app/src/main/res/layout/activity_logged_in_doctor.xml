@@ -151,4 +151,15 @@
         app:layout_constraintTop_toBottomOf="@+id/scrollView4"
         app:layout_constraintVertical_bias="0.08" />
 
+    <TextView
+        android:id="@+id/doctorLoginInfo"
+        android:layout_width="371dp"
+        android:layout_height="16dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginLeft="20dp"
+        android:layout_marginBottom="24dp"
+        android:text="You are now logged in as: "
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

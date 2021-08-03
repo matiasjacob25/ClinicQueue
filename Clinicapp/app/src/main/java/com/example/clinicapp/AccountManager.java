@@ -16,10 +16,12 @@ public class AccountManager{
     }
     //return true iff login succeeded
     public static boolean loginAsPatient(String username, String password){
+        login_type=false;
         current_user=PatientDatabase.getInstance().loginCheck(username,password);
         return current_user!=-1;
     }
     public static boolean loginAsDoctor(String username, String password){
+        login_type=true;
         current_user=DoctorDatabase.getInstance().loginCheck(username,password);
         return current_user!=-1;
     }
