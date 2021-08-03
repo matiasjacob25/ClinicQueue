@@ -12,6 +12,14 @@ import java.util.List;
 public class MultipleData implements Storable{
     private HashMap<String, Integer> types=new HashMap<>();
     String path;
+
+    public MultipleData(String[] items) {
+        for(String it:items){
+            types.put(it,types.size());
+        }
+        path=null;
+    }
+
     public int get_type_id(String f){
         f=f.toLowerCase();
         if(types.containsKey(f)){

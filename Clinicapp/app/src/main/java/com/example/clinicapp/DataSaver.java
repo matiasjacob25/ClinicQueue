@@ -43,10 +43,12 @@ public class DataSaver {
         }
     }
     static public void save(Storable a){
+        if(a.get_path()==null)return;
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference();
         ref.child(a.get_path()).setValue(toByteString(a.get_my_copy()));
     }
     static public void load(Storable a){
+        if(a.get_path()==null)return;
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child(a.get_path());
         ref.addValueEventListener(new ValueEventListener() {
             @Override
