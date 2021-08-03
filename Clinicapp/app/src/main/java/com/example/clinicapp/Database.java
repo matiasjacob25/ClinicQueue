@@ -1,58 +1,48 @@
 package com.example.clinicapp;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import android.util.Base64;
 
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.ArrayList;
 import java.lang.Math;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
-import java.util.ArrayList;
 
 import android.util.Log;
 
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
-
-public abstract class Database implements Storable, LoginChecker, SignupProcessor{ private boolean data_loaded=false;
-    protected HashMap<Integer, User> data=new HashMap<Integer, User>();
-    protected HashMap<Integer, User> data_removed=new HashMap<Integer, User>();
+public abstract class Database implements Storable, LoginChecker, SignupProcessor, UserDatabase {
+    protected HashMap<Integer, Id> data=new HashMap<>();
+    protected HashMap<Integer, Id> data_removed=new HashMap<>();
     Database(){
     }
-    protected void addItem(User user){
-        data.put(user.id, user);
+    @Override
+    public void addItem(Id user){
+        data.put(user.getId(), user);
         DataSaver.save(this);
     }
     //return null if does not exist
-    protected User findById(int id){
-        User tmp;
+    @Override
+    public Id findById(int id){
+        Id tmp;
         if((tmp=data.get(id))!=null)return tmp;
         if((tmp=data_removed.get(id))!=null)return tmp;
         return null;
     }
-    protected void removeItem(int id){
-        User tmp;
+    @Override
+    public void removeItem(int id){
+        Id tmp;
         if((tmp=data.get(id))!=null){
-            data_removed.put(tmp.id,tmp);
+            data_removed.put(tmp.getId(),tmp);
             data.remove(id);
         }
         DataSaver.save(this);
     }
     //return null if does not exist
     //!! does not check data_removed
-    User findByUsername(String s){
-        for(User a: data.values()){
-            if(a.username.equals(s)){
-                return a;
+    @Override
+    public User findByUsername(String s){
+        for(Id a: data.values()){
+            if(((User)a).username.equals(s)){
+                return (User)a;
             }
         }
         return null;
@@ -60,23 +50,29 @@ public abstract class Database implements Storable, LoginChecker, SignupProcesso
     //only look at un-removed data
     //it will return ids in alphabetical order of name
     //findByFilter(null): return list of all ids
-    protected List<Integer> findByFilter(Filter[] filters){
-        ArrayList<Integer> results=new ArrayList<Integer>();
-        for(User a: data.values()) {
+    @Override
+    public List<Integer> findByFilter(Filter[] filters){
+        ArrayList<User> results=new ArrayList<>();
+        for(Id a: data.values()) {
             boolean pass = true;
             if (filters != null) {
                 for (Filter f : filters) {
-                    pass &= f.match(a);
+                    pass &= f.match((User)a);
                 }
             }
             if (pass) {
-                results.add(a.id);
+                results.add((User)a);
             }
         }
         Collections.sort(results);
-        return results;
+        ArrayList<Integer> ret=new ArrayList<>();
+        for(User f:results){
+            ret.add(f.getId());
+        }
+        return ret;
     }
-    protected int maxKey(){
+    @Override
+    public int maxKey(){
         int mx=-1;
         if(!data.isEmpty())mx=Collections.max(data.keySet());
         if(!data_removed.isEmpty())mx=Math.max(mx,Collections.max(data_removed.keySet()));
@@ -97,18 +93,18 @@ public abstract class Database implements Storable, LoginChecker, SignupProcesso
             Log.i("info","No database");
             return;
         }
-        data=(HashMap<Integer, User>)tmp.get(0);
-        data_removed=(HashMap<Integer, User>)tmp.get(1);
+        data=(HashMap<Integer, Id>)tmp.get(0);
+        data_removed=(HashMap<Integer, Id>)tmp.get(1);
     }
     @Override
     public String toString(){  //for debugging purpose
         String ret="data: \n\n";
-        for(User f:data.values()){
-            ret+=f+"\n";
+        for(Id f:data.values()){
+            ret+=(User)f+"\n";
         }
         ret+="\n data_removed: \n\n";
-        for(User f:data_removed.values()){
-            ret+=f+"\n";
+        for(Id f:data_removed.values()){
+            ret+=(User)f+"\n";
         }
         return ret;
     }
@@ -117,7 +113,7 @@ public abstract class Database implements Storable, LoginChecker, SignupProcesso
     @Override
     public int loginCheck(String username, String password){
         User a = findByUsername(username);
-        if(a!=null && a.password.equals(password))return a.id;
+        if(a!=null && a.password.equals(password))return a.getId();
         return -1;
     }
     @Override

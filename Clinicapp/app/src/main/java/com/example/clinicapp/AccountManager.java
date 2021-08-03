@@ -1,8 +1,29 @@
 package com.example.clinicapp;
 
-public class AccountManager{
+import java.io.Serializable;
+
+public class AccountManager implements Storable{
     static private int current_user=-1;
     static private boolean login_type=false; // false: patient, true: doctor
+    static private int cur_available_id=100;
+    static private AccountManager instance=new AccountManager();
+    @Override
+    public void load_data(Object a){
+        cur_available_id=(int)(a);
+    }
+    @Override
+    public String get_path(){
+        return "cur_available_id";
+    }
+    @Override
+    public Serializable get_my_copy(){
+        return (Integer)cur_available_id;
+    }
+    public static int assignNewId(){
+        cur_available_id++;
+        DataSaver.save(instance);
+        return cur_available_id-1;
+    }
     private AccountManager(){
 
     }
@@ -24,5 +45,10 @@ public class AccountManager{
         login_type=true;
         current_user=DoctorDatabase.getInstance().loginCheck(username,password);
         return current_user!=-1;
+    }
+    //return -1 if failed
+    //return ids if succeeded
+    public int make_appointment(){
+        return -1;
     }
 }
