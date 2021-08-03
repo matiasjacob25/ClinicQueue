@@ -21,8 +21,11 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
 
         //find the logged in Doctor
         Doctor curDoctor = (Doctor)AccountManager.obtainCurrentUser();
+
+        // add a welcome message for the logged in user
         TextView loginInfo=(TextView)findViewById(R.id.doctorLoginInfo);
-        loginInfo.setText("You are now logged in as: "+curDoctor.getUsername());
+        loginInfo.setText("Hello, " + curDoctor.getUsername());
+        loginInfo.setTextColor(Color.parseColor("#333333"));
 
         // add the upcoming appointments here
         List<DoctorAppointmentService> appointments = curDoctor.getUpcomingAppointments();

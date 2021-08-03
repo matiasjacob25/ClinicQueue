@@ -25,12 +25,22 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_patient_book_appointment);
 
+        // MAYBE A HELPER METHOD FOR THIS
+        // find the patient
+        Patient curPatient = (Patient) AccountManager.obtainCurrentUser();
+
+        // add a welcome message for the logged in user
+        TextView loginInfo = (TextView) findViewById(R.id.patientLoginInfo);
+        loginInfo.setText("Hi, " + curPatient.getUsername());
+        loginInfo.setTextColor(Color.parseColor("#333333"));
+
+        // add the specializations to the spinner
         Spinner spinner = findViewById(R.id.spinner);
 
         // get doctor names
-        List<String> arrayList = Specialization.getList();
+        List<String> specializationsList = Specialization.getList();
 
-        ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, arrayList);
+        ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, specializationsList);
         arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setAdapter(arrayAdapter);
 

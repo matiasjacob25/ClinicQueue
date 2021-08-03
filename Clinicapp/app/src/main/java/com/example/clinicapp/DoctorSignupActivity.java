@@ -54,6 +54,11 @@ public class DoctorSignupActivity extends AppCompatActivity implements SignUp {
         EditText fullNameEditText = (EditText) findViewById(R.id.doctorName);
         String fullName = fullNameEditText.getText().toString();
 
+        // add Specialization (ask Koichi)
+        EditText specializationEditText = (EditText) findViewById(R.id.doctorSpecialization);
+        String specialization = specializationEditText.getText().toString();
+        Specialization.add_specialization(specialization);
+
         EditText usernameEditText = (EditText) findViewById(R.id.doctorSignupUsername);
         String username = usernameEditText.getText().toString();
 
