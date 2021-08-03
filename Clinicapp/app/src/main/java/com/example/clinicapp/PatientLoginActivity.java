@@ -27,10 +27,10 @@ public class PatientLoginActivity extends AppCompatActivity implements Login {
         String password = passwordEditText.getText().toString();
 
         // check if the user exists
-        Patient correctCredentials = (Patient) ((LoginChecker)PatientDatabase.getInstance()).login(username, password);
+        boolean correctCredentials = AccountManager.loginAsPatient(username,password);
 
         // if the entered username and password are correct log in as Patient ow show error msg
-        if (correctCredentials != null) {
+        if (correctCredentials) {
             Intent intent = new Intent(this, LoggedInPatientActivity.class);
             startActivity(intent);
         } else {

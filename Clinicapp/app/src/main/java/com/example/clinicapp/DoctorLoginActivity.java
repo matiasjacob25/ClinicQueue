@@ -19,17 +19,16 @@ public class DoctorLoginActivity extends AppCompatActivity implements Login{
     @Override
     public void login(View view) {
         //validate and log in
-        EditText emailEditText = (EditText) findViewById(R.id.doctorUsername);
-        String emailInput = emailEditText.getText().toString();
+        EditText usernameEditText = (EditText) findViewById(R.id.doctorUsername);
+        String usernameInput = usernameEditText.getText().toString();
 
         EditText passwordEditText = (EditText) findViewById(R.id.doctorPassword);
         String passwordInput = passwordEditText.getText().toString();
 
         // check if a Doctor account exists
-        Doctor correctCredentials = (Doctor) ((LoginChecker)DoctorDatabase.getInstance()).login(emailInput, passwordInput);
-
+        boolean correctCredentials = AccountManager.loginAsDoctor(usernameInput, passwordInput);
         // if the entered username and password are correct log in as Doctor ow show error msg
-        if (correctCredentials != null) {
+        if (correctCredentials) {
             Intent intent = new Intent(this, LoggedInDoctorActivity.class);
             startActivity(intent);
         } else {

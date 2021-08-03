@@ -112,15 +112,14 @@ public abstract class Database implements Storable, LoginChecker, SignupProcesso
         }
         return ret;
     }
-    //return null if login failed
-    //return User object if login succeed
+    //return -1 if login check failed
+    //return user id if login succeeded
     @Override
-    public User login(String username, String password){
+    public int loginCheck(String username, String password){
         User a = findByUsername(username);
-        if(a!=null && a.password.equals(password))return a;
-        return null;
+        if(a!=null && a.password.equals(password))return a.id;
+        return -1;
     }
-    //return true iff signup success
     @Override
     public boolean signup(User a){
         if(a==null)return false;
