@@ -1,6 +1,8 @@
 package com.example.clinicapp;
 
-public class Gender {
+import java.io.Serializable;
+
+public class Gender implements Serializable {
     static private MultipleData types = new MultipleData(new String[]{"Male", "Female", "Other"});
     int type_id;
     Gender(int type_id_){

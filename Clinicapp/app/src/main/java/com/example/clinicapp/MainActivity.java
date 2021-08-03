@@ -14,8 +14,10 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         DataSaver.load(PatientDatabase.getInstance());
         DataSaver.load(DoctorDatabase.getInstance());
+        DataSaver.load(AppointmentDatabase.getInstance());
         DataSaver.load(Specialization.getInstance());
         DataSaver.load(Gender.getInstance());
+        DataSaver.load(AccountManager.getInstance());
     }
     //added by Koichi
     //to be deleted later

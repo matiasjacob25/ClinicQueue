@@ -1,26 +1,29 @@
 package com.example.clinicapp;
 
+import java.io.Serializable;
 import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
-public class Patient extends User {
-    private String name;
+public class Patient extends User implements Appointable<PatientAppointmentService>, Serializable {
     private int age;
     private Date birthday;
     private Gender gender;
-    private Appointment[] prevAppointments;
-    private Appointment[] upcomingAppointments;
-    private Doctor[] doctorsSeen;
+    private Schedule<PatientAppointmentService> Appointments;
+    private Set<Integer> doctorsSeen;
 
     Patient(String username, String password, String name, int age, Date birthday, Gender gender){
-        super(username,password);
-        this.name = name;
+        super(username,password, name);
         this.age = age;
         this.birthday = birthday;
         this.gender = gender;
+        Appointments = new Schedule(this);
+        doctorsSeen=new HashSet<>();
     }
 
     public String get_patient_name() {
-        return name;
+        return getName();
     }
 
     public int get_patient_age() {
@@ -33,5 +36,20 @@ public class Patient extends User {
 
     public Gender get_patient_gender() {
         return gender;
+    }
+
+    @Override
+    public void fillSchedule(PatientAppointmentService a){
+        //I only added basic stuffs so modify it later
+        boolean success=Appointments.add_appointment(a);
+    }
+    //will be called from Schedule class
+    @Override
+    public void endSchedule(PatientAppointmentService a){
+        doctorsSeen.add(a.getDoctor().getId());
+        DataSaver.save(PatientDatabase.getInstance());
+    }
+    public List<PatientAppointmentService> getUpcomingAppointments(){
+        return Appointments.getUpcomingAppointment();
     }
 }

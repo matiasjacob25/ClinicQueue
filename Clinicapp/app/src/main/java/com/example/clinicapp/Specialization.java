@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
 
-public class Specialization {
+public class Specialization implements Serializable{
     static private MultipleData types = new MultipleData("Specialization");;
     int type_id;
     Specialization(int type_id_){

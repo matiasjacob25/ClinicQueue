@@ -45,19 +45,19 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
             }
         });
 
-        // get every doctor's id
+        // get every doctor's id alphabetically
         List<Integer> ids = DoctorDatabase.getInstance().findByFilter(null);
 
         // find the table layout
         TableLayout layout = (TableLayout) findViewById(R.id.doctorList);
 
-        // maybe we want to list alphabetically??
+
         for (int i : ids) {
             // create a table row
             TableRow tableRow = new TableRow(PatientBookAppointmentActivity.this);
             // get the current doctor and set the name
             Doctor curDoctor = DoctorDatabase.findDoctorById(i);
-            String curName = curDoctor.username;
+            String curName = curDoctor.getUsername();
             // create a new TextView and set the text as the name of the current doctor
             TextView textView = new TextView(PatientBookAppointmentActivity.this);
             textView.setText(curName);

@@ -10,6 +10,8 @@ import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
 
+import java.util.List;
+
 public class LoggedInPatientActivity extends AppCompatActivity {
 
     @Override
@@ -20,17 +22,11 @@ public class LoggedInPatientActivity extends AppCompatActivity {
         // find the patient
         Patient curPatient = (Patient)AccountManager.obtainCurrentUser();
         TextView loginInfo=(TextView)findViewById(R.id.patientLoginInfo);
-        loginInfo.setText("You are now logged in as: "+curPatient.username);
+        loginInfo.setText("You are now logged in as: "+curPatient.getUsername());
 
         // add the upcoming appointments here
-
+        List<PatientAppointmentService> appointments = curPatient.getUpcomingAppointments();
         // get the appointments
-
-
-
-        /// we're gonna use PatientAppointmentService probably here
-        // Set<Appointment> appointments = PatientDatabase.getInstance().getAppointments();
-
         // find the table layout
         TableLayout layout = (TableLayout) findViewById(R.id.appointmentList);
 
@@ -38,21 +34,21 @@ public class LoggedInPatientActivity extends AppCompatActivity {
 
 
 
-        /*
-        for (Appointment appointment : appointments) {
+
+        for (PatientAppointmentService appointment : appointments) {
             // create a table row
             TableRow tableRow = new TableRow(LoggedInPatientActivity.this);
 
             // get the current doctor
-            Doctor curDoctor = appointment.doctor
-            String curName = curDoctor.name;
+            Doctor curDoctor = appointment.getDoctor();
+            String curName = curDoctor.getName();
 
             // get appointment details (date)
             // ...
 
             // create a new TextView for the date of the appointment
             TextView textViewDate = new TextView(LoggedInPatientActivity.this);
-            textViewDate.setTextDoctor(curName);
+            textViewDate.setText(curName);
 
             // create a new TextView and set the text as the name of the current doctor
             TextView textViewDoctor = new TextView(LoggedInPatientActivity.this);
@@ -74,7 +70,7 @@ public class LoggedInPatientActivity extends AppCompatActivity {
             // then add the row to the layout
             layout.addView(tableRow);
         }
-        */
+
     }
 
     public void openBookAppointment(View view) {
