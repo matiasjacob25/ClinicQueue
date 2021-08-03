@@ -46,7 +46,6 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
             String startTime = appointment.getStartTime().toString();
             //String endTime = appointment.getEndTime().toString();
 
-
             // create a new TextView for the date of the appointment
             TextView textViewDate = new TextView(LoggedInDoctorActivity.this);
             textViewDate.setText(startTime);
