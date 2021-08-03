@@ -40,19 +40,20 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
             // create a table row
             TableRow tableRow = new TableRow(LoggedInDoctorActivity.this);
 
-            // get the Doctor name
-            String doctorName = curDoctor.getName();
+            // get Patient's name
+            Patient curPatient = appointment.getPatient();
+            String curName = curPatient.getName();
+            String startTime = appointment.getStartTime().toString();
+            //String endTime = appointment.getEndTime().toString();
 
-            // get appointment details (date)
-            // ...
 
             // create a new TextView for the date of the appointment
             TextView textViewDate = new TextView(LoggedInDoctorActivity.this);
-            textViewDate.setText("");
+            textViewDate.setText(startTime);
 
             // create a new TextView and set the text as the name of the current doctor
             TextView textViewPatient = new TextView(LoggedInDoctorActivity.this);
-            textViewPatient.setText(doctorName);
+            textViewPatient.setText(curName);
 
             // add styling
             textViewDate.setPadding(10,10,10,10);
