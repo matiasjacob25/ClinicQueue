@@ -2,6 +2,7 @@ package com.example.clinicapp;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -69,17 +70,29 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
             // get the current doctor and set the name
             Doctor curDoctor = DoctorDatabase.findDoctorById(i);
             String curName = curDoctor.getUsername();
+            int did = curDoctor.getId();
             // create a new TextView and set the text as the name of the current doctor
             TextView textView = new TextView(PatientBookAppointmentActivity.this);
             textView.setText(curName);
             // add styling
             textView.setPadding(10,10,10,10);
             textView.setTextColor(Color.parseColor("#333333"));
-            //textView.setOnClickListener();
+            textView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                   openCheckDoctor(did);
+                }
+            });
             // add the TextView to the row
             tableRow.addView(textView);
             // then add the row to the layout
             layout.addView(tableRow);
         }
+    }
+
+    public void openCheckDoctor(int did){
+        Intent intent = new Intent(this, CheckDoctorAvailibility.class);
+        intent.putExtra("ID", did);
+        startActivity(intent);
     }
 }
