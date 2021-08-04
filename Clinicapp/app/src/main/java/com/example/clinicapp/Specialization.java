@@ -25,7 +25,7 @@ public class Specialization implements Serializable{
     static MultipleData getInstance(){
         return types;
     }
-    static public String getString(int id) {
-        return types.getString(id);
+    public String getString() {
+        return types.getString(type_id);
     }
 }
