@@ -31,7 +31,7 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
         loginInfo.setText("Hi, " + curPatient.getUsername());
         loginInfo.setTextColor(Color.parseColor("#333333"));
 
-        // get the Doctor's id from the previos Activity
+        // get the Doctor's id from the previous Activity
         Intent intent = getIntent();
         Bundle bundle = intent.getExtras();
 
@@ -39,7 +39,7 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
         if (bundle != null) {
             did = (int) bundle.get("ID");
         }
-        final int didf=did;
+        final int didf = did;
 
         // find the Doctor from the id
         Doctor curDoctor = (Doctor) DoctorDatabase.findDoctorById(did);
@@ -127,9 +127,8 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
                         }
                     }
                 });
-            }
-            else{
-                if(status==AccountManager.obtainCurrentUser().getId()) {
+            } else {
+                if (status == AccountManager.obtainCurrentUser().getId()) {
                     t.setText("You have booked this slot");
                     t.setOnClickListener(new View.OnClickListener(){
                         @Override
@@ -137,8 +136,7 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
                             //add some code in future
                         }
                     });
-                }
-                else{
+                } else {
                     t.setText("Not available");
                     t.setOnClickListener(new View.OnClickListener(){
                         @Override
