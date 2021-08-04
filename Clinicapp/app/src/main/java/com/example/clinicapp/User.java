@@ -2,9 +2,10 @@ package com.example.clinicapp;
 import java.io.Serializable;
 import java.lang.Math;
 public class User extends Id implements Serializable, Comparable<User>{
-    String username;
-    String password;
-    String name;
+    private static final long serialVersionUID = -8035191354951650834L;
+    private String username;
+    private String password;
+    private String name;
     public User(String username, String password, String name){
         super();
         this.username=username;
@@ -21,5 +22,13 @@ public class User extends Id implements Serializable, Comparable<User>{
         if(ret==0) return ((Integer)getId()).compareTo(a.getId());
         return ret;
     }
-
+    public String getName(){
+        return name;
+    }
+    public String getUsername(){
+        return username;
+    }
+    public String getPassword(){
+        return password;
+    }
 }

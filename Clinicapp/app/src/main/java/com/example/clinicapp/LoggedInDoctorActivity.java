@@ -3,10 +3,14 @@ package com.example.clinicapp;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TableLayout;
+import android.widget.TableRow;
 import android.widget.TextView;
+
+import java.util.List;
 
 public class LoggedInDoctorActivity extends AppCompatActivity {
 
@@ -17,38 +21,38 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
 
         //find the logged in Doctor
         Doctor curDoctor = (Doctor)AccountManager.obtainCurrentUser();
+
+        // add a welcome message for the logged in user
         TextView loginInfo=(TextView)findViewById(R.id.doctorLoginInfo);
-        loginInfo.setText("You are now logged in as: "+curDoctor.username);
+        loginInfo.setText("Hello, " + curDoctor.getUsername());
+        loginInfo.setTextColor(Color.parseColor("#333333"));
 
         // add the upcoming appointments here
-
+        List<DoctorAppointmentService> appointments = curDoctor.getUpcomingAppointments();
         // get the appointments
-
-        /// we're gonna use DoctorAppointmentService probably here
-        // Set<Appointment> appointments = DoctorDatabase.getInstance().getAppointments();
 
         // find the table layout
         TableLayout layout = (TableLayout) findViewById(R.id.appointmentList);
 
 
-        /*
-        for (Appointment appointment : appointments) {
+
+        for (DoctorAppointmentService appointment : appointments) {
             // create a table row
             TableRow tableRow = new TableRow(LoggedInDoctorActivity.this);
 
-            // get the Patient name
-            String patientName = appointment.PatientName;
-
-            // get appointment details (date)
-            // ...
+            // get Patient's name
+            Patient curPatient = appointment.getPatient();
+            String curName = curPatient.getName();
+            String startTime = appointment.getStartTime().toString();
+            //String endTime = appointment.getEndTime().toString();
 
             // create a new TextView for the date of the appointment
             TextView textViewDate = new TextView(LoggedInDoctorActivity.this);
-            textViewDate.setTextDoctor(...);
+            textViewDate.setText(startTime);
 
             // create a new TextView and set the text as the name of the current doctor
             TextView textViewPatient = new TextView(LoggedInDoctorActivity.this);
-            textViewPatient.setText(patientName);
+            textViewPatient.setText(curName);
 
             // add styling
             textViewDate.setPadding(10,10,10,10);
@@ -66,7 +70,7 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
             // then add the row to the layout
             layout.addView(tableRow);
         }
-        */
+
     }
 
     public void openDoctorSchedule(View view) {

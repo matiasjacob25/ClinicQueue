@@ -6,7 +6,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
 
-public class Specialization {
+public class Specialization implements Serializable{
+    private static final long serialVersionUID = 2862738559467231607L;
     static private MultipleData types = new MultipleData("Specialization");;
     int type_id;
     Specialization(int type_id_){
@@ -23,5 +24,8 @@ public class Specialization {
     }
     static MultipleData getInstance(){
         return types;
+    }
+    public String getString() {
+        return types.getString(type_id);
     }
 }

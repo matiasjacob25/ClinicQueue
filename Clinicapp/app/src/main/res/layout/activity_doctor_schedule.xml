@@ -6,27 +6,39 @@
     android:layout_height="match_parent"
     tools:context=".DoctorScheduleActivity">
 
-    <CalendarView
-        android:id="@+id/calendarView"
-        android:layout_width="307dp"
-        android:layout_height="259dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginLeft="16dp"
-        android:layout_marginTop="32dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginRight="16dp"
+    <TextView
+        android:id="@+id/doctorLoginInfo2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginLeft="32dp"
+        android:layout_marginTop="48dp"
+        android:layout_marginEnd="32dp"
+        android:layout_marginRight="32dp"
+        android:textColor="#333333"
+        android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.491"
+        app:layout_constraintHorizontal_bias="0.913"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <CalendarView
+        android:id="@+id/calendarView"
+        android:layout_width="296dp"
+        android:layout_height="305dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.495"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/doctorLoginInfo2" />
+
     <ScrollView
         android:id="@+id/scrollView5"
-        android:layout_width="337dp"
-        android:layout_height="329dp"
+        android:layout_width="343dp"
+        android:layout_height="242dp"
         android:layout_marginStart="16dp"
         android:layout_marginLeft="16dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="8dp"
         android:layout_marginEnd="16dp"
         android:layout_marginRight="16dp"
         android:layout_marginBottom="48dp"
@@ -58,13 +70,12 @@
                         android:text="9:00 - 10:00am" />
 
                     <TextView
-                        android:id="@+id/textView29"
+                        android:id="@+id/nineSchedule"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_weight="0.9"
                         android:gravity="center"
-                        android:padding="10sp"
-                        android:text="TextView" />
+                        android:padding="10sp" />
                 </TableRow>
 
                 <TableRow
@@ -81,13 +92,12 @@
                         android:text="10:00 - 11:00am" />
 
                     <TextView
-                        android:id="@+id/textView30"
+                        android:id="@+id/tenSchedule"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:padding="10sp"
-                        android:text="TextView" />
+                        android:padding="10sp" />
                 </TableRow>
 
                 <TableRow
@@ -104,13 +114,12 @@
                         android:text="11:00am - 12:00pm" />
 
                     <TextView
-                        android:id="@+id/textView31"
+                        android:id="@+id/elevenSchedule"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:padding="10sp"
-                        android:text="TextView" />
+                        android:padding="10sp" />
                 </TableRow>
 
                 <TableRow
@@ -128,13 +137,12 @@
                         android:text="12:00 - 1:00pm" />
 
                     <TextView
-                        android:id="@+id/textView32"
+                        android:id="@+id/twelveSchedule"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:padding="10sp"
-                        android:text="TextView" />
+                        android:padding="10sp" />
 
                 </TableRow>
 
@@ -153,13 +161,12 @@
                         android:text="1:00 - 2:00pm" />
 
                     <TextView
-                        android:id="@+id/textView98"
+                        android:id="@+id/oneSchedule"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:padding="10sp"
-                        android:text="TextView" />
+                        android:padding="10sp" />
 
                 </TableRow>
 
@@ -178,13 +185,12 @@
                         android:text="2:00 - 3:00pm" />
 
                     <TextView
-                        android:id="@+id/textView96"
+                        android:id="@+id/twoSchedule"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:padding="10sp"
-                        android:text="TextView" />
+                        android:padding="10sp" />
 
                 </TableRow>
 
@@ -203,13 +209,12 @@
                         android:text="3:00 - 4:00pm" />
 
                     <TextView
-                        android:id="@+id/textView94"
+                        android:id="@+id/threeSchedule"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:padding="10sp"
-                        android:text="TextView" />
+                        android:padding="10sp" />
 
                 </TableRow>
 
@@ -228,13 +233,12 @@
                         android:text="4:00 - 5:00pm" />
 
                     <TextView
-                        android:id="@+id/textView92"
+                        android:id="@+id/fourSchedule"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:padding="10sp"
-                        android:text="TextView" />
+                        android:padding="10sp" />
 
                 </TableRow>
 
@@ -257,6 +261,7 @@
         android:textAllCaps="true"
         android:textColor="#222222"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/calendarView" />
 

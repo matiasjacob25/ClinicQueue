@@ -8,6 +8,8 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import java.util.Date;
+
 public class database_test extends AppCompatActivity {
 
     @Override
@@ -36,8 +38,8 @@ public class database_test extends AppCompatActivity {
         EditText password = (EditText) findViewById(R.id.pwpw);
         String us = username.getText().toString();
         String pw=password.getText().toString();
-        Patient pa=new Patient(us,pw, "aaa");
-        Doctor dr=new Doctor(us,pw, "abc");
+        Patient pa=new Patient(us,pw, "aaa", 14, new Date(2021,8,17),new Gender("Male"));
+        Doctor dr=new Doctor(us,pw, "abc",new Gender("Male"),new Specialization(1));
         boolean ok=PatientDatabase.getInstance().signup(pa)&DoctorDatabase.getInstance().signup(dr);
         TextView t=(TextView)(findViewById(R.id.database));
         if(ok) {
@@ -49,7 +51,7 @@ public class database_test extends AppCompatActivity {
     }
     public void showDatabase(View view){
         TextView t=(TextView)(findViewById(R.id.database));
-        t.setText(PatientDatabase.getInstance().toString());
+        t.setText(PatientDatabase.getInstance().toString()+"\n doctor \n"+DoctorDatabase.getInstance().toString());
     }
     public void addSpecialization(View view){
         EditText t=(EditText)findViewById(R.id.textspec);
@@ -58,4 +60,20 @@ public class database_test extends AppCompatActivity {
         TextView tt=(TextView)(findViewById(R.id.database));
         tt.setText("Specialization Done!");
     }
+    public void addAppointment(View view){
+        EditText pid=(EditText)findViewById(R.id.Pid);
+        EditText did=(EditText)findViewById(R.id.Did);
+        EditText hour=(EditText)findViewById(R.id.Hour);
+        /*
+        A year y is represented by the integer y - 1900.
+A month is represented by an integer from 0 to 11; 0 is January, 1 is February, and so forth; thus 11 is December.
+         */
+        Date d = new Date(2021-1900,8-1,3,14,Integer.parseInt(hour.getText().toString()));
+        //Date d1 = new Date(2022-1900,8-1,3,13,Integer.parseInt(hour.getText().toString()));
+        AccountManager.make_appointment(Integer.parseInt(pid.getText().toString()),Integer.parseInt(did.getText().toString()), d);
+        //AccountManager.make_appointment(Integer.parseInt(pid.getText().toString()),Integer.parseInt(did.getText().toString()), d1);
+        TextView tt=(TextView)(findViewById(R.id.database));
+        tt.setText("Appointment Done!"+d.toString());
+    }
+
 }

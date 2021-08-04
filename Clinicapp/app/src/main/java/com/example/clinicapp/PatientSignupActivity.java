@@ -9,7 +9,10 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.Toast;
+
+import java.util.Date;
 
 public class PatientSignupActivity extends AppCompatActivity implements SignUp {
 
@@ -21,27 +24,20 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
 
     // for now gender selection
     @Override
-    public String getGender(View view) {
+    public String getGender(View view2) {
         //Gender gender;
         String gender = null;
+        RadioGroup view=(RadioGroup)findViewById(R.id.radioGroup2);
 
-        boolean checked = ((RadioButton) view).isChecked();
-
-        switch(view.getId()) {
+        switch(view.getCheckedRadioButtonId()) {
             case R.id.radioButtonMale:
-                if(checked) {
                     gender = "Male";
-                }
                 break;
             case R.id.radioButtonFemale:
-                if(checked) {
                     gender = "Female";
-                }
                 break;
             case R.id.radioButtonOther:
-                if(checked) {
                     gender = "Other";
-                }
                 break;
         }
         return gender;
@@ -63,10 +59,10 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
         String password = passwordEditText.getText().toString();
 
         // have the gender
-        //String gender = getGender(view);
+        Gender gender = new Gender(getGender(view));
 
         // create the new Patient
-        Patient newPatient = new Patient(username, password, username+"name");
+        Patient newPatient = new Patient(username, password, username+"name", 14, new Date(2021,8,17),gender);
 
         // check if the user can sign up
         boolean checkAndAddPatient = ((SignupProcessor) PatientDatabase.getInstance()).signup(newPatient);

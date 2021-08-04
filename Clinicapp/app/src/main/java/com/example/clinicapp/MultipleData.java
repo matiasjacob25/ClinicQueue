@@ -7,7 +7,9 @@ import com.google.firebase.database.FirebaseDatabase;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 
 public class MultipleData implements Storable{
     private HashMap<String, Integer> types=new HashMap<>();
@@ -15,11 +17,20 @@ public class MultipleData implements Storable{
 
     public MultipleData(String[] items) {
         for(String it:items){
-            types.put(it,types.size());
+            types.put(it.toLowerCase(),types.size());
         }
         path=null;
     }
-
+    public String getString(int id){
+        for (Map.Entry<String, Integer> entry : types.entrySet()) {
+            String key = entry.getKey();
+            Integer value = entry.getValue();
+            if(value.equals(id)) {
+                return key;
+            }
+        }
+        return null;
+    }
     public int get_type_id(String f){
         f=f.toLowerCase();
         if(types.containsKey(f)){
