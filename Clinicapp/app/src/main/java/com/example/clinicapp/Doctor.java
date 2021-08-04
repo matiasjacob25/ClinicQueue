@@ -66,6 +66,13 @@ public class Doctor extends User implements Appointable<DoctorAppointmentService
         return weeklyAvailability.getUpcomingAppointment();
     }
 
+    //Getters to track doctors that satisfy filters
+    public Gender getGender(){
+        return gender;
+    }
+    public Specialization getSpecialization(){
+        return specialization;
+    }
     //return -2: iff time has passed
     //return -1: iff available for booking
     //return patient id: otherwise
