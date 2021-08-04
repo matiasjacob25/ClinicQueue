@@ -50,7 +50,7 @@ public class PatientInfoActivity extends AppCompatActivity {
         textViewName.setTextColor(Color.parseColor("#333333"));
 
         TextView textViewAge = (TextView)findViewById(R.id.AgeInfo);
-        textViewName.setText(patientAge.toString());
+        textViewName.setText(((Integer)patientAge).toString());
         textViewName.setTextColor(Color.parseColor("#333333"));
 
         TextView textViewGender = (TextView)findViewById(R.id.GenderInfo);
