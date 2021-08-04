@@ -5,6 +5,7 @@ import java.util.Date;
 
 public class AppointmentService implements Serializable, Comparable<AppointmentService>, DoctorAppointmentService,PatientAppointmentService {
     private int appointment_id;
+    private static final long serialVersionUID = -5437610945421393922L;
     public AppointmentService(int appointment_id){
         this.appointment_id=appointment_id;
     }

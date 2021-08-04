@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.TreeSet;
 
 public class Schedule<T> implements Serializable {
+    private static final long serialVersionUID = -895688722400170089L;
     private TreeSet<T> past;
     private TreeSet<T> upcoming;
     private Appointable parent;
@@ -48,5 +49,22 @@ public class Schedule<T> implements Serializable {
     public List<T> getPastAppointment(){
         update();
         return new ArrayList<>(past);
+    }
+    //-1: available for booking
+    //-2: time is past
+    //>=0: patient id
+    public int checkStatus(Date a){  //return -1 iff available for booking, return -2 if time is past, return id otherwise
+        Date currTime = new Date(System.currentTimeMillis());
+        if(currTime.after(a)){
+            return -2;
+        }
+        for(T it:upcoming){
+            AppointmentService el=(AppointmentService)it;
+            if(el.getStartTime().compareTo(a)<=0&&a.compareTo(el.getEndTime())<=0){
+                return el.getPatient().getId();  //solid design notice
+            }
+            if(a.compareTo(el.getStartTime())<0)break;
+        }
+        return -1;
     }
 }

@@ -9,40 +9,45 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.ClinicApp">
+        <activity android:name=".CheckDoctorAvailibility"
+            android:parentActivityName=".PatientBookAppointmentActivity" />
+        <activity android:name=".DoctorInfoActivity"></activity>
+        <activity android:name=".PatientInfoActivity" />
         <activity
             android:name=".DoctorScheduleActivity"
             android:exported="true"
-            android:parentActivityName="com.example.clinicapp.LoggedInDoctorActivity"/>
+            android:parentActivityName=".LoggedInDoctorActivity" />
         <activity
             android:name=".LoggedInDoctorActivity"
             android:exported="true"
-            android:parentActivityName="com.example.clinicapp.DoctorLoginActivity"/>
+            android:parentActivityName=".DoctorLoginActivity" />
         <activity
             android:name=".PatientBookAppointmentActivity"
             android:exported="true"
-            android:parentActivityName="com.example.clinicapp.LoggedInPatientActivity"/>
+            android:parentActivityName=".LoggedInPatientActivity" />
         <activity
             android:name=".LoggedInPatientActivity"
             android:exported="true"
-            android:parentActivityName="com.example.clinicapp.PatientLoginActivity"/>
+            android:parentActivityName=".PatientLoginActivity" />
         <activity
             android:name=".PatientSignupActivity"
             android:label="@string/title_activity_patient_signup"
-            android:parentActivityName="com.example.clinicapp.PatientLoginActivity"/>
+            android:parentActivityName=".PatientLoginActivity" />
         <activity
             android:name=".PatientLoginActivity"
             android:label="@string/title_activity_patient_login"
-            android:parentActivityName="com.example.clinicapp.MainActivity"/>
+            android:parentActivityName=".MainActivity" />
         <activity
             android:name=".DoctorSignupActivity"
             android:label="@string/title_activity_doctor_signup"
-            android:parentActivityName="com.example.clinicapp.DoctorLoginActivity"/>
+            android:parentActivityName=".DoctorLoginActivity" />
         <activity
             android:name=".DoctorLoginActivity"
             android:label="@string/title_activity_doctor_login"
-            android:parentActivityName="com.example.clinicapp.MainActivity"/>
-        <activity android:name=".database_test"
-            android:parentActivityName="com.example.clinicapp.MainActivity"/>
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".database_test"
+            android:parentActivityName=".MainActivity" />
         <activity android:name=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

@@ -50,9 +50,28 @@ public class AccountManager implements Storable{
         current_user=DoctorDatabase.getInstance().loginCheck(username,password);
         return current_user!=-1;
     }
+
+    //return patient's id who book
+    //return -1 if bookable
+    //return -2 if time has passed or other reasons
+    public static int checkStatus(int patient_id, int doctor_id,Date d){
+        int status1=PatientDatabase.findPatientById(patient_id).checkStatus(d);
+        int status2=DoctorDatabase.findDoctorById(doctor_id).checkStatus(d);
+        if(status1==-1&&status2==-1)return -1;
+        if(status2==patient_id)return patient_id;
+        if(status1!=-1) return -2;
+        return status2;
+    }
+    public static int checkStatus(int patient_id, int doctor_id,int year,int month,int day, int hour){
+        Date d = new Date (year-1900,month-1,day,hour,0);
+        return checkStatus(patient_id,doctor_id,d);
+    }
     //return -1 if failed
     //return ids if succeeded
     public static int make_appointment(int patient_id, int doctor_id, Date time_slot){
+        if(checkStatus(patient_id,doctor_id,time_slot)!=-1){
+            return -1;
+        }
         Date start_time=time_slot;
         Date end_time=new Date(start_time.getTime()+(1000*60*60-1));
         Appointment a=new Appointment(patient_id,doctor_id,start_time,end_time);

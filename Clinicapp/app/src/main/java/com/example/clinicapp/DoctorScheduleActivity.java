@@ -2,7 +2,17 @@ package com.example.clinicapp;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.app.DatePickerDialog;
+import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.CalendarView;
+import android.widget.DatePicker;
+import android.widget.TextView;
+
+import java.util.Calendar;
+import java.util.Date;
 
 public class DoctorScheduleActivity extends AppCompatActivity {
 
@@ -10,5 +20,65 @@ public class DoctorScheduleActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_doctor_schedule);
+        Doctor d=(Doctor)AccountManager.obtainCurrentUser();
+        final int didf=d.getId();
+        initializer(-1, -1, -1, didf);
+        CalendarView c=(CalendarView)findViewById(R.id.calendarView);
+        c.setOnDateChangeListener(new CalendarView.OnDateChangeListener(){
+            @Override
+            public void onSelectedDayChange(CalendarView view, int year,
+                                            int month, int day) {
+                initializer(year,month,day,didf);
+            }
+        });
+    }
+    void call(int status){
+        Intent a = new Intent(DoctorScheduleActivity.this, PatientInfoActivity.class);
+        a.putExtra("ID",status);
+        startActivity(a);
+    }
+    void initializer(int year, int month, int day,final int didf){
+        int[] lis= new int[]{R.id.nineSchedule, R.id.tenSchedule, R.id.elevenSchedule, R.id.twelveSchedule, R.id.oneSchedule, R.id.twoSchedule, R.id.threeSchedule, R.id.fourSchedule};
+        for(int i=9;i<=16;i++){
+            TextView t=(TextView)findViewById(lis[i-9]);
+            if(year==-1){
+                t.setText("Click to select date first");
+                t.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        
+                    }
+                });
+                continue;
+            }
+            int status=DoctorDatabase.findDoctorById(didf).checkStatus(new Date(year-1900,month,day,i,0));
+            if(status==-1){
+                t.setText("No appointments");
+                t.setOnClickListener(new View.OnClickListener(){
+                    @Override
+                    public void onClick(View view){
+                    }
+                });
+            }
+            else{
+                if(status>0) {
+                    t.setText("You have an appointment with "+ PatientDatabase.findPatientById(status).getName());
+                    t.setOnClickListener(new View.OnClickListener(){
+                        @Override
+                        public void onClick(View view){
+                            call(status);
+                        }
+                    });
+                }
+                else{
+                    t.setText("Not available");
+                    t.setOnClickListener(new View.OnClickListener(){
+                        @Override
+                        public void onClick(View view){
+                        }
+                    });
+                }
+            }
+        }
     }
 }

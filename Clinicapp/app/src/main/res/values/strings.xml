@@ -12,4 +12,5 @@
     <string name="title_activity_doctor_signup">DoctorSignupActivity</string>
     <string name="title_activity_patient_login">PatientLoginActivity</string>
     <string name="title_activity_patient_signup">PatientSignupActivity</string>
+    <string name="title_activity_patient_info">PatientInfo</string>
 </resources>

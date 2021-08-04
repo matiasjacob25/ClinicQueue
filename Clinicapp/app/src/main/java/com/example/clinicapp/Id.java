@@ -3,6 +3,7 @@ package com.example.clinicapp;
 import java.io.Serializable;
 
 public abstract class Id implements Serializable {
+    private static final long serialVersionUID = 8487518122043872553L;
     private int id;
     Id(){
         id=AccountManager.assignNewId();

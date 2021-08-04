@@ -44,22 +44,22 @@
         android:ems="10"
         android:hint="Password"
         android:inputType="textPassword"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/buttonDoctorSignup"
         app:layout_constraintHorizontal_bias="0.504"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/buttonDoctorSignup"
         app:layout_constraintTop_toBottomOf="@+id/doctorSignupUsername" />
 
     <EditText
         android:id="@+id/doctorSignupUsername"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="16dp"
         android:ems="10"
         android:hint="Username"
         android:inputType="textEmailAddress"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/radioGroup" />
+        app:layout_constraintEnd_toEndOf="@+id/doctorSignupPassword"
+        app:layout_constraintStart_toStartOf="@+id/doctorSignupPassword"
+        app:layout_constraintTop_toBottomOf="@+id/doctorSpecialization" />
 
     <TextView
         android:id="@+id/genderOption5"
@@ -133,4 +133,16 @@
             android:text="Other"
             android:textSize="20sp" />
     </RadioGroup>
+
+    <EditText
+        android:id="@+id/doctorSpecialization"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:ems="10"
+        android:hint="Specialization"
+        android:inputType="textEmailAddress"
+        app:layout_constraintEnd_toEndOf="@+id/doctorSignupUsername"
+        app:layout_constraintStart_toStartOf="@+id/doctorSignupUsername"
+        app:layout_constraintTop_toBottomOf="@+id/radioGroup" />
 </androidx.constraintlayout.widget.ConstraintLayout>

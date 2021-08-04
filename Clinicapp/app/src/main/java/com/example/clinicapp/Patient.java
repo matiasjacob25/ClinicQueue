@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 
 public class Patient extends User implements Appointable<PatientAppointmentService>, Serializable {
+    private static final long serialVersionUID = -5647326180592126150L;
     private int age;
     private Date birthday;
     private Gender gender;
@@ -22,19 +23,19 @@ public class Patient extends User implements Appointable<PatientAppointmentServi
         doctorsSeen=new HashSet<>();
     }
 
-    public String get_patient_name() {
+    public String getPatientName() {
         return getName();
     }
 
-    public int get_patient_age() {
+    public int getPatientAge() {
         return age;
     }
 
-    public Date get_patient_bday() {
+    public Date getPatientBday() {
         return birthday;
     }
 
-    public Gender get_patient_gender() {
+    public Gender getPatientGender() {
         return gender;
     }
 
@@ -42,6 +43,7 @@ public class Patient extends User implements Appointable<PatientAppointmentServi
     public void fillSchedule(PatientAppointmentService a){
         //I only added basic stuffs so modify it later
         boolean success=Appointments.add_appointment(a);
+        //if success==false, raise error
     }
     //will be called from Schedule class
     @Override
@@ -51,5 +53,11 @@ public class Patient extends User implements Appointable<PatientAppointmentServi
     }
     public List<PatientAppointmentService> getUpcomingAppointments(){
         return Appointments.getUpcomingAppointment();
+    }
+    //return -2: iff time has passed
+    //return -1: iff available for booking
+    //return patient id: otherwise
+    public int checkStatus(Date timeslot){
+        return Appointments.checkStatus(timeslot);
     }
 }

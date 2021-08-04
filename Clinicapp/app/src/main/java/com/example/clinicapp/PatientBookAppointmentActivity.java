@@ -2,6 +2,7 @@ package com.example.clinicapp;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -24,13 +25,25 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_patient_book_appointment);
+        initializer();
+    }
+    void initializer(){
+        // MAYBE A HELPER METHOD FOR THIS
+        // find the patient
+        Patient curPatient = (Patient) AccountManager.obtainCurrentUser();
 
+        // add a welcome message for the logged in user
+        TextView loginInfo = (TextView) findViewById(R.id.patientLoginInfo);
+        loginInfo.setText("Hi, " + curPatient.getUsername());
+        loginInfo.setTextColor(Color.parseColor("#333333"));
+
+        // add the specializations to the spinner
         Spinner spinner = findViewById(R.id.spinner);
 
         // get doctor names
-        List<String> arrayList = Specialization.getList();
+        List<String> specializationsList = Specialization.getList();
 
-        ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, arrayList);
+        ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, specializationsList);
         arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setAdapter(arrayAdapter);
 
@@ -48,6 +61,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
         // get every doctor's id alphabetically
         List<Integer> ids = DoctorDatabase.getInstance().findByFilter(null);
 
+
         // find the table layout
         TableLayout layout = (TableLayout) findViewById(R.id.doctorList);
 
@@ -58,17 +72,29 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
             // get the current doctor and set the name
             Doctor curDoctor = DoctorDatabase.findDoctorById(i);
             String curName = curDoctor.getUsername();
+            int did = curDoctor.getId();
             // create a new TextView and set the text as the name of the current doctor
             TextView textView = new TextView(PatientBookAppointmentActivity.this);
             textView.setText(curName);
             // add styling
             textView.setPadding(10,10,10,10);
             textView.setTextColor(Color.parseColor("#333333"));
-            //textView.setOnClickListener();
+            textView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    openCheckDoctor(did);
+                }
+            });
             // add the TextView to the row
             tableRow.addView(textView);
             // then add the row to the layout
             layout.addView(tableRow);
         }
+    }
+
+    public void openCheckDoctor(int did){
+        Intent intent = new Intent(this, CheckDoctorAvailibility.class);
+        intent.putExtra("ID", did);
+        startActivity(intent);
     }
 }

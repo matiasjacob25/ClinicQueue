@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Set;
 
 public class Doctor extends User implements Appointable<DoctorAppointmentService>, Serializable {
+    private static final long serialVersionUID = -7955893676026300805L;
     private Gender gender;
     private Specialization specialization;
     private Schedule<DoctorAppointmentService> weeklyAvailability;  // AppointmentService is an abstract class
@@ -71,5 +72,11 @@ public class Doctor extends User implements Appointable<DoctorAppointmentService
     }
     public Specialization getSpecialization(){
         return specialization;
+    }
+    //return -2: iff time has passed
+    //return -1: iff available for booking
+    //return patient id: otherwise
+    public int checkStatus(Date timeslot){
+        return weeklyAvailability.checkStatus(timeslot);
     }
 }
