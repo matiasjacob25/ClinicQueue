@@ -23,19 +23,19 @@ public class Patient extends User implements Appointable<PatientAppointmentServi
         doctorsSeen=new HashSet<>();
     }
 
-    public String get_patient_name() {
+    public String getPatientNname() {
         return getName();
     }
 
-    public int get_patient_age() {
+    public int getPatientAge() {
         return age;
     }
 
-    public Date get_patient_bday() {
+    public Date getPatientBday() {
         return birthday;
     }
 
-    public Gender get_patient_gender() {
+    public Gender getPatientGender() {
         return gender;
     }
 
