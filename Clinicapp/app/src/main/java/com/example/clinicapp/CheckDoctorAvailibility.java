@@ -134,6 +134,7 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
                     t.setOnClickListener(new View.OnClickListener(){
                         @Override
                         public void onClick(View view){
+                            //add some code in future
                         }
                     });
                 }

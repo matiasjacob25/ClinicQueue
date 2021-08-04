@@ -32,6 +32,11 @@ public class DoctorScheduleActivity extends AppCompatActivity {
             }
         });
     }
+    void call(int status){
+        Intent a = new Intent(DoctorScheduleActivity.this, PatientInfoActivity.class);
+        a.putExtra("ID",status);
+        startActivity(a);
+    }
     void initializer(int year, int month, int day,final int didf){
         int[] lis= new int[]{R.id.nineSchedule, R.id.tenSchedule, R.id.elevenSchedule, R.id.twelveSchedule, R.id.oneSchedule, R.id.twoSchedule, R.id.threeSchedule, R.id.fourSchedule};
         for(int i=9;i<=16;i++){
@@ -41,6 +46,7 @@ public class DoctorScheduleActivity extends AppCompatActivity {
                 t.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
+                        
                     }
                 });
                 continue;
@@ -60,6 +66,7 @@ public class DoctorScheduleActivity extends AppCompatActivity {
                     t.setOnClickListener(new View.OnClickListener(){
                         @Override
                         public void onClick(View view){
+                            call(status);
                         }
                     });
                 }

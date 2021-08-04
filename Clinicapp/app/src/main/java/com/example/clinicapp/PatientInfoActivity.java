@@ -16,7 +16,9 @@ public class PatientInfoActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_patient_info);
         Intent intent = getIntent();
-        int patient_id = Integer.parseInt(intent.getStringExtra("ID"));
+
+        Bundle bundle=intent.getExtras();
+        int patient_id = (int)bundle.get("ID");
         Patient p = PatientDatabase.findPatientById(patient_id);
         //display patient information
 
@@ -39,19 +41,19 @@ public class PatientInfoActivity extends AppCompatActivity {
         //TextView textViewGender = new TextView(DoctorLoginActivity.this);
         //textViewGender.setText(patientGender);
 
-        Textview textViewName = (TextView)findViewById(R.id.PatientName);
+        TextView textViewName = (TextView)findViewById(R.id.PatientName);
         textViewName.setText(patientName);
         textViewName.setTextColor(Color.parseColor("#333333"));
 
-        Textview textViewBday = (TextView)findViewById(R.id.BdayInfo);
+        TextView textViewBday = (TextView)findViewById(R.id.BdayInfo);
         textViewName.setText(patientBday);
         textViewName.setTextColor(Color.parseColor("#333333"));
 
-        Textview textViewAge = (TextView)findViewById(R.id.AgeInfo);
-        textViewName.setText(patientAge);
+        TextView textViewAge = (TextView)findViewById(R.id.AgeInfo);
+        textViewName.setText(patientAge.toString());
         textViewName.setTextColor(Color.parseColor("#333333"));
 
-        Textview textViewGender = (TextView)findViewById(R.id.GenderInfo);
+        TextView textViewGender = (TextView)findViewById(R.id.GenderInfo);
         textViewName.setText(patientGender);
         textViewName.setTextColor(Color.parseColor("#333333"));
 

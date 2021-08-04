@@ -23,7 +23,7 @@ public class Patient extends User implements Appointable<PatientAppointmentServi
         doctorsSeen=new HashSet<>();
     }
 
-    public String getPatientNname() {
+    public String getPatientName() {
         return getName();
     }
 
