@@ -28,7 +28,8 @@ public class PatientInfoActivity extends AppCompatActivity {
         String patientName = p.getPatientName();
         String patientBday =  p.getPatientBday().toString();
         int patientAge = p.getPatientAge();
-        String patientGender = p.getPatientGender().toString();
+        String patientGender = p.getPatientGender().getString();
+
 
         // Patient info
         TextView textViewName = (TextView) findViewById(R.id.PatientName);
@@ -43,9 +44,44 @@ public class PatientInfoActivity extends AppCompatActivity {
         textViewAge.setText(((Integer)patientAge).toString());
         textViewAge.setTextColor(Color.parseColor("#333333"));
 
+
         TextView textViewGender = (TextView) findViewById(R.id.GenderInfo);
         textViewGender.setText(patientGender);
         textViewGender.setTextColor(Color.parseColor("#333333"));
+
+        /*
+        // get the prev seen doctors list or hashmap/set
+        List<PatientAppointmentService> prevSeeNDoctors = curPatient.getUpcomingAppointments();
+
+        // find the table layout
+        TableLayout layout = (TableLayout) findViewById(R.id.prevSeenDoctorList);
+
+        // add each upcoming appointment to the table
+        for (Doctor curDoctor : prevSeeNDoctors) {
+            // create a table row
+            TableRow tableRow = new TableRow(PatientInfoActivity.this);
+
+            // get the current doctor maybe?
+            Doctor curDoctor = appointment.getDoctor();
+            String curName = curDoctor.getName();
+
+            // create a new TextView and set the text as the name of the current doctor
+            TextView textViewDoctor = new TextView(PatientInfoActivity.this);
+            textViewDoctor.setText(curName);
+
+            // add styling
+            textViewDoctor.setPadding(10,10,10,10);
+            textViewDoctor.setTextColor(Color.parseColor("#333333"));
+
+            //textViewDate.setOnClickListener();
+            //textViewDoctor.setOnClickListener();
+
+            // add TextViews to the row
+            tableRow.addView(textViewDoctor);
+            // then add the row to the layout
+            layout.addView(tableRow);
+        }
+         */
         
     }
 }
