@@ -15,4 +15,7 @@ public class Gender implements Serializable {
     static MultipleData getInstance(){
         return types;
     }
+    static public String getString(int id){
+        return types.getString(id);
+    }
 }
