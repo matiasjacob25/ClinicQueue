@@ -1,24 +1,25 @@
 package com.example.clinicapp;
 
 public class SpecializationFilter extends Filter{
-    int genderID;
-    String gender;
+    String spec;
 
     //Choose between the two constructor options
-    public SpecializationFilter(String gender) {
-        this.gender = gender;
+    public SpecializationFilter(String spec) {
+        this.spec = spec;
     }
-    public SpecializationFilter(int genderID) {
-        this.genderID = genderID;
+    public SpecializationFilter(int specFilterType) {
+        filterTypeID = specFilterType;
     }
 
+    //Implementation relies on Specialization id rather than Specialization string
     @Override
-    public boolean match(User d) {
-        //Do we want to restrict this to Doctors only?
-        d.
-
-
-
+    public boolean match(User user) {
+        if (user instanceof Doctor) {
+            Doctor d = (Doctor)user;
+            if (d.getSpecialization().type_id == filterTypeID){
+                return true;
+            }
+        }
         return false;
     }
 }

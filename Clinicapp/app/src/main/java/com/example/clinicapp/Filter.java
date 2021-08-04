@@ -1,7 +1,7 @@
 package com.example.clinicapp;
 
 public abstract class Filter {
-    int typeId;
+    int filterTypeID;
 
     public abstract boolean match(User a);  //must check the class of a
 }

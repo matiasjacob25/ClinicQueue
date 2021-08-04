@@ -72,5 +72,4 @@ public class Doctor extends User implements Appointable<DoctorAppointmentService
     public Specialization getSpecialization(){
         return specialization;
     }
-
 }
