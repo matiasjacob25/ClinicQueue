@@ -64,4 +64,13 @@ public class Doctor extends User implements Appointable<DoctorAppointmentService
     public List<DoctorAppointmentService> getUpcomingAppointments(){
         return weeklyAvailability.getUpcomingAppointment();
     }
+
+    //Getters to track doctors that satisfy filters
+    public Gender getGender(){
+        return gender;
+    }
+    public Specialization getSpecialization(){
+        return specialization;
+    }
+
 }
