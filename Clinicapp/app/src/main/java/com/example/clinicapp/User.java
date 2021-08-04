@@ -2,6 +2,7 @@ package com.example.clinicapp;
 import java.io.Serializable;
 import java.lang.Math;
 public class User extends Id implements Serializable, Comparable<User>{
+    private static final long serialVersionUID = -8035191354951650834L;
     private String username;
     private String password;
     private String name;

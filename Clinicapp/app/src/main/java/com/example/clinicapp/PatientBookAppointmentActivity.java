@@ -25,7 +25,9 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_patient_book_appointment);
-
+        initializer();
+    }
+    void initializer(){
         // MAYBE A HELPER METHOD FOR THIS
         // find the patient
         Patient curPatient = (Patient) AccountManager.obtainCurrentUser();
@@ -80,7 +82,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
             textView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                   openCheckDoctor(did);
+                    openCheckDoctor(did);
                 }
             });
             // add the TextView to the row

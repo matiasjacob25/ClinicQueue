@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.Date;
 
 public class Appointment extends Id implements Serializable{
+    private static final long serialVersionUID = -6705218821392805996L;
     private int patient;
     private int doctor;
     private Date startTime;
