@@ -75,8 +75,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="0.9"
                         android:gravity="center"
-                        android:padding="10sp"
-                        android:text="TextView" />
+                        android:padding="10sp" />
                 </TableRow>
 
                 <TableRow
@@ -98,8 +97,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:padding="10sp"
-                        android:text="TextView" />
+                        android:padding="10sp" />
                 </TableRow>
 
                 <TableRow
@@ -121,8 +119,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:padding="10sp"
-                        android:text="TextView" />
+                        android:padding="10sp" />
                 </TableRow>
 
                 <TableRow
@@ -145,8 +142,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:padding="10sp"
-                        android:text="TextView" />
+                        android:padding="10sp" />
 
                 </TableRow>
 
@@ -170,8 +166,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:padding="10sp"
-                        android:text="TextView" />
+                        android:padding="10sp" />
 
                 </TableRow>
 
@@ -195,8 +190,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:padding="10sp"
-                        android:text="TextView" />
+                        android:padding="10sp" />
 
                 </TableRow>
 
@@ -220,8 +214,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:padding="10sp"
-                        android:text="TextView" />
+                        android:padding="10sp" />
 
                 </TableRow>
 
@@ -245,8 +238,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:padding="10sp"
-                        android:text="TextView" />
+                        android:padding="10sp" />
 
                 </TableRow>
 
