@@ -20,7 +20,16 @@ public class DoctorScheduleActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_doctor_schedule);
-        Doctor d=(Doctor)AccountManager.obtainCurrentUser();
+
+        //find the logged in Doctor
+        Doctor d = (Doctor)AccountManager.obtainCurrentUser();
+
+        // add a welcome message for the logged in user
+        TextView loginInfo=(TextView)findViewById(R.id.doctorLoginInfo2);
+        loginInfo.setText("Hello, " + d.getUsername());
+        loginInfo.setTextColor(Color.parseColor("#333333"));
+
+        // other stuff to comment later
         final int didf=d.getId();
         initializer(-1, -1, -1, didf);
         CalendarView c=(CalendarView)findViewById(R.id.calendarView);
