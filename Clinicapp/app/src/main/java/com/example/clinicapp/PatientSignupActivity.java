@@ -5,12 +5,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.Toast;
+
+import java.util.Date;
 
 public class PatientSignupActivity extends AppCompatActivity implements SignUp {
 
@@ -22,27 +24,20 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
 
     // for now gender selection
     @Override
-    public String getGender(View view) {
+    public String getGender(View view2) {
         //Gender gender;
         String gender = null;
+        RadioGroup view=(RadioGroup)findViewById(R.id.radioGroup2);
 
-        boolean checked = ((RadioButton) view).isChecked();
-
-        switch(view.getId()) {
+        switch(view.getCheckedRadioButtonId()) {
             case R.id.radioButtonMale:
-                if(checked) {
                     gender = "Male";
-                }
                 break;
             case R.id.radioButtonFemale:
-                if(checked) {
                     gender = "Female";
-                }
                 break;
             case R.id.radioButtonOther:
-                if(checked) {
                     gender = "Other";
-                }
                 break;
         }
         return gender;
@@ -50,31 +45,43 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
 
     @Override
     public void addUser(View view) {
+        // create new Intent after signing up to go back to Log in page
         Intent intent = new Intent(this, PatientLoginActivity.class);
 
         //add patient to the database
-        EditText fullNameEditText = (EditText) findViewById(R.id.editTextFullName);
+        EditText fullNameEditText = (EditText) findViewById(R.id.patientName);
         String fullName = fullNameEditText.getText().toString();
 
-        EditText emailEditText = (EditText) findViewById(R.id.editTextTextEmailAddress);
-        String username = emailEditText.getText().toString();
+        EditText usernameEditText = (EditText) findViewById(R.id.patientSignupUsername);
+        String username = usernameEditText.getText().toString();
 
-        EditText passwordEditText = (EditText) findViewById(R.id.editTextTextPassword);
+        EditText passwordEditText = (EditText) findViewById(R.id.patientSignupPassword);
         String password = passwordEditText.getText().toString();
 
         // have the gender
-        String gender = getGender(view);
+        Gender gender = new Gender(getGender(view));
 
-        Patient newPatient = new Patient(username, password);
-        boolean success = PatientDatabase.getInstance().signup(newPatient);
-        if(success){
-            //pass the new Patient to the database
-            Button patientButton = (Button) findViewById(R.id.buttonSignup);
+        // create the new Patient
+        Patient newPatient = new Patient(username, password, username+"name", 14, new Date(2021,8,17),gender);
+
+        // check if the user can sign up
+        boolean checkAndAddPatient = ((SignupProcessor) PatientDatabase.getInstance()).signup(newPatient);
+
+        if(checkAndAddPatient){
+            // return to the Patient Login page
+            Button patientButton = (Button) findViewById(R.id.buttonPatientSignup);
             startActivity(intent);
         }
         else{
-            //when signup is failed
+            //when signup is failed bc the username is already in use
 
+            // password rules??????
+
+            Context context = getApplicationContext();
+            CharSequence m = "A patient with given username already exists";
+            int duration = Toast.LENGTH_LONG;
+            Toast toast = Toast.makeText(context, m, duration);
+            toast.show();
         }
     }
 

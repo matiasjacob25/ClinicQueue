@@ -5,12 +5,8 @@ public class DoctorDatabase extends Database{
         super();
     }
     private static DoctorDatabase instance=new DoctorDatabase();
-    public static DoctorDatabase getInstance(){
-        return instance;
-    }
-    public static void removeDoctor(int id){
-        instance.removeItem(id);
-    }
+    public static DoctorDatabase getInstance(){ return instance;}
+    public static void removeDoctor(int id){instance.removeItem(id);}
     public static Doctor findDoctorById(int id){
         return (Doctor)instance.findById(id);
     }

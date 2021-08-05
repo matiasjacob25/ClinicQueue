@@ -6,7 +6,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
@@ -20,19 +19,20 @@ public class PatientLoginActivity extends AppCompatActivity implements Login {
 
     @Override
     public void login(View view) {
-        //validate and log in
-        EditText emailEditText = (EditText) findViewById(R.id.editTextTextEmailAddress);
-        String emailInput = emailEditText.getText().toString();
+        // get username and password inputs
+        EditText usernameEditText = (EditText) findViewById(R.id.patientUsername);
+        String username = usernameEditText.getText().toString();
 
-        EditText passwordEditText = (EditText) findViewById(R.id.editTextTextPassword);
-        String passwordInput = passwordEditText.getText().toString();
+        EditText passwordEditText = (EditText) findViewById(R.id.patientPassword);
+        String password = passwordEditText.getText().toString();
 
+        // check if the user exists
+        boolean correctCredentials = AccountManager.loginAsPatient(username,password);
 
-        User correctCredentials = ((LoginChecker)PatientDatabase.getInstance()).login(emailInput, passwordInput);
-
-        if (correctCredentials!=null) {
-            //Intent intent = new Intent(this, LoggedInPatientActivity.class);
-            //startActivity(intent);
+        // if the entered username and password are correct log in as Patient ow show error msg
+        if (correctCredentials) {
+            Intent intent = new Intent(this, LoggedInPatientActivity.class);
+            startActivity(intent);
         } else {
             Context context = getApplicationContext();
             CharSequence m = "Wrong email or password Please try again";

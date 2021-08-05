@@ -12,8 +12,12 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        PatientDatabase.getInstance();
-        DoctorDatabase.getInstance(); //how to get
+        DataSaver.load(PatientDatabase.getInstance());
+        DataSaver.load(DoctorDatabase.getInstance());
+        DataSaver.load(AppointmentDatabase.getInstance());
+        DataSaver.load(Specialization.getInstance());
+        DataSaver.load(Gender.getInstance());
+        DataSaver.load(AccountManager.getInstance());
     }
     //added by Koichi
     //to be deleted later

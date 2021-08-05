@@ -5,6 +5,6 @@ import android.content.Context;
 
 public interface Storable extends Serializable {
     public String get_path();
-    public void save_data();
-    public void load_data();
+    public void load_data(Object a);
+    public Serializable get_my_copy();
 }

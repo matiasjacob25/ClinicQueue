@@ -1,5 +1,5 @@
 package com.example.clinicapp;
 
 public interface LoginChecker {
-    User login(String username, String signup);  //return null if login fails
+    int loginCheck(String username, String signup);  //return -1 if login fails
 }
