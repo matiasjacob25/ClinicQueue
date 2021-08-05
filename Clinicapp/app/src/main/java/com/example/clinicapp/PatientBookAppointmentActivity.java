@@ -27,7 +27,13 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
         setContentView(R.layout.activity_patient_book_appointment);
         initializer();
     }
+    GenderFilter genderFilter;
+    SpecializationFilter specializationFilter;
+
     void initializer(){
+        genderFilter=null;
+        specializationFilter=null;
+
         // MAYBE A HELPER METHOD FOR THIS
         // find the patient
         Patient curPatient = (Patient) AccountManager.obtainCurrentUser();
@@ -37,12 +43,48 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
         loginInfo.setText("Hi, " + curPatient.getUsername());
         loginInfo.setTextColor(Color.parseColor("#333333"));
 
-        // add the specializations to the spinner
-        Spinner spinner = findViewById(R.id.spinner);
 
         // get doctor names
-        List<String> specializationsList = Specialization.getList();
+        setGender();
+        setSpecialization();
 
+        // get every doctor's id alphabetically
+        createTable();
+
+    }
+    private void setGender(){
+        List<String> genderList = Gender.getInstance().getList();
+        genderList.add(0, "Not selected..");
+        // add the specializations to the spinner
+        Spinner spinner = findViewById(R.id.spinner2);
+        ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, genderList);
+        arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinner.setAdapter(arrayAdapter);
+
+        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                String gender = parent.getItemAtPosition(position).toString();
+                if(gender=="Not selected.."){
+                    genderFilter=null;
+                }
+                else {
+                    genderFilter = new GenderFilter(gender);
+                }
+                createTable();
+            }
+            @Override
+            public void onNothingSelected(AdapterView <?> parent) {
+                specializationFilter=null;
+                createTable();
+            }
+        });
+    }
+    private void setSpecialization(){
+        List<String> specializationsList = Specialization.getList();
+        specializationsList.add(0, "Not selected..");
+        // add the specializations to the spinner
+        Spinner spinner = findViewById(R.id.spinner);
         ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, specializationsList);
         arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setAdapter(arrayAdapter);
@@ -50,22 +92,27 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                String tutorialsName = parent.getItemAtPosition(position).toString();
-                Toast.makeText(parent.getContext(), "Selected: " + tutorialsName, Toast.LENGTH_LONG).show();
+                String specName = parent.getItemAtPosition(position).toString();
+                if(specName=="Not selected.."){
+                    specializationFilter=null;
+                }
+                else {
+                    specializationFilter = new SpecializationFilter(specName);
+                }
+                createTable();
             }
             @Override
             public void onNothingSelected(AdapterView <?> parent) {
+                specializationFilter=null;
+                createTable();
             }
         });
-
-        // get every doctor's id alphabetically
-        List<Integer> ids = DoctorDatabase.getInstance().findByFilter(null);
-
-
+    }
+    private void createTable(){
+        List<Integer> ids = DoctorDatabase.getInstance().findByFilter(new Filter[]{genderFilter,specializationFilter});
         // find the table layout
         TableLayout layout = (TableLayout) findViewById(R.id.doctorList);
-
-
+        layout.removeAllViews();
         for (int i : ids) {
             // create a table row
             TableRow tableRow = new TableRow(PatientBookAppointmentActivity.this);

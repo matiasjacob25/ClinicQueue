@@ -1,11 +1,10 @@
 package com.example.clinicapp;
 
 public class SpecializationFilter extends Filter{
-    String spec;
 
     //Choose between the two constructor options
     public SpecializationFilter(String spec) {
-        this.spec = spec;
+        filterTypeID=Specialization.getInstance().get_type_id(spec);
     }
     public SpecializationFilter(int specFilterType) {
         filterTypeID = specFilterType;
