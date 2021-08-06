@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.TableLayout;
 import android.widget.TableRow;
@@ -25,7 +26,7 @@ public class LoggedInPatientActivity extends AppCompatActivity {
         // add a welcome message for the logged in user
         TextView loginInfo=(TextView)findViewById(R.id.patientLoginInfo);
         loginInfo.setText("Hi, " + curPatient.getUsername());
-        loginInfo.setTextColor(Color.parseColor("#333333"));
+        loginInfo.setTextAppearance(R.style.UserHiStyle);
 
         // get the upcoming appointments
         List<PatientAppointmentService> appointments = curPatient.getUpcomingAppointments();
@@ -37,6 +38,8 @@ public class LoggedInPatientActivity extends AppCompatActivity {
         for (PatientAppointmentService appointment : appointments) {
             // create a table row
             TableRow tableRow = new TableRow(LoggedInPatientActivity.this);
+            //add styling to added row
+            tableRow.setGravity(Gravity.CENTER_HORIZONTAL);
 
             // get the current doctor
             Doctor curDoctor = appointment.getDoctor();
