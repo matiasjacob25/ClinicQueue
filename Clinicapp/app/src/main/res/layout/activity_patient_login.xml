@@ -7,10 +7,10 @@
     tools:context=".PatientLoginActivity">
 
     <ImageView
-        android:id="@+id/imageView2"
+        android:id="@+id/backgroundImage2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:src="@drawable/login_background"
+        android:src="@drawable/option1"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -20,26 +20,28 @@
         android:id="@+id/imageView5"
         android:layout_width="250dp"
         android:layout_height="182dp"
-        android:layout_marginTop="146dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="96dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginRight="16dp"
         android:src="@drawable/CliniQueue"
-        app:layout_constraintBottom_toTopOf="@+id/patientLogin"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.503"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/imageView2"
-        app:layout_constraintVertical_bias="0.423" />
+        app:layout_constraintTop_toTopOf="@+id/backgroundImage2" />
 
     <TextView
         android:id="@+id/patientLogin"
         android:layout_width="249dp"
         android:layout_height="169dp"
-        android:layout_marginTop="160dp"
+        android:layout_marginTop="176dp"
         android:gravity="center"
         android:text="Patient Login"
         android:textColor="@android:color/white"
         android:textSize="34sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/imageView5"
+        app:layout_constraintStart_toStartOf="@+id/imageView5"
         app:layout_constraintTop_toTopOf="parent" />
 
     <Button
@@ -51,7 +53,7 @@
         android:paddingLeft="50dp"
         android:paddingRight="50dp"
         android:text="Login"
-        app:backgroundTint="@color/teal_700"
+        app:backgroundTint="#1E88E5"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
