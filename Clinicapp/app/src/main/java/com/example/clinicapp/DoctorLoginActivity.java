@@ -14,6 +14,7 @@ public class DoctorLoginActivity extends AppCompatActivity implements Login{
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getSupportActionBar().hide();
         setContentView(R.layout.activity_doctor_login);
     }
     @Override
