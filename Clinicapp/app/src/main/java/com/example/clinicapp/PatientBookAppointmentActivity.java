@@ -28,6 +28,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setTitle("Back");
         setContentView(R.layout.activity_patient_book_appointment);
         initializer();
     }
@@ -137,8 +138,8 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
             int bottomMargin=20;
             tableRowParams.setMargins(leftMargin, topMargin, rightMargin, bottomMargin);
             tableRow.setLayoutParams(tableRowParams);
-            int babyMagenta = getResources().getColor(R.color.babyMagenta);
-            tableRow.setBackgroundColor(babyMagenta);
+            int DoctorElementBackgroundColor = getResources().getColor(R.color.DoctorElementBackgroundColor);
+            tableRow.setBackgroundColor(DoctorElementBackgroundColor);
             tableRow.setGravity(Gravity.CENTER_HORIZONTAL);
             // add styling to TextView text
             textView.setTextAppearance(R.style.DoctorListElementStyle);

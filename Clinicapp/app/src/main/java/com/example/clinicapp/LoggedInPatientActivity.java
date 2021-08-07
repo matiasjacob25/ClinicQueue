@@ -18,6 +18,7 @@ public class LoggedInPatientActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setTitle("Back");
         setContentView(R.layout.activity_logged_in_patient);
 
         // find the patient
