@@ -57,7 +57,7 @@ public abstract class Database implements Storable, LoginChecker, SignupProcesso
             boolean pass = true;
             if (filters != null) {
                 for (Filter f : filters) {
-                    pass &= f.match((User)a);
+                    if(f!=null) pass &= f.match((User)a);
                 }
             }
             if (pass) {

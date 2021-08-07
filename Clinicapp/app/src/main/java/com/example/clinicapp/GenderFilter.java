@@ -1,11 +1,10 @@
 package com.example.clinicapp;
 
 public class GenderFilter extends Filter {
-    String gender;
 
     //Choose between the two constructor options
     public GenderFilter(String spec) {
-        this.gender = gender;
+        this.filterTypeID = Gender.getInstance().get_type_id(spec);
     }
     public GenderFilter(int genderFilterType) {
         this.filterTypeID = genderFilterType;
@@ -16,7 +15,7 @@ public class GenderFilter extends Filter {
     public boolean match(User user) {
         if (user instanceof Doctor) {
             Doctor d = (Doctor)user;
-            if (d.getSpecialization().type_id == filterTypeID){
+            if (d.getGender().type_id == filterTypeID){
                 return true;
             }
         }

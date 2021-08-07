@@ -57,7 +57,6 @@ public class DoctorSignupActivity extends AppCompatActivity implements SignUp {
         // add Specialization (ask Koichi)
         EditText specializationEditText = (EditText) findViewById(R.id.doctorSpecialization);
         String specialization = specializationEditText.getText().toString();
-        Specialization.add_specialization(specialization);
 
         EditText usernameEditText = (EditText) findViewById(R.id.doctorSignupUsername);
         String username = usernameEditText.getText().toString();
@@ -69,7 +68,7 @@ public class DoctorSignupActivity extends AppCompatActivity implements SignUp {
         Gender gender = new Gender(getGender(view));
 
         // create the new Patient
-        Doctor newDoctor = new Doctor(username, password, fullName, gender,new Specialization(1));
+        Doctor newDoctor = new Doctor(username, password, fullName, gender,new Specialization(specialization));
 
         // check if the user can sign up
         boolean checkAndAddDoctor = ((SignupProcessor) DoctorDatabase.getInstance()).signup(newDoctor);
