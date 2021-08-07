@@ -6,6 +6,16 @@
     android:layout_height="match_parent"
     tools:context=".DoctorLoginActivity">
 
+    <ImageView
+        android:id="@+id/backgroundImage3"
+        android:layout_width="448dp"
+        android:layout_height="763dp"
+        android:src="@drawable/option1"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -13,18 +23,20 @@
 
         <TextView
             android:id="@+id/patientLogin"
-            android:layout_width="256dp"
-            android:layout_height="176dp"
+            android:layout_width="303dp"
+            android:layout_height="152dp"
             android:layout_marginStart="16dp"
             android:layout_marginLeft="16dp"
-            android:layout_marginTop="64dp"
+            android:layout_marginTop="96dp"
             android:layout_marginEnd="16dp"
             android:layout_marginRight="16dp"
             android:gravity="center"
+            android:padding="10dp"
             android:text="CliniQueue Doctor Login"
-            android:textColor="@android:color/black"
-            android:textSize="34sp"
+            android:textColor="@android:color/white"
+            android:textSize="45sp"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -32,11 +44,14 @@
             android:id="@+id/doctorUsername"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="128dp"
+            android:layout_marginTop="96dp"
             android:layout_marginBottom="192dp"
             android:ems="10"
+            android:focusable="true"
             android:hint="Username"
             android:inputType="textEmailAddress"
+            android:textColor="@android:color/white"
+            android:textColorHint="@android:color/white"
             app:layout_constraintBottom_toTopOf="@+id/doctorPassword"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -48,8 +63,11 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:ems="10"
+            android:focusable="true"
             android:hint="Password"
             android:inputType="textPassword"
+            android:textColor="@android:color/white"
+            android:textColorHint="@android:color/white"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/doctorUsername" />
@@ -63,6 +81,7 @@
             android:paddingLeft="50dp"
             android:paddingRight="50dp"
             android:text="Login"
+            app:backgroundTint="#1E88E5"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/doctorPassword" />
