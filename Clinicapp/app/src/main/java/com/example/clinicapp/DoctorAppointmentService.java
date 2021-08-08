@@ -7,5 +7,6 @@ public interface DoctorAppointmentService {
     public Patient getPatient();
     public Date getStartTime();
     public Date getEndTime();
+    public int getId();
 }
 
