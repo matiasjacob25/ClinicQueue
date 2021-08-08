@@ -38,6 +38,10 @@ public class Patient extends User implements Appointable<PatientAppointmentServi
     public Gender getPatientGender() {
         return gender;
     }
+    
+    public Set<Integer> getDoctorsSeen() {
+        return doctorsSeen;
+    }
 
     @Override
     public void fillSchedule(PatientAppointmentService a){
