@@ -66,6 +66,13 @@ public class AccountManager implements Storable{
         Date d = new Date (year-1900,month-1,day,hour,0);
         return checkStatus(patient_id,doctor_id,d);
     }
+    public static void cancel_appointment(int appointment_id){
+        AppointmentService appointment = new AppointmentService(appointment_id);
+        appointment.getPatient().cancelSchedule((PatientAppointmentService)appointment);
+        appointment.getDoctor().cancelSchedule((DoctorAppointmentService)appointment);
+        DataSaver.save(DoctorDatabase.getInstance());
+        DataSaver.save(PatientDatabase.getInstance());
+    }
     //return -1 if failed
     //return ids if succeeded
     public static int make_appointment(int patient_id, int doctor_id, Date time_slot){
@@ -86,9 +93,10 @@ public class AccountManager implements Storable{
             DataSaver.save(PatientDatabase.getInstance());
         }
         catch(Exception e){
-            AppointmentDatabase.cancelAppointment(a.getId());
+            cancel_appointment(a.getId());
             return -1;
         }
         return a.getId();
     }
+
 }

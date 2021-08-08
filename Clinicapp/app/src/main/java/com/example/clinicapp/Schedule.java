@@ -9,6 +9,7 @@ import java.util.TreeSet;
 public class Schedule<T> implements Serializable {
     private static final long serialVersionUID = -895688722400170089L;
     private TreeSet<T> past;
+    private TreeSet<T> cancelled;
     private TreeSet<T> upcoming;
     private Appointable parent;
     Schedule(Appointable a){
@@ -42,6 +43,16 @@ public class Schedule<T> implements Serializable {
         update();
         return true;
     }
+    public void cancel_appointment(T a){
+        if(past.contains(a)){
+            cancelled.add(a);
+            past.remove(a);
+        }
+        if(upcoming.contains(a)){
+            cancelled.add(a);
+            upcoming.remove(a);
+        }
+    }
     public List<T> getUpcomingAppointment(){
         update();
         return new ArrayList<>(upcoming);
@@ -49,6 +60,10 @@ public class Schedule<T> implements Serializable {
     public List<T> getPastAppointment(){
         update();
         return new ArrayList<>(past);
+    }
+    public List<T> getCancelledAppointment(){
+        update();
+        return new ArrayList<>(cancelled);
     }
     //-1: available for booking
     //-2: time is past
