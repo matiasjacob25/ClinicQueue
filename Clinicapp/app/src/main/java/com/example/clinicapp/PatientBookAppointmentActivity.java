@@ -113,6 +113,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
         // find the table layout
         TableLayout layout = (TableLayout) findViewById(R.id.doctorList);
         layout.removeAllViews();
+
         for (int i : ids) {
             // create a table row
             TableRow tableRow = new TableRow(PatientBookAppointmentActivity.this);
