@@ -1,3 +1,4 @@
+
 package com.example.clinicapp;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,7 +20,7 @@ import android.widget.TableRow;
 import android.widget.Toast;
 
 import java.util.List;
-
+/*
 
 public class PatientProfileActivity<upcomingAppointments> extends AppCompatActivity {
 
@@ -104,6 +105,8 @@ public class PatientProfileActivity<upcomingAppointments> extends AppCompatActiv
         tableRow.addView(textViewDoctor);
 
         layout2.addView(tableRow);
+
     }
 
 }
+*/
