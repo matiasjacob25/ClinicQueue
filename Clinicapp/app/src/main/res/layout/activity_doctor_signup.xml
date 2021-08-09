@@ -55,6 +55,7 @@
         android:ems="10"
         android:hint="Password"
         android:inputType="textPassword"
+        android:textColorHint="@android:color/white"
         app:layout_constraintEnd_toEndOf="@+id/buttonDoctorSignup"
         app:layout_constraintHorizontal_bias="0.504"
         app:layout_constraintStart_toStartOf="@+id/buttonDoctorSignup"
@@ -68,6 +69,7 @@
         android:ems="10"
         android:hint="Username"
         android:inputType="textEmailAddress"
+        android:textColorHint="@android:color/white"
         app:layout_constraintEnd_toEndOf="@+id/doctorSignupPassword"
         app:layout_constraintStart_toStartOf="@+id/doctorSignupPassword"
         app:layout_constraintTop_toBottomOf="@+id/doctorSpecialization" />
@@ -94,6 +96,7 @@
         android:ems="10"
         android:hint="Full Name"
         android:inputType="textEmailAddress"
+        android:textColorHint="@android:color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
@@ -156,6 +159,7 @@
         android:ems="10"
         android:hint="Specialization"
         android:inputType="textEmailAddress"
+        android:textColorHint="@android:color/white"
         app:layout_constraintEnd_toEndOf="@+id/doctorSignupUsername"
         app:layout_constraintStart_toStartOf="@+id/doctorSignupUsername"
         app:layout_constraintTop_toBottomOf="@+id/radioGroup" />

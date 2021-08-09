@@ -19,7 +19,7 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getSupportActionBar().hide();
+        setTitle("Back");
         setContentView(R.layout.activity_patient_signup);
     }
 
