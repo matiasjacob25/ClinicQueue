@@ -6,7 +6,12 @@ public class DoctorDatabase extends Database{
     }
     private static DoctorDatabase instance=new DoctorDatabase();
     public static DoctorDatabase getInstance(){ return instance;}
-    public static void removeDoctor(int id){instance.removeItem(id);}
+    public static void removeDoctor(int id){
+        for(DoctorAppointmentService a: findDoctorById(id).getUpcomingAppointments()){
+            AccountManager.cancel_appointment(a.getId());
+        }
+        instance.removeItem(id);
+    }
     public static Doctor findDoctorById(int id){
         return (Doctor)instance.findById(id);
     }

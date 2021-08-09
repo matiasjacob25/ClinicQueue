@@ -27,6 +27,14 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
         loginInfo.setText("Hello, " + curDoctor.getUsername());
         loginInfo.setTextColor(Color.parseColor("#333333"));
 
+        // add onClick function on the welcome message for the logged in user
+        loginInfo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                openDoctorInfo(view);
+            }
+        });
+
         // add the upcoming appointments here
         List<DoctorAppointmentService> appointments = curDoctor.getUpcomingAppointments();
         // get the appointments
@@ -75,6 +83,11 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
 
     public void openDoctorSchedule(View view) {
         Intent intent = new Intent(this, DoctorScheduleActivity.class);
+        startActivity(intent);
+    }
+
+    public void openDoctorInfo(View view) {
+        Intent intent = new Intent(this, DoctorProfilePageActivity.class);
         startActivity(intent);
     }
 }

@@ -34,20 +34,11 @@ public class Doctor extends User implements Appointable<DoctorAppointmentService
         }
     }
 
-    // [To-Do] get_patient_info method
+    @Override
+    public void cancelSchedule(DoctorAppointmentService a){
+        weeklyAvailability.cancel_appointment(a);
+    }
 
-    //Edit by Koichi: I have copied part of your code to Schedule class
-    // [To-Do] fill seenPatients
-    /*public void fillSeenPatients(){
-        SimpleDateFormat format = new SimpleDateFormat("E MMM dd HH:mm:ss z yyyy"); // subject to change according to team
-        Date currTime = new Date(System.currentTimeMillis());
-        for(DoctorAppointmentService currPatient : bookedPatients){
-            Patient thisPatient = currPatient.getPatient();
-            if(thisPatient.getEndTime().after(currTime)){
-                seenPatients.add(thisPatient);
-            }
-        }
-    }*/
 
     //will be called from Schedule class
     @Override
@@ -60,7 +51,14 @@ public class Doctor extends User implements Appointable<DoctorAppointmentService
     public List<DoctorAppointmentService> getUpcomingAppointments(){
         return weeklyAvailability.getUpcomingAppointment();
     }
-
+    @Override
+    public List<DoctorAppointmentService> getCancelledAppointments(){
+        return weeklyAvailability.getCancelledAppointment();
+    }
+    @Override
+    public List<DoctorAppointmentService> getPastAppointments(){
+        return weeklyAvailability.getPastAppointment();
+    }
     //Getters to track doctors that satisfy filters
     public Gender getGender(){
         return gender;
