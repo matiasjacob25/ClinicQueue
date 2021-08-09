@@ -2,6 +2,11 @@ package com.example.clinicapp;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+
+import android.annotation.SuppressLint;
+import android.os.Build;
+import android.view.Gravity;
+import android.widget.TextView;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -11,7 +16,6 @@ import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 import android.widget.TableLayout;
 import android.widget.TableRow;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.ArrayList;
@@ -24,6 +28,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setTitle("Back");
         setContentView(R.layout.activity_patient_book_appointment);
         initializer();
     }
@@ -41,8 +46,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
         // add a welcome message for the logged in user
         TextView loginInfo = (TextView) findViewById(R.id.patientLoginInfo);
         loginInfo.setText("Hi, " + curPatient.getUsername());
-        loginInfo.setTextColor(Color.parseColor("#333333"));
-
+        loginInfo.setTextAppearance(R.style.UserHiStyle);
 
         // get doctor names
         setGender();
@@ -108,6 +112,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
             }
         });
     }
+
     private void createTable(){
         List<Integer> ids = DoctorDatabase.getInstance().findByFilter(new Filter[]{genderFilter,specializationFilter});
         // find the table layout
@@ -124,9 +129,21 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
             // create a new TextView and set the text as the name of the current doctor
             TextView textView = new TextView(PatientBookAppointmentActivity.this);
             textView.setText(curName);
-            // add styling
-            textView.setPadding(10,10,10,10);
-            textView.setTextColor(Color.parseColor("#333333"));
+            //add styling to the tableRows
+            TableLayout.LayoutParams tableRowParams=
+                    new TableLayout.LayoutParams
+                            (TableLayout.LayoutParams.FILL_PARENT,TableLayout.LayoutParams.WRAP_CONTENT);
+            int topMargin=40;
+            int leftMargin=50;
+            int rightMargin=50;
+            int bottomMargin=20;
+            tableRowParams.setMargins(leftMargin, topMargin, rightMargin, bottomMargin);
+            tableRow.setLayoutParams(tableRowParams);
+            int DoctorElementBackgroundColor = getResources().getColor(R.color.DoctorElementBackgroundColor);
+            tableRow.setBackgroundColor(DoctorElementBackgroundColor);
+            tableRow.setGravity(Gravity.CENTER_HORIZONTAL);
+            // add styling to TextView text
+            textView.setTextAppearance(R.style.DoctorListElementStyle);
             textView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
