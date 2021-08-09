@@ -10,9 +10,6 @@ public class PatientDatabase extends Database{
     public static PatientDatabase getInstance(){
         return instance;
     }
-    public static void removePatient(int id){
-        instance.removeItem(id);
-    }
     public static Patient findPatientById(int id){
         return (Patient)instance.findById(id);
     }

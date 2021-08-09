@@ -51,8 +51,17 @@ public class Patient extends User implements Appointable<PatientAppointmentServi
         doctorsSeen.add(a.getDoctor().getId());
         DataSaver.save(PatientDatabase.getInstance());
     }
+    @Override
     public List<PatientAppointmentService> getUpcomingAppointments(){
         return Appointments.getUpcomingAppointment();
+    }
+    @Override
+    public List<PatientAppointmentService> getCancelledAppointments(){
+        return Appointments.getCancelledAppointment();
+    }
+    @Override
+    public List<PatientAppointmentService> getPastAppointments(){
+        return Appointments.getPastAppointment();
     }
     //return -2: iff time has passed
     //return -1: iff available for booking
@@ -60,4 +69,10 @@ public class Patient extends User implements Appointable<PatientAppointmentServi
     public int checkStatus(Date timeslot){
         return Appointments.checkStatus(timeslot);
     }
+
+    @Override
+    public void cancelSchedule(PatientAppointmentService a){
+        Appointments.cancel_appointment(a);
+    }
+
 }

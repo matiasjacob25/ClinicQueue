@@ -15,6 +15,9 @@ public class AppointmentService implements Serializable, Comparable<AppointmentS
     private Appointment getInstance(){
         return AppointmentDatabase.findAppointmentById(appointment_id);
     }
+    public int getId(){
+        return appointment_id;
+    }
     public Patient getPatient(){
         return getInstance().getPatient();
     }

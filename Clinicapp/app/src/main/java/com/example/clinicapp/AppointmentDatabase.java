@@ -6,7 +6,6 @@ public class AppointmentDatabase extends Database{
     }
     private static BasicDatabase instance=new AppointmentDatabase();
     public static AppointmentDatabase getInstance(){ return (AppointmentDatabase)instance;}
-    public static void cancelAppointment(int id){instance.removeItem(id);}
     public static void addAppointment(Appointment a){
         instance.addItem(a);
     }
