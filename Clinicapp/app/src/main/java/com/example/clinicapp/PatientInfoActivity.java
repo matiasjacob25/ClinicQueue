@@ -5,9 +5,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.widget.TableLayout;
+import android.widget.TableRow;
 import android.widget.TextView;
 
 import java.util.Date;
+import java.util.List;
 
 public class PatientInfoActivity extends AppCompatActivity {
 
@@ -49,9 +52,9 @@ public class PatientInfoActivity extends AppCompatActivity {
         textViewGender.setText(patientGender);
         textViewGender.setTextColor(Color.parseColor("#333333"));
 
-        /*
+
         // get the prev seen doctors list or hashmap/set
-        List<PatientAppointmentService> prevAppointments = curPatient.getPastAppointments();
+        List<PatientAppointmentService> prevAppointments = p.getPastAppointments();
 
         // find the table layout
         TableLayout layout = (TableLayout) findViewById(R.id.prevSeenDoctorList);
@@ -59,7 +62,7 @@ public class PatientInfoActivity extends AppCompatActivity {
         // add each upcoming appointment to the table
         for (PatientAppointmentService appointment : prevAppointments) {
             // create a table row
-            TableRow tableRow = new TableRow(LoggedInPatientActivity.this);
+            TableRow tableRow = new TableRow(PatientInfoActivity.this);
 
             // get the current doctor
             Doctor curDoctor = appointment.getDoctor();
@@ -70,30 +73,29 @@ public class PatientInfoActivity extends AppCompatActivity {
             //String endTime = appointment.getEndTime().toString();
 
             // create a new TextView for the date of the appointment
-            TextView textViewDate = new TextView(PatientInfoActivity.this);
-            textViewDate.setText(startTime);
+            TextView textViewStartDate = new TextView(PatientInfoActivity.this);
+            textViewStartDate.setText(startTime);
 
             // create a new TextView and set the text as the name of the current doctor
-            TextView textViewDoctor = new TextView(PatientInfoActivity.this);
-            textViewDoctor.setText(curName);
+            TextView textViewDoctorName = new TextView(PatientInfoActivity.this);
+            textViewDoctorName.setText(curName);
 
             // add styling
-            textViewDate.setPadding(10,10,10,10);
-            textViewDate.setTextColor(Color.parseColor("#566EF0"));
-            textViewDate.setGravity(1);
-            textViewDoctor.setPadding(10,10,10,10);
-            textViewDoctor.setTextColor(Color.parseColor("#333333"));
+            textViewStartDate.setPadding(10, 10, 10, 10);
+            textViewStartDate.setTextColor(Color.parseColor("#566EF0"));
+            textViewStartDate.setGravity(1);
+            textViewDoctorName.setPadding(10, 10, 10, 10);
+            textViewDoctorName.setTextColor(Color.parseColor("#333333"));
 
             //textViewDate.setOnClickListener();
             //textViewDoctor.setOnClickListener();
 
             // add TextViews to the row
-            tableRow.addView(textViewDate);
-            tableRow.addView(textViewDoctor);
+            tableRow.addView(textViewStartDate);
+            tableRow.addView(textViewDoctorName);
             // then add the row to the layout
             layout.addView(tableRow);
         }
-         */
-        
+
     }
 }
