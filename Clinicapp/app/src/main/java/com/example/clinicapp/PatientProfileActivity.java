@@ -22,7 +22,7 @@ import android.widget.Toast;
 import java.util.List;
 
 
-public class PatientProfileActivity<upcomingAppointments> extends AppCompatActivity {
+public class PatientProfileActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
