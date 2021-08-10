@@ -9,7 +9,6 @@ import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
 
-import java.util.Date;
 import java.util.List;
 
 public class PatientInfoActivity extends AppCompatActivity {
@@ -36,7 +35,7 @@ public class PatientInfoActivity extends AppCompatActivity {
 
 
         // Patient info
-        TextView textViewName = (TextView) findViewById(R.id.PatientName);
+        TextView textViewName = (TextView) findViewById(R.id.a);
         textViewName.setText(patientName);
         textViewName.setTextColor(Color.parseColor("#222222"));
 
