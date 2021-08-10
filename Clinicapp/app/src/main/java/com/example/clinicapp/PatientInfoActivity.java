@@ -17,6 +17,7 @@ public class PatientInfoActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setTitle("Back");
         setContentView(R.layout.activity_patient_info);
 
         // get Patient id
@@ -96,6 +97,5 @@ public class PatientInfoActivity extends AppCompatActivity {
             // then add the row to the layout
             layout.addView(tableRow);
         }
-
     }
 }

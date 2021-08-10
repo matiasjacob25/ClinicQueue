@@ -128,7 +128,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
             int did = curDoctor.getId();
             // create a new TextView and set the text as the name of the current doctor
             TextView textView = new TextView(PatientBookAppointmentActivity.this);
-            textView.setText(curName);
+            textView.setText("Dr. " + curName);
             //add styling to the tableRows
             TableLayout.LayoutParams tableRowParams=
                     new TableLayout.LayoutParams
