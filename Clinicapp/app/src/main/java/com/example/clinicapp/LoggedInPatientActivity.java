@@ -27,7 +27,8 @@ public class LoggedInPatientActivity extends AppCompatActivity {
         // add a welcome message for the logged in user
         TextView loginInfo=(TextView)findViewById(R.id.patientLoginInfo);
         loginInfo.setText("Hi, " + curPatient.getUsername());
-        loginInfo.setTextAppearance(R.style.UserHiStyle);
+        loginInfo.setTextSize(16);
+        loginInfo.setTextColor(getResources().getColor(R.color.userHi));
 
         // get the upcoming appointments
         List<PatientAppointmentService> appointments = curPatient.getUpcomingAppointments();
@@ -56,14 +57,14 @@ public class LoggedInPatientActivity extends AppCompatActivity {
 
             // create a new TextView and set the text as the name of the current doctor
             TextView textViewDoctor = new TextView(LoggedInPatientActivity.this);
-            textViewDoctor.setText(curName);
+            textViewDoctor.setText("Dr. " + curName);
 
             // add styling
-            textViewDate.setPadding(10,10,10,10);
+            textViewDate.setPadding(10,30,10,20);
             textViewDate.setTextColor(Color.parseColor("#566EF0"));
             textViewDate.setGravity(1);
-            textViewDoctor.setPadding(10,10,10,10);
-            textViewDoctor.setTextColor(Color.parseColor("#333333"));
+            textViewDoctor.setPadding(10,30,10,20);
+            textViewDoctor.setTextColor(Color.parseColor("#FF0A66B6"));
 
             //textViewDate.setOnClickListener();
             //textViewDoctor.setOnClickListener();

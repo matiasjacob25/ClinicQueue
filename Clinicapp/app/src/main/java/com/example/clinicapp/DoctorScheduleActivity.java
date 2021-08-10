@@ -19,6 +19,7 @@ public class DoctorScheduleActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setTitle("Back");
         setContentView(R.layout.activity_doctor_schedule);
 
         //find the logged in Doctor
@@ -27,7 +28,7 @@ public class DoctorScheduleActivity extends AppCompatActivity {
         // add a welcome message for the logged in user
         TextView loginInfo=(TextView)findViewById(R.id.doctorLoginInfo2);
         loginInfo.setText("Hello, " + d.getUsername());
-        loginInfo.setTextColor(Color.parseColor("#333333"));
+        loginInfo.setTextColor(getResources().getColor(R.color.userHi));
 
         // other stuff to comment later
         final int didf=d.getId();
@@ -52,6 +53,7 @@ public class DoctorScheduleActivity extends AppCompatActivity {
             TextView t=(TextView)findViewById(lis[i-9]);
             if(year==-1){
                 t.setText("Click to select date first");
+                t.setTextColor(getResources().getColor(R.color.white));
                 t.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -63,6 +65,7 @@ public class DoctorScheduleActivity extends AppCompatActivity {
             int status=DoctorDatabase.findDoctorById(didf).checkStatus(new Date(year-1900,month,day,i,0));
             if(status==-1){
                 t.setText("No appointments");
+                t.setTextColor(getResources().getColor(R.color.white));
                 t.setOnClickListener(new View.OnClickListener(){
                     @Override
                     public void onClick(View view){
@@ -72,6 +75,7 @@ public class DoctorScheduleActivity extends AppCompatActivity {
             else{
                 if(status>0) {
                     t.setText("You have an appointment with "+ PatientDatabase.findPatientById(status).getName());
+                    t.setTextColor(getResources().getColor(R.color.white));
                     t.setOnClickListener(new View.OnClickListener(){
                         @Override
                         public void onClick(View view){
@@ -81,6 +85,7 @@ public class DoctorScheduleActivity extends AppCompatActivity {
                 }
                 else{
                     t.setText("Not available");
+                    t.setTextColor(getResources().getColor(R.color.white));
                     t.setOnClickListener(new View.OnClickListener(){
                         @Override
                         public void onClick(View view){

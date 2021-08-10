@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.TableLayout;
 import android.widget.TableRow;
@@ -26,7 +27,7 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
         // add a welcome message for the logged in user
         TextView loginInfo=(TextView)findViewById(R.id.doctorLoginInfo);
         loginInfo.setText("Hello, " + curDoctor.getUsername());
-        loginInfo.setTextColor(Color.parseColor("#333333"));
+        loginInfo.setTextColor(getResources().getColor(R.color.userHi));
 
         // add the upcoming appointments here
         List<DoctorAppointmentService> appointments = curDoctor.getUpcomingAppointments();
@@ -40,6 +41,8 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
         for (DoctorAppointmentService appointment : appointments) {
             // create a table row
             TableRow tableRow = new TableRow(LoggedInDoctorActivity.this);
+            //add styling to added row
+            tableRow.setGravity(Gravity.CENTER_HORIZONTAL);
 
             // get Patient's name
             Patient curPatient = appointment.getPatient();
@@ -56,11 +59,11 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
             textViewPatient.setText(curName);
 
             // add styling
-            textViewDate.setPadding(10,10,10,10);
+            textViewDate.setPadding(10,30,10,20);
             textViewDate.setTextColor(Color.parseColor("#566EF0"));
             textViewDate.setGravity(1);
-            textViewPatient.setPadding(10,10,10,10);
-            textViewPatient.setTextColor(Color.parseColor("#333333"));
+            textViewPatient.setPadding(10,30,10,20);
+            textViewPatient.setTextColor(Color.parseColor("#FF0A66B6"));
 
             //textViewDate.setOnClickListener();
             //textViewPatient.setOnClickListener();
