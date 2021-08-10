@@ -55,19 +55,29 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
 
         EditText birthdayDate = (EditText) findViewById(R.id.editTextDate);
         String dobPatient = birthdayDate.getText().toString();
-        System.out.println(dobPatient);
+        String[] dates = dobPatient.split("/");
+        int month = Integer.parseInt(dates[0]);
+        int day = Integer.parseInt(dates[1]);
+        int year = Integer.parseInt(dates[2]);
 
+        // change the month and year to suit it to the Date class since it starts from 0 and 1900
+        month = month - 1;
+        year = year - 1900;
+
+        // then calculate the age
+
+        // get username and the password
         EditText usernameEditText = (EditText) findViewById(R.id.patientSignupUsername);
         String username = usernameEditText.getText().toString();
 
         EditText passwordEditText = (EditText) findViewById(R.id.patientSignupPassword);
         String password = passwordEditText.getText().toString();
 
-        // have the gender
+        // create the gender
         Gender gender = new Gender(getGender(view));
 
         // create the new Patient
-        Patient newPatient = new Patient(username, password, fullName, 14, new Date(2021,8,17),gender);
+        Patient newPatient = new Patient(username, password, fullName, 14, new Date(year,month,day),gender);
 
         // check if the user can sign up
         boolean checkAndAddPatient = ((SignupProcessor) PatientDatabase.getInstance()).signup(newPatient);

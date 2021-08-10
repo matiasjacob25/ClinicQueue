@@ -180,6 +180,7 @@
             android:gravity="center"
             android:hint="mm/dd/yyyy"
             android:inputType="date"
+            android:textColor="@android:color/white"
             android:textColorHint="@android:color/white"
             app:layout_constraintEnd_toStartOf="@+id/imageView5"
             app:layout_constraintHorizontal_bias="0.5"
