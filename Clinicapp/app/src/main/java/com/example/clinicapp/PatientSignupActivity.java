@@ -2,16 +2,20 @@ package com.example.clinicapp;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.app.DatePickerDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
+import android.widget.TextView;
 import android.widget.Toast;
 
+import java.util.Calendar;
 import java.util.Date;
 
 public class PatientSignupActivity extends AppCompatActivity implements SignUp {
@@ -21,8 +25,28 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
         super.onCreate(savedInstanceState);
         setTitle("Back");
         setContentView(R.layout.activity_patient_signup);
+        TextView birthdayDate=(TextView)findViewById(R.id.editTextDate);
+        birthdayDate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                calendarViewer(birthdayDate);
+            }
+        });
     }
-
+    private void calendarViewer(TextView birthdayDate){
+        final Calendar cldr = Calendar.getInstance();
+        int day = cldr.get(Calendar.DAY_OF_MONTH);
+        int month = cldr.get(Calendar.MONTH);
+        int year = cldr.get(Calendar.YEAR);
+        DatePickerDialog picker = new DatePickerDialog(this,
+                new DatePickerDialog.OnDateSetListener() {
+                    @Override
+                    public void onDateSet(DatePicker view, int year, int month, int day) {
+                        birthdayDate.setText(day + "/" + (month + 1) + "/" + year);
+                    }
+                }, year, month, day);
+        picker.show();
+    }
     // for now gender selection
     @Override
     public String getGender(View view2) {
@@ -54,8 +78,9 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
         String fullName = fullNameEditText.getText().toString();
 
         // get the birthday
-        EditText birthdayDate = (EditText) findViewById(R.id.editTextDate);
+        TextView birthdayDate = (TextView) findViewById(R.id.editTextDate);
         String dobPatient = birthdayDate.getText().toString();
+
 
         // check if the user used . or / while entering their birthday
         String[] dates = null;

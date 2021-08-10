@@ -16,7 +16,7 @@
         <ImageView
             android:id="@+id/imageView5"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="731dp"
             android:scaleType="center"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -55,7 +55,6 @@
             android:id="@+id/genderOption"
             android:layout_width="wrap_content"
             android:layout_height="0dp"
-            android:layout_marginTop="16dp"
             android:gravity="center"
             android:text="Gender"
             android:textColor="@color/white"
@@ -63,7 +62,7 @@
             app:layout_constraintEnd_toStartOf="@+id/imageView5"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toEndOf="@+id/imageView5"
-            app:layout_constraintTop_toBottomOf="@+id/editTextDate" />
+            tools:layout_editor_absoluteY="327dp" />
 
         <RadioGroup
             android:id="@+id/radioGroup2"
@@ -171,21 +170,14 @@
             app:layout_constraintStart_toEndOf="@+id/imageView5"
             app:layout_constraintTop_toBottomOf="@+id/patientName" />
 
-        <EditText
+        <TextView
             android:id="@+id/editTextDate"
             android:layout_width="210dp"
-            android:layout_height="0dp"
-            android:layout_marginTop="8dp"
-            android:ems="10"
-            android:gravity="center"
-            android:hint="mm/dd/yyyy"
-            android:inputType="date"
-            android:textColor="@android:color/white"
-            android:textColorHint="@android:color/white"
-            app:layout_constraintEnd_toStartOf="@+id/imageView5"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/imageView5"
-            app:layout_constraintTop_toBottomOf="@+id/editTextBirthdayHeader" />
+            android:layout_height="wrap_content"
+            android:text="Select Date"
+            app:layout_constraintBottom_toTopOf="@+id/genderOption"
+            app:layout_constraintTop_toBottomOf="@+id/editTextBirthdayHeader"
+            tools:layout_editor_absoluteX="102dp" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
