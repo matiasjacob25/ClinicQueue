@@ -29,6 +29,14 @@ public class LoggedInPatientActivity extends AppCompatActivity {
         loginInfo.setText("Hi, " + curPatient.getUsername());
         loginInfo.setTextSize(16);
         loginInfo.setTextColor(getResources().getColor(R.color.userHi));
+        
+        //add onClick function on welcome message for current patient
+        loginInfo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                openPatientProfile(view);
+            }
+        });
 
         // get the upcoming appointments
         List<PatientAppointmentService> appointments = curPatient.getUpcomingAppointments();
@@ -80,6 +88,11 @@ public class LoggedInPatientActivity extends AppCompatActivity {
 
     public void openBookAppointment(View view) {
         Intent intent = new Intent(this, PatientBookAppointmentActivity.class);
+        startActivity(intent);
+    }
+    
+    public void openPatientProfile(View view) {
+        Intent intent = new Intent(this, PatientProfileActivity.class);
         startActivity(intent);
     }
 }
