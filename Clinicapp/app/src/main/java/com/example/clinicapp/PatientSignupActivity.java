@@ -53,9 +53,25 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
         EditText fullNameEditText = (EditText) findViewById(R.id.patientName);
         String fullName = fullNameEditText.getText().toString();
 
+        // get the birthday
         EditText birthdayDate = (EditText) findViewById(R.id.editTextDate);
         String dobPatient = birthdayDate.getText().toString();
-        String[] dates = dobPatient.split("/");
+
+        // check if the user used . or / while entering their birthday
+        String[] dates = null;
+        if (dobPatient.contains("/")) {
+            dates = dobPatient.split("/");
+        } else if (dobPatient.contains(".")){
+            dates = dobPatient.split(".");
+        } else {
+            Context context = getApplicationContext();
+            CharSequence m = "Please use a valid birthday format";
+            int duration = Toast.LENGTH_LONG;
+            Toast toast = Toast.makeText(context, m, duration);
+            toast.show();
+            Intent i = new Intent(this, PatientSignupActivity.class);
+            startActivity(i);
+        }
         int month = Integer.parseInt(dates[0]);
         int day = Integer.parseInt(dates[1]);
         int year = Integer.parseInt(dates[2]);
