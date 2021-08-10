@@ -157,4 +157,9 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
         }
     }
 
+    public void openPatientProfilePage(View view) {
+        Intent intent = new Intent(this, PatientProfilePageActivity.class);
+        startActivity(intent);
+    }
+
 }
