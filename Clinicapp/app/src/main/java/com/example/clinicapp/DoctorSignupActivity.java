@@ -30,7 +30,7 @@ public class DoctorSignupActivity extends AppCompatActivity implements SignUp {
     public String getGender(View view2) {
         //Gender gender;
         String gender = null;
-        RadioGroup view=(RadioGroup)findViewById(R.id.radioGroup);
+        RadioGroup view = (RadioGroup) findViewById(R.id.radioGroup);
 
         switch(view.getCheckedRadioButtonId()) {
             case R.id.radioButtonMale:

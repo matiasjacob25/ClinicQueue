@@ -53,6 +53,10 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
         EditText fullNameEditText = (EditText) findViewById(R.id.patientName);
         String fullName = fullNameEditText.getText().toString();
 
+        EditText birthdayDate = (EditText) findViewById(R.id.editTextDate);
+        String dobPatient = birthdayDate.getText().toString();
+        System.out.println(dobPatient);
+
         EditText usernameEditText = (EditText) findViewById(R.id.patientSignupUsername);
         String username = usernameEditText.getText().toString();
 
