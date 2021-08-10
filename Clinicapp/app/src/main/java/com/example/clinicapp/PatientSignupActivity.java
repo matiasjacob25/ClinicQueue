@@ -19,7 +19,7 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getSupportActionBar().hide();
+        setTitle("Back");
         setContentView(R.layout.activity_patient_signup);
     }
 
@@ -53,6 +53,10 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
         EditText fullNameEditText = (EditText) findViewById(R.id.patientName);
         String fullName = fullNameEditText.getText().toString();
 
+        EditText birthdayDate = (EditText) findViewById(R.id.editTextDate);
+        String dobPatient = birthdayDate.getText().toString();
+        System.out.println(dobPatient);
+
         EditText usernameEditText = (EditText) findViewById(R.id.patientSignupUsername);
         String username = usernameEditText.getText().toString();
 
@@ -63,7 +67,7 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
         Gender gender = new Gender(getGender(view));
 
         // create the new Patient
-        Patient newPatient = new Patient(username, password, username+"name", 14, new Date(2021,8,17),gender);
+        Patient newPatient = new Patient(username, password, fullName, 14, new Date(2021,8,17),gender);
 
         // check if the user can sign up
         boolean checkAndAddPatient = ((SignupProcessor) PatientDatabase.getInstance()).signup(newPatient);

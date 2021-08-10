@@ -6,6 +6,17 @@
     android:layout_height="match_parent"
     tools:context=".DoctorSignupActivity">
 
+    <ImageView
+        android:id="@+id/imageView3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:scaleType="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/option1" />
+
     <TextView
         android:id="@+id/alreadyHaveAccount"
         android:layout_width="wrap_content"
@@ -44,6 +55,7 @@
         android:ems="10"
         android:hint="Password"
         android:inputType="textPassword"
+        android:textColorHint="@android:color/white"
         app:layout_constraintEnd_toEndOf="@+id/buttonDoctorSignup"
         app:layout_constraintHorizontal_bias="0.504"
         app:layout_constraintStart_toStartOf="@+id/buttonDoctorSignup"
@@ -57,6 +69,7 @@
         android:ems="10"
         android:hint="Username"
         android:inputType="textEmailAddress"
+        android:textColorHint="@android:color/white"
         app:layout_constraintEnd_toEndOf="@+id/doctorSignupPassword"
         app:layout_constraintStart_toStartOf="@+id/doctorSignupPassword"
         app:layout_constraintTop_toBottomOf="@+id/doctorSpecialization" />
@@ -68,7 +81,7 @@
         android:layout_marginTop="16dp"
         android:layout_marginBottom="16dp"
         android:text="Gender"
-        android:textColor="@android:color/black"
+        android:textColor="@color/white"
         android:textSize="18sp"
         app:layout_constraintBottom_toTopOf="@+id/radioGroup"
         app:layout_constraintEnd_toEndOf="parent"
@@ -83,6 +96,7 @@
         android:ems="10"
         android:hint="Full Name"
         android:inputType="textEmailAddress"
+        android:textColorHint="@android:color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
@@ -94,7 +108,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="64dp"
         android:text="ClinicQueue Signup"
-        android:textColor="@android:color/black"
+        android:textColor="@color/white"
         android:textSize="34sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -117,6 +131,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Male"
+            android:textColor="#FFFFFF"
             android:textSize="20sp" />
 
         <RadioButton
@@ -124,6 +139,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Female"
+            android:textColor="#FFFFFF"
             android:textSize="20sp" />
 
         <RadioButton
@@ -131,6 +147,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Other"
+            android:textColor="#FAFFFFFF"
             android:textSize="20sp" />
     </RadioGroup>
 
@@ -142,7 +159,9 @@
         android:ems="10"
         android:hint="Specialization"
         android:inputType="textEmailAddress"
+        android:textColorHint="@android:color/white"
         app:layout_constraintEnd_toEndOf="@+id/doctorSignupUsername"
         app:layout_constraintStart_toStartOf="@+id/doctorSignupUsername"
         app:layout_constraintTop_toBottomOf="@+id/radioGroup" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

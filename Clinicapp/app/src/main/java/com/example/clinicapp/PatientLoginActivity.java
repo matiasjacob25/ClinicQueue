@@ -14,7 +14,7 @@ public class PatientLoginActivity extends AppCompatActivity implements Login {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getSupportActionBar().hide();
+        setTitle("Back");
         setContentView(R.layout.activity_patient_login);
     }
 

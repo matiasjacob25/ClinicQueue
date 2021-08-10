@@ -10,6 +10,7 @@
         android:id="@+id/backgroundImage3"
         android:layout_width="448dp"
         android:layout_height="763dp"
+        android:scaleType="center"
         android:src="@drawable/option1"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -24,7 +25,7 @@
         <TextView
             android:id="@+id/patientLogin"
             android:layout_width="303dp"
-            android:layout_height="152dp"
+            android:layout_height="0dp"
             android:layout_marginStart="16dp"
             android:layout_marginLeft="16dp"
             android:layout_marginTop="96dp"
@@ -36,7 +37,6 @@
             android:textColor="@android:color/white"
             android:textSize="45sp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
