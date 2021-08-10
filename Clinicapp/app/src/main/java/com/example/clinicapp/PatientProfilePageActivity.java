@@ -1,0 +1,131 @@
+package com.example.clinicapp;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.content.Intent;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.TableLayout;
+import android.widget.TableRow;
+import android.widget.TextView;
+
+import java.util.List;
+
+public class PatientProfilePageActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setTitle("Patient Profile");
+        setContentView(R.layout.activity_patient_profile_page);
+
+        // find the patient
+        Patient curPatient = (Patient)AccountManager.obtainCurrentUser();
+
+        // add a welcome message for the logged in user
+        TextView loginInfo=(TextView) findViewById(R.id.patientNameProfile);
+        loginInfo.setText("Hi, " + curPatient.getUsername());
+        loginInfo.setTextSize(16);
+
+        // get the upcoming appointments
+        List<PatientAppointmentService> appointments = curPatient.getUpcomingAppointments();
+
+        // find the table layout
+        TableLayout layout = (TableLayout) findViewById(R.id.tableOne);
+
+        // add each upcoming appointment to the table
+        for (PatientAppointmentService appointment : appointments) {
+            // create a table row
+            TableRow tableRow = new TableRow(PatientProfilePageActivity.this);
+            //add styling to added row
+
+
+            // get the current doctor
+            Doctor curDoctor = appointment.getDoctor();
+            String curName = curDoctor.getName();
+
+            // get appointment details (date)
+            String startTime = appointment.getStartTime().toString();
+            //String endTime = appointment.getEndTime().toString();
+
+            // create a new TextView for the date of the appointment
+            TextView textViewDate = new TextView(PatientProfilePageActivity.this);
+            textViewDate.setText(startTime);
+
+            // create a new TextView and set the text as the name of the current doctor
+            TextView textViewDoctor = new TextView(PatientProfilePageActivity.this);
+            textViewDoctor.setText("Dr. " + curName);
+
+            // add styling
+            textViewDate.setPadding(10,30,10,20);
+            textViewDate.setTextColor(Color.parseColor("#566EF0"));
+            textViewDate.setGravity(1);
+            textViewDoctor.setPadding(10,30,10,20);
+            textViewDoctor.setTextColor(Color.parseColor("#FF0A66B6"));
+
+            //textViewDate.setOnClickListener();
+            //textViewDoctor.setOnClickListener();
+
+            // add TextViews to the row
+            tableRow.addView(textViewDate);
+            tableRow.addView(textViewDoctor);
+            // then add the row to the layout
+            layout.addView(tableRow);
+        }
+
+        // then add the prev seen doctor list
+        // get the upcoming appointments
+        List<PatientAppointmentService> prevAppointments = curPatient.getPastAppointments();
+
+        // find the table layout
+        TableLayout layoutPrev = (TableLayout) findViewById(R.id.tableTwo);
+
+        // add each upcoming appointment to the table
+        for (PatientAppointmentService appointment : prevAppointments) {
+            // create a table row
+            TableRow tableRow = new TableRow(PatientProfilePageActivity.this);
+            //add styling to added row
+
+
+            // get the current doctor
+            Doctor curDoctor = appointment.getDoctor();
+            String curName = curDoctor.getName();
+
+            // get appointment details (date)
+            String startTime = appointment.getStartTime().toString();
+            //String endTime = appointment.getEndTime().toString();
+
+            // create a new TextView for the date of the appointment
+            TextView textViewDate = new TextView(PatientProfilePageActivity.this);
+            textViewDate.setText(startTime);
+
+            // create a new TextView and set the text as the name of the current doctor
+            TextView textViewDoctor = new TextView(PatientProfilePageActivity.this);
+            textViewDoctor.setText("Dr. " + curName);
+
+            // add styling
+            textViewDate.setPadding(10,30,10,20);
+            textViewDate.setTextColor(Color.parseColor("#566EF0"));
+            textViewDate.setGravity(1);
+            textViewDoctor.setPadding(10,30,10,20);
+            textViewDoctor.setTextColor(Color.parseColor("#FF0A66B6"));
+
+            //textViewDate.setOnClickListener();
+            //textViewDoctor.setOnClickListener();
+
+            // add TextViews to the row
+            tableRow.addView(textViewDate);
+            tableRow.addView(textViewDoctor);
+            // then add the row to the layout
+            layoutPrev.addView(tableRow);
+        }
+    }
+
+    public void patientLogout(View view) {
+        AccountManager.logout();
+        Intent intent = new Intent(this, PatientLoginActivity.class);
+        startActivity(intent);
+    }
+}
