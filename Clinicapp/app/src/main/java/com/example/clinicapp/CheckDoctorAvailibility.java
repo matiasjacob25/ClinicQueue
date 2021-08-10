@@ -21,6 +21,7 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setTitle("Back");
         setContentView(R.layout.activity_check_doctor_availibility);
 
         // find the patient
@@ -29,7 +30,7 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
         // add a welcome message for the logged in user
         TextView loginInfo = (TextView) findViewById(R.id.patientLoginInfo);
         loginInfo.setText("Hi, " + curPatient.getUsername());
-        loginInfo.setTextColor(Color.parseColor("#333333"));
+        loginInfo.setTextColor(getResources().getColor(R.color.userHi));
 
         // get the Doctor's id from the previous Activity
         Intent intent = getIntent();
@@ -47,7 +48,9 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
 
         // add the doctor's name to the ui
         TextView doctorInfo = (TextView) findViewById(R.id.checkDoctorName);
-        doctorInfo.setText(doctorName);
+        doctorInfo.setText("Dr."+ doctorName + "'s " + "Availability");
+        doctorInfo.setTextColor(getResources().getColor(R.color.ActionBarTitleBackground));
+        doctorInfo.setTextSize(16);
         final int pidf=curPatient.getId();
         TextView Datetext=(TextView) findViewById(R.id.SelectDate);
         Datetext.setOnClickListener(new View.OnClickListener() {
@@ -99,6 +102,7 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
             TextView t=(TextView)findViewById(lis[i-9]);
             if(year==-1){
                 t.setText("Click to select date first");
+                t.setTextColor(getResources().getColor(R.color.white));
                 t.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -110,6 +114,7 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
             int status=AccountManager.checkStatus(pidf,didf, year,month+1,day,i);
             if(status==-1){
                 t.setText("Click to book!");
+                t.setTextColor(getResources().getColor(R.color.white));
                 int finalI = i;
                 t.setOnClickListener(new View.OnClickListener(){
                     @Override
@@ -120,9 +125,11 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
                         int success=AccountManager.make_appointment(pidf, didf, book);  //book
                         if(success==-1){
                             t.setText("book failed :( ");
+                            t.setTextColor(getResources().getColor(R.color.white));
                         }
                         else{
                             t.setText("book succeeded ! book id: "+success);
+                            t.setTextColor(getResources().getColor(R.color.white));
                             initializer(year, month, day, didf, pidf);
                         }
                     }
@@ -130,6 +137,7 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
             } else {
                 if (status == AccountManager.obtainCurrentUser().getId()) {
                     t.setText("You have booked this slot");
+                    t.setTextColor(getResources().getColor(R.color.white));
                     t.setOnClickListener(new View.OnClickListener(){
                         @Override
                         public void onClick(View view){
@@ -138,6 +146,7 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
                     });
                 } else {
                     t.setText("Not available");
+                    t.setTextColor(getResources().getColor(R.color.white));
                     t.setOnClickListener(new View.OnClickListener(){
                         @Override
                         public void onClick(View view){
