@@ -46,7 +46,7 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
             Patient curPatient = appointment.getPatient();
             String curName = curPatient.getName();
             int pid = curPatient.getId();
-            String startTime = appointment.getStartTime().toString();
+            String startTime = appointment.toString();
             //String endTime = appointment.getEndTime().toString();
 
             // create a new TextView for the date of the appointment

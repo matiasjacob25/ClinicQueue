@@ -57,7 +57,7 @@ public class LoggedInPatientActivity extends AppCompatActivity {
             String curName = curDoctor.getName();
 
             // get appointment details (date)
-            String startTime = appointment.getStartTime().toString();
+            String startTime = appointment.toString();
             //String endTime = appointment.getEndTime().toString();
 
             // create a new TextView for the date of the appointment

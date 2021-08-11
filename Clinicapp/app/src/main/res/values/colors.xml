@@ -14,5 +14,5 @@
     <color name="DoctorElementBackgroundColor">#DC47A3F6</color>
     <color name="NotAvailable">#c0c6c9</color>
     <color name="Booked">#59b9c6</color>
-    <color name="Bookable">#e198b4</color>
+    <color name="Bookable">#DC47A3F6</color>
 </resources>
