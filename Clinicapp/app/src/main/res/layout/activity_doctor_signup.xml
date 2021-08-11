@@ -21,7 +21,7 @@
         android:id="@+id/alreadyHaveAccount"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="15dp"
         android:layout_marginBottom="120dp"
         android:onClick="openLoginActivity"
         android:text="Already Have an Account? Login Here"
@@ -31,13 +31,13 @@
         app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/buttonDoctorSignup"
-        app:layout_constraintVertical_bias="0.346" />
+        app:layout_constraintVertical_bias="0.142" />
 
     <Button
         android:id="@+id/buttonDoctorSignup"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="50dp"
+        android:layout_marginTop="20dp"
         android:layout_marginBottom="140dp"
         android:onClick="addUser"
         android:paddingLeft="50dp"
