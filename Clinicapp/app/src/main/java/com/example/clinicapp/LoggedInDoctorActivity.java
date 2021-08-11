@@ -45,6 +45,7 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
             // get Patient's name
             Patient curPatient = appointment.getPatient();
             String curName = curPatient.getName();
+            int pid = curPatient.getId();
             String startTime = appointment.getStartTime().toString();
             //String endTime = appointment.getEndTime().toString();
 
@@ -63,12 +64,28 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
             textViewPatient.setPadding(10,30,10,20);
             textViewPatient.setTextColor(Color.parseColor("#FF0A66B6"));
 
-            //textViewDate.setOnClickListener();
-            //textViewPatient.setOnClickListener();
+            // open the Patient's info page when clicked
+            textViewPatient.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    openPatientInfoPage(pid);
+                }
+            });
 
             // add TextViews to the row
             tableRow.addView(textViewDate);
             tableRow.addView(textViewPatient);
+            tableRow.setBackgroundColor(getResources().getColor(R.color.tableBackground));
+            TableLayout.LayoutParams tableRowParams=
+                    new TableLayout.LayoutParams
+                            (TableLayout.LayoutParams.FILL_PARENT,TableLayout.LayoutParams.WRAP_CONTENT);
+            int topMargin=10;
+            int leftMargin=0;
+            int rightMargin=0;
+            int bottomMargin=10;
+            tableRowParams.setMargins(leftMargin, topMargin, rightMargin, bottomMargin);
+            tableRow.setLayoutParams(tableRowParams);
+
             // then add the row to the layout
             layout.addView(tableRow);
         }
@@ -77,6 +94,13 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
 
     public void openDoctorSchedule(View view) {
         Intent intent = new Intent(this, DoctorScheduleActivity.class);
+        startActivity(intent);
+    }
+
+    // open the Patient's info page when clicked
+    public void openPatientInfoPage(int pid) {
+        Intent intent = new Intent(this, PatientInfoActivity.class);
+        intent.putExtra("ID", pid);
         startActivity(intent);
     }
 }

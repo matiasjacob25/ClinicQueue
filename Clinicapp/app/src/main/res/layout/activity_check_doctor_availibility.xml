@@ -14,14 +14,13 @@
         android:layout_marginLeft="100dp"
         android:layout_marginEnd="100dp"
         android:layout_marginRight="100dp"
-        android:layout_marginBottom="20dp"
+        android:layout_marginBottom="70dp"
         android:gravity="center"
         android:text="No Time is selected"
         android:textColor="@color/ActionBarTitleBackground"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/scrollView7" />
+        app:layout_constraintStart_toStartOf="parent" />
 
     <TextView
         android:id="@+id/patientLoginInfo"
@@ -55,13 +54,13 @@
     <ScrollView
         android:id="@+id/scrollView7"
         android:layout_width="354dp"
-        android:layout_height="408dp"
-        android:layout_marginTop="32dp"
-        android:layout_marginBottom="70dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="20dp"
+        app:layout_constraintBottom_toTopOf="@+id/selectTime"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView3">
+        app:layout_constraintTop_toBottomOf="@+id/SelectDate">
 
         <LinearLayout
             android:id="@+id/doctorAppointmentList"
@@ -81,8 +80,9 @@
 
                     <TextView
                         android:id="@+id/time1"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
                         android:paddingLeft="5sp"
                         android:text="9:00 - 10:00am"
                         android:textColor="@color/white" />
@@ -106,8 +106,9 @@
 
                     <TextView
                         android:id="@+id/time2"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
                         android:paddingLeft="5sp"
                         android:text="10:00 - 11:00am"
                         android:textColor="@color/white" />
@@ -131,8 +132,9 @@
 
                     <TextView
                         android:id="@+id/time3"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
                         android:paddingLeft="5sp"
                         android:text="11:00am - 12:00pm"
                         android:textColor="@color/white" />
@@ -157,8 +159,9 @@
 
                     <TextView
                         android:id="@+id/time4"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
                         android:paddingLeft="5sp"
                         android:text="12:00 - 1:00pm"
                         android:textColor="@color/white" />
@@ -184,8 +187,9 @@
 
                     <TextView
                         android:id="@+id/time5"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
                         android:paddingLeft="5sp"
                         android:text="1:00 - 2:00pm"
                         android:textColor="@color/white" />
@@ -211,8 +215,9 @@
 
                     <TextView
                         android:id="@+id/time6"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
                         android:paddingLeft="5sp"
                         android:text="2:00 - 3:00pm"
                         android:textColor="@color/white" />
@@ -238,8 +243,9 @@
 
                     <TextView
                         android:id="@+id/time7"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
                         android:paddingLeft="5sp"
                         android:text="3:00 - 4:00pm"
                         android:textColor="@color/white" />
@@ -265,8 +271,9 @@
 
                     <TextView
                         android:id="@+id/time8"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
                         android:paddingLeft="5sp"
                         android:text="4:00 - 5:00pm"
                         android:textColor="@color/white" />
@@ -291,36 +298,33 @@
     <TextView
         android:id="@+id/SelectDate"
         android:layout_width="126dp"
-        android:layout_height="40dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginLeft="16dp"
-        android:layout_marginEnd="80dp"
-        android:layout_marginRight="80dp"
+        android:layout_height="25dp"
+        android:layout_marginTop="100dp"
+        android:layout_marginEnd="72dp"
+        android:layout_marginRight="72dp"
         android:background="#DC7BC1FF"
         android:gravity="center"
         android:text="Click here"
         android:textColor="@android:color/white"
         android:textSize="14sp"
-        app:layout_constraintBottom_toBottomOf="@+id/textView3"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/textView3"
-        app:layout_constraintTop_toTopOf="@+id/textView3"
-        app:layout_constraintVertical_bias="0.425" />
+        app:layout_constraintTop_toBottomOf="@+id/patientLoginInfo" />
 
     <TextView
         android:id="@+id/textView3"
-        android:layout_width="105dp"
+        android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginStart="96dp"
         android:layout_marginLeft="96dp"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="100dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginRight="10dp"
         android:text="Select a date: "
         android:textColor="@color/ActionBarTitleBackground"
         android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="@+id/SelectDate"
         app:layout_constraintEnd_toStartOf="@+id/SelectDate"
-        app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/checkDoctorName" />
+        app:layout_constraintTop_toBottomOf="@+id/patientLoginInfo" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
