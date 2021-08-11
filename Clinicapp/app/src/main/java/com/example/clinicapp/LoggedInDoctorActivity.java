@@ -30,6 +30,14 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
         loginInfo.setText("> logout");
         loginInfo.setTextColor(getResources().getColor(R.color.userHi));
 
+        // add onClick function on the welcome message for the logged in user
+        loginInfo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                openDoctorInfo(view);
+            }
+        });
+
         // add the upcoming appointments here
         List<DoctorAppointmentService> appointments = curDoctor.getUpcomingAppointments();
         // get the appointments
@@ -100,7 +108,10 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
         Intent intent = new Intent(this, DoctorScheduleActivity.class);
         startActivity(intent);
     }
-
+    public void openDoctorInfo(View view) {
+        Intent intent = new Intent(this, DoctorProfileActivity.class);
+        startActivity(intent);
+    }
     // open the Patient's info page when clicked
     public void openPatientInfoPage(int pid) {
         Intent intent = new Intent(this, PatientInfoActivity.class);

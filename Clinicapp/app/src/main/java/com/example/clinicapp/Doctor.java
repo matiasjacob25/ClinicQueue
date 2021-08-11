@@ -26,22 +26,19 @@ public class Doctor extends User implements Appointable<DoctorAppointmentService
         seenPatients = new HashSet<Integer>();
     }
 
-    // [To-Do] weekly availabilities
-    private void fillDoctorSchedule(DoctorAppointmentService newAppointment){
-        // when Patient tries to book an appointment with a Doctor, call this method
-        // if appointment (aka time slot) does not exist in Doctor's booked, add the appointment to booked
-        // otherwise, throw an exception
-        boolean success= weeklyAvailability.add_appointment(newAppointment);
-    }
     @Override
-    public void fillSchedule(DoctorAppointmentService a){
-        fillDoctorSchedule(a);
+    public void fillSchedule(DoctorAppointmentService newAppointment) throws Exception {
+        boolean successfullyBooked = weeklyAvailability.add_appointment(newAppointment);
+        if(!successfullyBooked){
+            throw new IllegalArgumentException("Unable to book appointment, choose another time.");
+        }
     }
 
     @Override
     public void cancelSchedule(DoctorAppointmentService a){
         weeklyAvailability.cancel_appointment(a);
     }
+
 
     //will be called from Schedule class
     @Override
@@ -72,7 +69,7 @@ public class Doctor extends User implements Appointable<DoctorAppointmentService
     //return -2: iff time has passed
     //return -1: iff available for booking
     //return patient id: otherwise
-    public int checkStatus(Date timeslot){
-        return weeklyAvailability.checkStatus(timeslot);
+    public int checkStatus(Date timeSlot){
+        return weeklyAvailability.checkStatus(timeSlot);
     }
 }
