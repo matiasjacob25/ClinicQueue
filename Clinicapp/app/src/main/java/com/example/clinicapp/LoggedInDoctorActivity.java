@@ -87,7 +87,7 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
     }
 
     public void openDoctorInfo(View view) {
-        Intent intent = new Intent(this, DoctorProfilePageActivity.class);
+        Intent intent = new Intent(this, DoctorProfileActivity.class);
         startActivity(intent);
     }
 }
