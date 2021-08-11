@@ -97,12 +97,18 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
         picker.show();
     }
     void initializer(int year, int month, int day,final int didf, final int pidf){
+
+        // ui element id's
         int[] lis= new int[]{R.id.nineSchedule, R.id.tenSchedule, R.id.elevenSchedule, R.id.twelveSchedule, R.id.oneSchedule, R.id.twoSchedule, R.id.threeSchedule, R.id.fourSchedule};
         int[] lis2= new int[]{R.id.time1, R.id.time2, R.id.time3, R.id.time4, R.id.time5, R.id.time6, R.id.time7, R.id.time8};
 
-        for(int i=9;i<=16;i++){
-            TextView t=(TextView)findViewById(lis[i-9]);
-            TextView tt=(TextView)findViewById(lis2[i-9]);
+        for(int i=9; i<=16; i++){
+            // availability slots
+            TextView t = (TextView)findViewById(lis[i-9]);
+            // time slots
+            TextView tt = (TextView)findViewById(lis2[i-9]);
+
+            // check if the user selected a date from calendar
             if(year==-1){
                 t.setText("Click to select date first");
                 t.setTextColor(getResources().getColor(R.color.white));
@@ -115,27 +121,32 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
                 });
                 continue;
             }
+
+            // check the status of the appointment
             int status=AccountManager.checkStatus(pidf,didf, year,month+1,day,i);
+
+            // if it is available
             if(status==-1){
                 t.setText("Click to book!");
+
+                // change the background color here if it is bookable
                 t.setBackgroundColor(getResources().getColor(R.color.Bookable));
                 tt.setBackgroundColor(getResources().getColor(R.color.Bookable));
+                // change the color of the text itself
                 t.setTextColor(getResources().getColor(R.color.white));
                 int finalI = i;
                 t.setOnClickListener(new View.OnClickListener(){
                     @Override
                     public void onClick(View view){
-                        TextView t=(TextView)findViewById(R.id.selectTime);
+                        TextView timeText=(TextView)findViewById(R.id.selectTime);
                         Date book=new Date(year-1900,month,day, finalI,0);
-                        t.setText("You are now selecting: "+book.toString());
+                        timeText.setText("You are now selecting: " + book.toString());
                         int success=AccountManager.make_appointment(pidf, didf, book);  //book
                         if(success==-1){
-                            t.setText("book failed :( ");
-                            t.setTextColor(getResources().getColor(R.color.white));
+                            timeText.setText("book failed :( ");
                         }
                         else{
-                            t.setText("book succeeded ! book id: "+success);
-                            t.setTextColor(getResources().getColor(R.color.white));
+                            timeText.setText("book succeeded ! book id: " + success);
                             initializer(year, month, day, didf, pidf);
                         }
                     }
@@ -143,6 +154,7 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
             } else {
                 if (status == AccountManager.obtainCurrentUser().getId()) {
                     t.setText("You have booked this slot");
+                    // change the background color here if the appointment is booked
                     t.setBackgroundColor(getResources().getColor(R.color.Booked));
                     tt.setBackgroundColor(getResources().getColor(R.color.Booked));
                     t.setTextColor(getResources().getColor(R.color.white));
@@ -154,6 +166,7 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
                     });
                 } else {
                     t.setText("Not available");
+                    // change the background color here if the appointment is not available
                     t.setBackgroundColor(getResources().getColor(R.color.NotAvailable));
                     tt.setBackgroundColor(getResources().getColor(R.color.NotAvailable));
                     t.setTextColor(getResources().getColor(R.color.white));
