@@ -63,7 +63,7 @@
                     android:background="#DC47A3F6">
 
                     <TextView
-                        android:id="@+id/textView33"
+                        android:id="@+id/time1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingLeft="5sp"
@@ -86,7 +86,7 @@
                     android:background="#DC47A3F6">
 
                     <TextView
-                        android:id="@+id/textView34"
+                        android:id="@+id/time2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingLeft="5sp"
@@ -109,7 +109,7 @@
                     android:background="#DC47A3F6">
 
                     <TextView
-                        android:id="@+id/textView35"
+                        android:id="@+id/time3"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingLeft="5sp"
@@ -133,7 +133,7 @@
                     android:background="#DC47A3F6">
 
                     <TextView
-                        android:id="@+id/textView36"
+                        android:id="@+id/time4"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingLeft="5sp"
@@ -158,7 +158,7 @@
                     android:background="#DC47A3F6">
 
                     <TextView
-                        android:id="@+id/textView99"
+                        android:id="@+id/time5"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingLeft="5sp"
@@ -183,7 +183,7 @@
                     android:background="#DC47A3F6">
 
                     <TextView
-                        android:id="@+id/textView97"
+                        android:id="@+id/time6"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingLeft="5sp"
@@ -208,7 +208,7 @@
                     android:background="#DC47A3F6">
 
                     <TextView
-                        android:id="@+id/textView95"
+                        android:id="@+id/time7"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingLeft="5sp"
@@ -233,7 +233,7 @@
                     android:background="#DC47A3F6">
 
                     <TextView
-                        android:id="@+id/textView93"
+                        android:id="@+id/time8"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingLeft="5sp"

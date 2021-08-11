@@ -133,17 +133,18 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
             TableLayout.LayoutParams tableRowParams=
                     new TableLayout.LayoutParams
                             (TableLayout.LayoutParams.FILL_PARENT,TableLayout.LayoutParams.WRAP_CONTENT);
-            int topMargin=40;
-            int leftMargin=50;
-            int rightMargin=50;
-            int bottomMargin=20;
+            int topMargin=10;
+            int leftMargin=0;
+            int rightMargin=0;
+            int bottomMargin=10;
             tableRowParams.setMargins(leftMargin, topMargin, rightMargin, bottomMargin);
             tableRow.setLayoutParams(tableRowParams);
-            int DoctorElementBackgroundColor = getResources().getColor(R.color.DoctorElementBackgroundColor);
+            int DoctorElementBackgroundColor = getResources().getColor(R.color.tableBackground);
             tableRow.setBackgroundColor(DoctorElementBackgroundColor);
             tableRow.setGravity(Gravity.CENTER_HORIZONTAL);
             // add styling to TextView text
-            textView.setTextAppearance(R.style.DoctorListElementStyle);
+            textView.setPadding(10,30,10,20);
+            textView.setTextColor(Color.parseColor("#FF0A66B6"));
             textView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
