@@ -46,6 +46,9 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
             // get Patient's name
             Patient curPatient = appointment.getPatient();
             String curName = curPatient.getName();
+            if(curName.length()>20){
+                curName=curName.substring(0,20);  //!!
+            }
             int pid = curPatient.getId();
             String startTime = appointment.toString();
             //String endTime = appointment.getEndTime().toString();

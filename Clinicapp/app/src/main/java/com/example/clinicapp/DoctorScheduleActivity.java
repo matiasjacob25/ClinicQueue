@@ -50,6 +50,7 @@ public class DoctorScheduleActivity extends AppCompatActivity {
             }
         });
         c.setMinDate(System.currentTimeMillis());
+        c.setMaxDate(System.currentTimeMillis()+60*60*24*7*1000);
     }
     void call(int status){
         Intent a = new Intent(DoctorScheduleActivity.this, PatientInfoActivity.class);
