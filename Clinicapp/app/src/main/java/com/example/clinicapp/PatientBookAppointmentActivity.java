@@ -124,7 +124,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
             TableRow tableRow = new TableRow(PatientBookAppointmentActivity.this);
             // get the current doctor and set the name
             Doctor curDoctor = DoctorDatabase.findDoctorById(i);
-            String curName = curDoctor.getUsername();
+            String curName = curDoctor.getName();
             int did = curDoctor.getId();
             // create a new TextView and set the text as the name of the current doctor
             TextView textView = new TextView(PatientBookAppointmentActivity.this);

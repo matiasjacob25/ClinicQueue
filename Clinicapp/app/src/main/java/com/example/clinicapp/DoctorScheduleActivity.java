@@ -39,7 +39,7 @@ public class DoctorScheduleActivity extends AppCompatActivity {
         int year = cldr.get(Calendar.YEAR);
 
 
-        initializer(year, month, day, didf);
+        initializer(year, month-1, day, didf);
         CalendarView c=(CalendarView)findViewById(R.id.calendarView);
         c.setOnDateChangeListener(new CalendarView.OnDateChangeListener(){
             @Override

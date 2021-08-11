@@ -60,7 +60,12 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
             }
         });
 
-        initializer(-1,-1,-1,didf, pidf);
+        final Calendar cldr = Calendar.getInstance();
+        int day = cldr.get(Calendar.DAY_OF_MONTH);
+        int month = cldr.get(Calendar.MONTH);
+        int year = cldr.get(Calendar.YEAR);
+
+        initializer(year,month-1,day,didf, pidf);
         /*
         // tell the Patient that they booked the appointment and add the appointment to both
         Button button = (Button) findViewById(R.id.buttonBookAppointment);
