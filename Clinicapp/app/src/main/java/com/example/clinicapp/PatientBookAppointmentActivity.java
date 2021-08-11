@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 
 import android.annotation.SuppressLint;
+import android.app.AlertDialog;
 import android.os.Build;
 import android.view.Gravity;
 import android.widget.TextView;
@@ -45,7 +46,8 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
 
         // add a welcome message for the logged in user
         TextView loginInfo = (TextView) findViewById(R.id.patientLoginInfo);
-        loginInfo.setText(">> Go to " + curPatient.getUsername()+"'s profile");
+        loginInfo.setText("> logout");
+        loginInfo.setTextSize(16);
         loginInfo.setTextAppearance(R.style.UserHiStyle);
 
         // get doctor names
@@ -169,7 +171,13 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
     }
 
     public void openPatientProfilePage(View view) {
-        Intent intent = new Intent(this, PatientProfilePageActivity.class);
+        /*Intent intent = new Intent(this, PatientProfilePageActivity.class);
+        startActivity(intent);*/
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage("You have logged out from "+AccountManager.obtainCurrentUser().getUsername()).setTitle("Logout");
+        builder.show();
+        AccountManager.logout();
+        Intent intent = new Intent(this, PatientLoginViewActivity.class);
         startActivity(intent);
     }
 }

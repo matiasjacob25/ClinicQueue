@@ -9,7 +9,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.ClinicApp">
-        <activity android:name=".PatientProfilePageActivity"></activity>
+        <activity android:name=".PatientProfilePageActivity"
+            android:exported="true"
+            android:parentActivityName=".LoggedInPatientActivity" />
         <activity
             android:name=".CheckDoctorAvailibility"
             android:parentActivityName=".PatientBookAppointmentActivity" />

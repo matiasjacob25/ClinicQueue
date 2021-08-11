@@ -2,6 +2,7 @@ package com.example.clinicapp;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -26,7 +27,7 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
 
         // add a welcome message for the logged in user
         TextView loginInfo=(TextView)findViewById(R.id.doctorLoginInfo);
-        loginInfo.setText("Hello, " + curDoctor.getUsername());
+        loginInfo.setText("> logout");
         loginInfo.setTextColor(getResources().getColor(R.color.userHi));
 
         // add the upcoming appointments here
@@ -101,6 +102,14 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
     public void openPatientInfoPage(int pid) {
         Intent intent = new Intent(this, PatientInfoActivity.class);
         intent.putExtra("ID", pid);
+        startActivity(intent);
+    }
+    public void openLogoutPage(View view) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage("You have logged out from "+AccountManager.obtainCurrentUser().getUsername()).setTitle("Logout");
+        builder.show();
+        AccountManager.logout();
+        Intent intent = new Intent(this, DoctorLoginViewActivity.class);
         startActivity(intent);
     }
 }

@@ -123,4 +123,5 @@ public class PatientInfoActivity extends AppCompatActivity {
             layout.addView(tableRow);
         }
     }
+
 }

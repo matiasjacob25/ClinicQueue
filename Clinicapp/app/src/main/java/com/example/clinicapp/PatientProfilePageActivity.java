@@ -2,6 +2,7 @@ package com.example.clinicapp;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -24,10 +25,15 @@ public class PatientProfilePageActivity extends AppCompatActivity {
         Patient curPatient = (Patient)AccountManager.obtainCurrentUser();
 
         // add a welcome message for the logged in user
+        TextView loginInfo2=(TextView)findViewById(R.id.patientLoginInfo2);
+        loginInfo2.setText("> logout");
+        loginInfo2.setTextSize(16);
+        loginInfo2.setTextColor(getResources().getColor(R.color.userHi));
+
         TextView loginInfo=(TextView) findViewById(R.id.patientNameProfile);
-        loginInfo.setText(curPatient.getName());
+        loginInfo.setText(curPatient.getName()+"'s appointments");
         loginInfo.setTextSize(16);
-        setTitle(curPatient.getName()+"'s Profile");
+        setTitle("Back");
 
         // get the upcoming appointments
         List<PatientAppointmentService> appointments = curPatient.getUpcomingAppointments();
@@ -138,6 +144,14 @@ public class PatientProfilePageActivity extends AppCompatActivity {
     }
 
     public void patientLogout(View view) {
+        AccountManager.logout();
+        Intent intent = new Intent(this, PatientLoginViewActivity.class);
+        startActivity(intent);
+    }
+    public void openPatientProfilePage(View view) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage("You have logged out from "+AccountManager.obtainCurrentUser().getUsername()).setTitle("Logout");
+        builder.show();
         AccountManager.logout();
         Intent intent = new Intent(this, PatientLoginViewActivity.class);
         startActivity(intent);

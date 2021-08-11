@@ -7,36 +7,55 @@
     tools:context=".PatientProfilePageActivity">
 
     <TextView
+        android:id="@+id/patientLoginInfo2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginLeft="32dp"
+        android:layout_marginTop="36dp"
+        android:layout_marginEnd="32dp"
+        android:layout_marginRight="32dp"
+        android:onClick="openPatientProfilePage"
+        android:textColor="#333333"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.971"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
         android:id="@+id/patientNameProfile"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="14dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@+id/patientLoginInfo2" />
 
     <TextView
         android:id="@+id/upcomingA"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="65dp"
         android:text="Upcoming Appointments"
         android:textColor="@color/ActionBarTitleBackground"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/patientNameProfile" />
+        app:layout_constraintTop_toTopOf="@+id/patientLoginInfo2" />
 
     <TextView
         android:id="@+id/prevA"
         android:layout_width="wrap_content"
-        android:layout_height="0dp"
-        android:layout_marginTop="16dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="11dp"
         android:text="Previous Appointments"
         android:textColor="@color/ActionBarTitleBackground"
         android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/scrollView9"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
@@ -45,9 +64,11 @@
     <ScrollView
         android:id="@+id/scrollView8"
         android:layout_width="347dp"
-        android:layout_height="200dp"
+        android:layout_height="0dp"
         android:layout_marginTop="8dp"
+        android:layout_marginBottom="10dp"
         android:background="#DCFFFFFF"
+        app:layout_constraintBottom_toTopOf="@+id/prevA"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
@@ -70,12 +91,12 @@
         android:id="@+id/scrollView9"
         android:layout_width="349dp"
         android:layout_height="0dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="150dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="40dp"
         android:background="#DCFFFFFF"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintHorizontal_bias="0.483"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/prevA">
 
@@ -92,18 +113,4 @@
         </LinearLayout>
     </ScrollView>
 
-    <Button
-        android:id="@+id/button6"
-        android:layout_width="99dp"
-        android:layout_height="48dp"
-        android:layout_marginTop="50dp"
-        android:layout_marginBottom="40dp"
-        android:background="#DC7BC1FF"
-        android:onClick="patientLogout"
-        android:text="Logout"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/scrollView9" />
 </androidx.constraintlayout.widget.ConstraintLayout>

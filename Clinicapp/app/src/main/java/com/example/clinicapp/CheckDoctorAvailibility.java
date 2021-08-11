@@ -30,7 +30,8 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
 
         // add a welcome message for the logged in user
         TextView loginInfo = (TextView) findViewById(R.id.patientLoginInfo);
-        loginInfo.setText(">> Go to " + curPatient.getUsername()+"'s profile");
+        loginInfo.setText("> logout");
+        loginInfo.setTextSize(16);
         loginInfo.setTextColor(getResources().getColor(R.color.userHi));
 
         // get the Doctor's id from the previous Activity
@@ -196,7 +197,11 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
     }
 
     public void openPatientProfilePage(View view) {
-        Intent intent = new Intent(this, PatientProfilePageActivity.class);
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage("You have logged out from "+AccountManager.obtainCurrentUser().getUsername()).setTitle("Logout");
+        builder.show();
+        AccountManager.logout();
+        Intent intent = new Intent(this, PatientLoginViewActivity.class);
         startActivity(intent);
     }
 
