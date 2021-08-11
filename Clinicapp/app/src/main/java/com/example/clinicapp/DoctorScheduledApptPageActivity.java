@@ -19,17 +19,8 @@ public class DoctorScheduledApptPageActivity extends AppCompatActivity {
         setTitle("Scheduled Appointments");
         setContentView(R.layout.activity_doctor_scheduled_appt_page);
 
-        Intent intent = getIntent();
-        Bundle bundle = intent.getExtras();
-
-        int doctorID = -1;
-        if (bundle != null) {
-            doctorID = (int)bundle.get("ID");
-        }
-        final int fDoctorID = doctorID;
-
         // get Doctor from ID
-        Doctor currDoctor = (Doctor) DoctorDatabase.findDoctorById(doctorID);
+        Doctor currDoctor = (Doctor) AccountManager.obtainCurrentUser();
         String doctorName = currDoctor.getName();
 
         // =============================== Upcoming Appointments ================================//
@@ -125,7 +116,4 @@ public class DoctorScheduledApptPageActivity extends AppCompatActivity {
             layoutPrev.addView(tableRow);
         }
     }
-
-
-
 }
