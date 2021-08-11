@@ -118,6 +118,18 @@ public class PatientProfilePageActivity extends AppCompatActivity {
             // add TextViews to the row
             tableRow.addView(textViewDate);
             tableRow.addView(textViewDoctor);
+
+            TableLayout.LayoutParams tableRowParams=
+                    new TableLayout.LayoutParams
+                            (TableLayout.LayoutParams.FILL_PARENT,TableLayout.LayoutParams.WRAP_CONTENT);
+            int topMargin=10;
+            int leftMargin=0;
+            int rightMargin=0;
+            int bottomMargin=10;
+            tableRowParams.setMargins(leftMargin, topMargin, rightMargin, bottomMargin);
+            tableRow.setLayoutParams(tableRowParams);
+
+
             // then add the row to the layout
             layoutPrev.addView(tableRow);
         }
