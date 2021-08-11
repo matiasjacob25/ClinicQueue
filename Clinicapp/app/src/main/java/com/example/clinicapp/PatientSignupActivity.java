@@ -76,6 +76,7 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
     void empty(String s){
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setMessage(s+" can not be empty").setTitle("Invalid input");
+        builder.setPositiveButton("OK",null);
         builder.show();
     }
     @Override
@@ -139,12 +140,14 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
             } else {
                 AlertDialog.Builder builder = new AlertDialog.Builder(this);
                 builder.setMessage("A patient with given username already exists").setTitle("Invalid username");
+                builder.setPositiveButton("OK",null);
                 builder.show();
             }
         }
         catch(Exception e){
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             builder.setMessage("Invalid inputs").setTitle("Error occurred");
+            builder.setPositiveButton("OK",null);
             builder.show();
         }
     }

@@ -2,6 +2,7 @@ package com.example.clinicapp;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.content.Context;
 import android.content.Intent;
@@ -65,7 +66,7 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
         int month = cldr.get(Calendar.MONTH);
         int year = cldr.get(Calendar.YEAR);
 
-        initializer(year,month-1,day,didf, pidf);
+        initializer(year,month,day,didf, pidf);
         /*
         // tell the Patient that they booked the appointment and add the appointment to both
         Button button = (Button) findViewById(R.id.buttonBookAppointment);
@@ -76,33 +77,32 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
             }
         });*/
     }
-
-    /*public void showBookedMessage() {
-        Context context = getApplicationContext();
-        CharSequence m = "Thank you. Your appointment has been booked";
-        int duration = Toast.LENGTH_LONG;
-        Toast toast = Toast.makeText(context, m, duration);
-        toast.show();
-    }*/
+    public void showBookedMessage(int year,int month, int day,int hour) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage("Thank you. Your appointment has been booked at "+hour+":00 - "+(hour+1)+":00 on "+day+"/"+month+"/"+year).setTitle("Book confirmed");
+        builder.setPositiveButton("OK",null);
+        builder.show();
+    }
     void calendarViewer(int didf, int pidf){
         final Calendar cldr = Calendar.getInstance();
         int day = cldr.get(Calendar.DAY_OF_MONTH);
         int month = cldr.get(Calendar.MONTH);
         int year = cldr.get(Calendar.YEAR);
         // date picker dialog
-        TextView Datetext=(TextView) findViewById(R.id.SelectDate);
+
         DatePickerDialog picker = new DatePickerDialog(CheckDoctorAvailibility.this,
                 new DatePickerDialog.OnDateSetListener() {
                     @Override
                     public void onDateSet(DatePicker view, int year, int month, int day) {
-                        Datetext.setText(day + "/" + (month + 1) + "/" + year);
                         initializer(year,month,day,didf,pidf);
                     }
                 }, year, month, day);
+        picker.getDatePicker().setMinDate(System.currentTimeMillis());
         picker.show();
     }
     void initializer(int year, int month, int day,final int didf, final int pidf){
-
+        TextView Datetext=(TextView) findViewById(R.id.SelectDate);
+        Datetext.setText(day + "/" + (month + 1) + "/" + year);
         // ui element id's
         int[] lis= new int[]{R.id.nineSchedule, R.id.tenSchedule, R.id.elevenSchedule, R.id.twelveSchedule, R.id.oneSchedule, R.id.twoSchedule, R.id.threeSchedule, R.id.fourSchedule};
         int[] lis2= new int[]{R.id.time1, R.id.time2, R.id.time3, R.id.time4, R.id.time5, R.id.time6, R.id.time7, R.id.time8};
@@ -151,9 +151,10 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
                             timeText.setText("book failed :( ");
                         }
                         else{
-                            timeText.setText("book succeeded ! book id: " + success);
+                            timeText.setText("book confirmed");
                             initializer(year, month, day, didf, pidf);
                         }
+                        showBookedMessage(year,month+1,day,finalI);
                     }
                 });
             } else {
@@ -167,6 +168,7 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
                         @Override
                         public void onClick(View view){
                             //add some code in future
+
                         }
                     });
                 } else {
@@ -178,6 +180,7 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
                     t.setOnClickListener(new View.OnClickListener(){
                         @Override
                         public void onClick(View view){
+
                         }
                     });
                 }

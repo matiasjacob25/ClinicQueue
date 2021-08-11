@@ -2,6 +2,7 @@ package com.example.clinicapp;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -33,11 +34,10 @@ public class DoctorLoginActivity extends AppCompatActivity implements Login{
             Intent intent = new Intent(this, LoggedInDoctorActivity.class);
             startActivity(intent);
         } else {
-            Context context = getApplicationContext();
-            CharSequence m = "Wrong email or password Please try again";
-            int duration = Toast.LENGTH_LONG;
-            Toast toast = Toast.makeText(context, m, duration);
-            toast.show();
+            AlertDialog.Builder builder = new AlertDialog.Builder(this);
+            builder.setMessage("Wrong email or password. Please try again").setTitle("Login failed");
+            builder.setPositiveButton("OK",null);
+            builder.show();
         }
 
 
