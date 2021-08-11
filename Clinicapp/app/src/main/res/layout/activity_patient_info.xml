@@ -12,7 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
-        android:background="#6F72C1FF"
+        android:background="@color/white"
         android:gravity="center"
         android:padding="10dp"
         android:textSize="20sp"

@@ -18,7 +18,7 @@ public class PatientProfilePageActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setTitle("Patient Profile");
+
         setContentView(R.layout.activity_patient_profile_page);
 
         // find the patient
@@ -26,8 +26,9 @@ public class PatientProfilePageActivity extends AppCompatActivity {
 
         // add a welcome message for the logged in user
         TextView loginInfo=(TextView) findViewById(R.id.patientNameProfile);
-        loginInfo.setText(curPatient.getUsername());
+        loginInfo.setText(curPatient.getName());
         loginInfo.setTextSize(16);
+        setTitle(curPatient.getName()+"'s Profile");
 
         // get the upcoming appointments
         List<PatientAppointmentService> appointments = curPatient.getUpcomingAppointments();

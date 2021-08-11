@@ -9,14 +9,21 @@ import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
 
+import java.util.Date;
 import java.util.List;
 
 public class PatientInfoActivity extends AppCompatActivity {
 
+    private String getB(Date a){
+        int year=a.getYear()+1900;
+        int month=a.getMonth()+1;
+        int day=a.getDay();
+        return day+"/"+month+"/"+year;
+    }
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setTitle("Back");
+
         setContentView(R.layout.activity_patient_info);
 
         // get Patient id
@@ -29,10 +36,10 @@ public class PatientInfoActivity extends AppCompatActivity {
 
         // get Patient's info
         String patientName = p.getPatientName();
-        String patientBday =  p.getPatientBday().toString();
+        setTitle(patientName+"'s Profile");
+        String patientBday =  getB(p.getPatientBday());
         int patientAge = p.getPatientAge();
         String patientGender = p.getPatientGender().getString();
-
 
         // Patient info
         TextView textViewName = (TextView) findViewById(R.id.a);
@@ -58,6 +65,14 @@ public class PatientInfoActivity extends AppCompatActivity {
 
         // find the table layout
         TableLayout layout = (TableLayout) findViewById(R.id.prevSeenDoctorList);
+
+        layout.removeAllViews();
+
+        if(prevAppointments.size()==0){
+            TextView textView1 = new TextView(PatientInfoActivity.this);
+            textView1.setText("There is nothing to show");
+            layout.addView(textView1);
+        }
 
         // add each upcoming appointment to the table
         for (PatientAppointmentService appointment : prevAppointments) {
