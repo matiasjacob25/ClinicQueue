@@ -16,6 +16,7 @@ public class Schedule<T> implements Serializable {
         parent=a;
         past=new TreeSet<>();
         upcoming=new TreeSet<>();
+        cancelled=new TreeSet<>();
     }
     private void update(){  //move past events from upcoming to past
         Date currTime = new Date(System.currentTimeMillis());
@@ -44,6 +45,9 @@ public class Schedule<T> implements Serializable {
         return true;
     }
     public void cancel_appointment(T a){
+        if(cancelled==null){
+            cancelled=new TreeSet<>();
+        }
         if(past.contains(a)){
             cancelled.add(a);
             past.remove(a);
