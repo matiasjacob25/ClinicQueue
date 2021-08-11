@@ -35,6 +35,7 @@ public class DoctorPatientDisplayActivity extends AppCompatActivity {
             Patient currPatient = appointment.getPatient();
 
             String currName = currPatient.getName();
+            int pid = currPatient.getId();
 
             TextView textViewPatient = new TextView(DoctorPatientDisplayActivity.this);
             textViewPatient.setText("Patient " + currName);
@@ -43,7 +44,7 @@ public class DoctorPatientDisplayActivity extends AppCompatActivity {
             textViewPatient.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    openPatientInfo(view);
+                    openPatientInfo(pid);
                 }
             });
 
@@ -72,6 +73,7 @@ public class DoctorPatientDisplayActivity extends AppCompatActivity {
             Patient currPatient = appointment.getPatient();
 
             String currName = currPatient.getName();
+            int pid = currPatient.getId();
 
             TextView textViewPatient = new TextView(DoctorPatientDisplayActivity.this);
             textViewPatient.setText("Patient " + currName);
@@ -80,7 +82,7 @@ public class DoctorPatientDisplayActivity extends AppCompatActivity {
             textViewPatient.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    openPatientInfo(view);
+                    openPatientInfo(pid);
                 }
             });
 
@@ -103,8 +105,10 @@ public class DoctorPatientDisplayActivity extends AppCompatActivity {
         }
     }
 
-    public void openPatientInfo(View view) {
+    public void openPatientInfo(int pid) {
         Intent intent = new Intent(this, PatientInfoActivity.class);
+        intent.putExtra("ID", pid);
+
         startActivity(intent);
     }
 }

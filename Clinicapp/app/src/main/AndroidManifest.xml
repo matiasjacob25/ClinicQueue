@@ -10,8 +10,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ClinicApp">
 
-        <activity android:name=".DoctorCancelledApptActivity"></activity>
-        <activity android:name=".DoctorScheduledApptPageActivity" />
         <activity android:name=".DoctorPatientDisplayActivity" />
         <activity android:name=".DoctorProfileActivity" />
 
