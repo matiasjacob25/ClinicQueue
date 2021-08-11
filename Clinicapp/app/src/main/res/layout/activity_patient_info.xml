@@ -8,11 +8,11 @@
     tools:context=".PatientInfoActivity">
 
     <TextView
-        android:id="@+id/PatientName"
+        android:id="@+id/a"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
-        android:background="#48673AB7"
+        android:background="@color/white"
         android:gravity="center"
         android:padding="10dp"
         android:textSize="20sp"
@@ -29,7 +29,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/PatientName">
+        app:layout_constraintTop_toBottomOf="@+id/a">
 
         <TableRow
             android:layout_width="match_parent"

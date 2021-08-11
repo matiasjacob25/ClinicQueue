@@ -7,4 +7,12 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="babyMagenta">#e3cef5</color>
+    <color name="userHi">#7FB8DD</color>
+    <color name="tableBackground">#ebf6f7</color>
+    <color name="ActionBarTitleBackground">#FF1E88E5</color>
+    <color name="DoctorElementBackgroundColor">#DC47A3F6</color>
+    <color name="NotAvailable">#c0c6c9</color>
+    <color name="Booked">#59b9c6</color>
+    <color name="Bookable">#DC47A3F6</color>
 </resources>

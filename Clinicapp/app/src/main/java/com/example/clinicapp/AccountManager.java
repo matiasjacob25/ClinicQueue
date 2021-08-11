@@ -3,7 +3,7 @@ package com.example.clinicapp;
 import java.io.Serializable;
 import java.util.Date;
 
-public class AccountManager implements Storable{
+public class AccountManager implements Storable,LoginModel{
     static private int current_user=-1;
     static private boolean login_type=false; // false: patient, true: doctor
     static private int cur_available_id=100;
@@ -40,17 +40,24 @@ public class AccountManager implements Storable{
         current_user=-1;
     }
     //return true iff login succeeded
-    public static boolean loginAsPatient(String username, String password){
+    public boolean loginAsPatient(String username, String password){
         login_type=false;
         current_user=PatientDatabase.getInstance().loginCheck(username,password);
         return current_user!=-1;
     }
-    public static boolean loginAsDoctor(String username, String password){
+    public boolean loginAsDoctor(String username, String password){
         login_type=true;
         current_user=DoctorDatabase.getInstance().loginCheck(username,password);
         return current_user!=-1;
     }
-
+    @Override
+    public boolean isPatientFound(String username, String password){
+        return loginAsPatient(username,password);
+    }
+    @Override
+    public boolean isDoctorFound(String username, String password){
+        return loginAsDoctor(username,password);
+    }
     //return patient's id who book
     //return -1 if bookable
     //return -2 if time has passed or other reasons

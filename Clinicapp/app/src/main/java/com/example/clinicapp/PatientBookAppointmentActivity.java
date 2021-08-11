@@ -2,6 +2,12 @@ package com.example.clinicapp;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+
+import android.annotation.SuppressLint;
+import android.app.AlertDialog;
+import android.os.Build;
+import android.view.Gravity;
+import android.widget.TextView;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -11,7 +17,6 @@ import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 import android.widget.TableLayout;
 import android.widget.TableRow;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.ArrayList;
@@ -24,6 +29,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setTitle("Back");
         setContentView(R.layout.activity_patient_book_appointment);
         initializer();
     }
@@ -40,9 +46,9 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
 
         // add a welcome message for the logged in user
         TextView loginInfo = (TextView) findViewById(R.id.patientLoginInfo);
-        loginInfo.setText("Hi, " + curPatient.getUsername());
-        loginInfo.setTextColor(Color.parseColor("#333333"));
-
+        loginInfo.setText("> logout");
+        loginInfo.setTextSize(16);
+        loginInfo.setTextAppearance(R.style.UserHiStyle);
 
         // get doctor names
         setGender();
@@ -54,7 +60,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
     }
     private void setGender(){
         List<String> genderList = Gender.getInstance().getList();
-        genderList.add(0, "Not selected..");
+        genderList.add(0, "Any");
         // add the specializations to the spinner
         Spinner spinner = findViewById(R.id.spinner2);
         ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, genderList);
@@ -65,7 +71,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 String gender = parent.getItemAtPosition(position).toString();
-                if(gender=="Not selected.."){
+                if(gender=="Any"){
                     genderFilter=null;
                 }
                 else {
@@ -82,7 +88,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
     }
     private void setSpecialization(){
         List<String> specializationsList = Specialization.getList();
-        specializationsList.add(0, "Not selected..");
+        specializationsList.add(0, "Any");
         // add the specializations to the spinner
         Spinner spinner = findViewById(R.id.spinner);
         ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, specializationsList);
@@ -93,7 +99,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 String specName = parent.getItemAtPosition(position).toString();
-                if(specName=="Not selected.."){
+                if(specName=="Any"){
                     specializationFilter=null;
                 }
                 else {
@@ -108,24 +114,43 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
             }
         });
     }
+
     private void createTable(){
         List<Integer> ids = DoctorDatabase.getInstance().findByFilter(new Filter[]{genderFilter,specializationFilter});
         // find the table layout
         TableLayout layout = (TableLayout) findViewById(R.id.doctorList);
         layout.removeAllViews();
+        if(ids.size()==0){
+            TextView t = new TextView(this);
+            t.setText("No doctors found");
+            layout.addView(t);
+        }
         for (int i : ids) {
             // create a table row
             TableRow tableRow = new TableRow(PatientBookAppointmentActivity.this);
             // get the current doctor and set the name
             Doctor curDoctor = DoctorDatabase.findDoctorById(i);
-            String curName = curDoctor.getUsername();
+            String curName = curDoctor.getName();
             int did = curDoctor.getId();
             // create a new TextView and set the text as the name of the current doctor
             TextView textView = new TextView(PatientBookAppointmentActivity.this);
-            textView.setText(curName);
-            // add styling
-            textView.setPadding(10,10,10,10);
-            textView.setTextColor(Color.parseColor("#333333"));
+            textView.setText("Dr. " + curName);
+            //add styling to the tableRows
+            TableLayout.LayoutParams tableRowParams=
+                    new TableLayout.LayoutParams
+                            (TableLayout.LayoutParams.FILL_PARENT,TableLayout.LayoutParams.WRAP_CONTENT);
+            int topMargin=10;
+            int leftMargin=0;
+            int rightMargin=0;
+            int bottomMargin=10;
+            tableRowParams.setMargins(leftMargin, topMargin, rightMargin, bottomMargin);
+            tableRow.setLayoutParams(tableRowParams);
+            int DoctorElementBackgroundColor = getResources().getColor(R.color.tableBackground);
+            tableRow.setBackgroundColor(DoctorElementBackgroundColor);
+            tableRow.setGravity(Gravity.CENTER_HORIZONTAL);
+            // add styling to TextView text
+            textView.setPadding(10,30,10,20);
+            textView.setTextColor(Color.parseColor("#FF0A66B6"));
             textView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
@@ -142,6 +167,17 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
     public void openCheckDoctor(int did){
         Intent intent = new Intent(this, CheckDoctorAvailibility.class);
         intent.putExtra("ID", did);
+        startActivity(intent);
+    }
+
+    public void openPatientProfilePage(View view) {
+        /*Intent intent = new Intent(this, PatientProfilePageActivity.class);
+        startActivity(intent);*/
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage("You have logged out from "+AccountManager.obtainCurrentUser().getUsername()).setTitle("Logout");
+        builder.show();
+        AccountManager.logout();
+        Intent intent = new Intent(this, PatientLoginViewActivity.class);
         startActivity(intent);
     }
 }
