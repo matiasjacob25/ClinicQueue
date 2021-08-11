@@ -98,11 +98,15 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
     }
     void initializer(int year, int month, int day,final int didf, final int pidf){
         int[] lis= new int[]{R.id.nineSchedule, R.id.tenSchedule, R.id.elevenSchedule, R.id.twelveSchedule, R.id.oneSchedule, R.id.twoSchedule, R.id.threeSchedule, R.id.fourSchedule};
+        int[] lis2= new int[]{R.id.time1, R.id.time2, R.id.time3, R.id.time4, R.id.time5, R.id.time6, R.id.time7, R.id.time8};
+
         for(int i=9;i<=16;i++){
             TextView t=(TextView)findViewById(lis[i-9]);
+            TextView tt=(TextView)findViewById(lis2[i-9]);
             if(year==-1){
                 t.setText("Click to select date first");
                 t.setTextColor(getResources().getColor(R.color.white));
+                tt.setTextColor(getResources().getColor(R.color.white));
                 t.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -114,6 +118,8 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
             int status=AccountManager.checkStatus(pidf,didf, year,month+1,day,i);
             if(status==-1){
                 t.setText("Click to book!");
+                t.setBackgroundColor(getResources().getColor(R.color.Bookable));
+                tt.setBackgroundColor(getResources().getColor(R.color.Bookable));
                 t.setTextColor(getResources().getColor(R.color.white));
                 int finalI = i;
                 t.setOnClickListener(new View.OnClickListener(){
@@ -137,6 +143,8 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
             } else {
                 if (status == AccountManager.obtainCurrentUser().getId()) {
                     t.setText("You have booked this slot");
+                    t.setBackgroundColor(getResources().getColor(R.color.Booked));
+                    tt.setBackgroundColor(getResources().getColor(R.color.Booked));
                     t.setTextColor(getResources().getColor(R.color.white));
                     t.setOnClickListener(new View.OnClickListener(){
                         @Override
@@ -146,6 +154,8 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
                     });
                 } else {
                     t.setText("Not available");
+                    t.setBackgroundColor(getResources().getColor(R.color.NotAvailable));
+                    tt.setBackgroundColor(getResources().getColor(R.color.NotAvailable));
                     t.setTextColor(getResources().getColor(R.color.white));
                     t.setOnClickListener(new View.OnClickListener(){
                         @Override
