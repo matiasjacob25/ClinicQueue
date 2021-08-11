@@ -26,7 +26,7 @@ public class LoggedInPatientActivity extends AppCompatActivity {
 
         // add a welcome message for the logged in user
         TextView loginInfo=(TextView)findViewById(R.id.patientLoginInfo);
-        loginInfo.setText("Hi, " + curPatient.getUsername());
+        loginInfo.setText(">> Go to " + curPatient.getUsername()+"'s profile");
         loginInfo.setTextSize(16);
         loginInfo.setTextColor(getResources().getColor(R.color.userHi));
 

@@ -2,15 +2,12 @@ package com.example.clinicapp;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.app.AlertDialog;
-import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.RadioButton;
 import android.widget.RadioGroup;
-import android.widget.Toast;
 
 public class DoctorSignupActivity extends AppCompatActivity implements SignUp {
 
@@ -25,7 +22,7 @@ public class DoctorSignupActivity extends AppCompatActivity implements SignUp {
 
     @Override
     public void openLoginActivity(View view) {
-        Intent intent = new Intent(this, DoctorLoginActivity.class);
+        Intent intent = new Intent(this, DoctorLoginViewActivity.class);
         startActivity(intent);
     }
 
@@ -57,7 +54,7 @@ public class DoctorSignupActivity extends AppCompatActivity implements SignUp {
     @Override
     public void addUser(View view) {
         // create new Intent after signing up to go back to Log in page
-        Intent intent = new Intent(this, DoctorLoginActivity.class);
+        Intent intent = new Intent(this, DoctorLoginViewActivity.class);
 
         //add patient to the database
         EditText fullNameEditText = (EditText) findViewById(R.id.doctorName);
@@ -95,7 +92,7 @@ public class DoctorSignupActivity extends AppCompatActivity implements SignUp {
         boolean checkAndAddDoctor = ((SignupProcessor) DoctorDatabase.getInstance()).signup(newDoctor);
 
         if(checkAndAddDoctor){
-            // return to the Patient Login page
+            // return to the Patient LoginView page
             Button doctorSignupButton = (Button) findViewById(R.id.buttonDoctorSignup);
             startActivity(intent);
         }

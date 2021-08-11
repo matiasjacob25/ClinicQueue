@@ -9,7 +9,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".PatientLoginActivity"
+        tools:context=".PatientLoginViewActivity"
         tools:layout_editor_absoluteX="-112dp"
         tools:layout_editor_absoluteY="-271dp">
 
