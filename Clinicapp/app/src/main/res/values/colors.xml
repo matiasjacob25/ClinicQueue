@@ -9,6 +9,7 @@
     <color name="white">#FFFFFFFF</color>
     <color name="babyMagenta">#e3cef5</color>
     <color name="userHi">#7FB8DD</color>
+    <color name="tableBackground">#ebf6f7</color>
     <color name="ActionBarTitleBackground">#FF1E88E5</color>
     <color name="DoctorElementBackgroundColor">#DC47A3F6</color>>
 </resources>

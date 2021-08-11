@@ -1,6 +1,7 @@
 package com.example.clinicapp;
 
 import java.io.Serializable;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
@@ -8,15 +9,13 @@ import java.util.Set;
 
 public class Patient extends User implements Appointable<PatientAppointmentService>, Serializable {
     private static final long serialVersionUID = -5647326180592126150L;
-    private int age;
     private Date birthday;
     private Gender gender;
     private Schedule<PatientAppointmentService> Appointments;
     private Set<Integer> doctorsSeen;
 
-    Patient(String username, String password, String name, int age, Date birthday, Gender gender){
+    Patient(String username, String password, String name, Date birthday, Gender gender){
         super(username,password, name);
-        this.age = age;
         this.birthday = birthday;
         this.gender = gender;
         Appointments = new Schedule(this);
@@ -27,7 +26,12 @@ public class Patient extends User implements Appointable<PatientAppointmentServi
         return getName();
     }
 
-    public int getPatientAge() {
+    public int getPatientAge() {  //need to debug
+        Calendar dob = Calendar.getInstance();
+        Calendar today = Calendar.getInstance();
+        dob.set(birthday.getYear(), birthday.getMonth(), birthday.getDate());
+        int age = today.get(Calendar.YEAR) - dob.get(Calendar.YEAR);
+        if (today.get(Calendar.DAY_OF_YEAR) < dob.get(Calendar.DAY_OF_YEAR))age--;
         return age;
     }
 
