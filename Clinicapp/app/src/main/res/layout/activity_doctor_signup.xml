@@ -21,31 +21,34 @@
         android:id="@+id/alreadyHaveAccount"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="48dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="120dp"
         android:onClick="openLoginActivity"
         android:text="Already Have an Account? Login Here"
         android:textColor="@android:color/holo_blue_dark"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="@+id/imageView3"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/buttonDoctorSignup"
-        app:layout_constraintVertical_bias="0.283" />
+        app:layout_constraintVertical_bias="0.346" />
 
     <Button
         android:id="@+id/buttonDoctorSignup"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="50dp"
+        android:layout_marginBottom="140dp"
         android:onClick="addUser"
         android:paddingLeft="50dp"
         android:paddingRight="50dp"
         android:text="Sign up"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/doctorSignupPassword" />
+        app:layout_constraintTop_toBottomOf="@+id/doctorSignupPassword"
+        app:layout_constraintVertical_bias="0.033" />
 
     <EditText
         android:id="@+id/doctorSignupPassword"
@@ -92,7 +95,7 @@
         android:id="@+id/doctorName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="80dp"
+        android:layout_marginTop="50dp"
         android:ems="10"
         android:hint="Full Name"
         android:inputType="textEmailAddress"
