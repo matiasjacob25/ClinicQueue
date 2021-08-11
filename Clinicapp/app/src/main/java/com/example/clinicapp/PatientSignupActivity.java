@@ -4,20 +4,14 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
-import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.EditText;
-import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
-import android.widget.Toast;
-
-import com.google.android.material.snackbar.Snackbar;
 
 import java.util.Calendar;
 import java.util.Date;
@@ -82,7 +76,7 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
     @Override
     public void addUser(View view) {
         // create new Intent after signing up to go back to Log in page
-        Intent intent = new Intent(this, PatientLoginActivity.class);
+        Intent intent = new Intent(this, PatientLoginViewActivity.class);
 
         try {
             EditText fullNameEditText = (EditText) findViewById(R.id.patientName);
@@ -134,7 +128,7 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
             boolean checkAndAddPatient = ((SignupProcessor) PatientDatabase.getInstance()).signup(newPatient);
 
             if (checkAndAddPatient) {
-                // return to the Patient Login page
+                // return to the Patient LoginView page
                 Button patientButton = (Button) findViewById(R.id.buttonPatientSignup);
                 startActivity(intent);
             } else {
@@ -154,7 +148,7 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
 
     @Override
     public void openLoginActivity(View view) {
-        Intent intent = new Intent(this, PatientLoginActivity.class);
+        Intent intent = new Intent(this, PatientLoginViewActivity.class);
         startActivity(intent);
     }
 

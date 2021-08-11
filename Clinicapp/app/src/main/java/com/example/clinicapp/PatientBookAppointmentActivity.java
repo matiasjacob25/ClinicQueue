@@ -45,7 +45,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
 
         // add a welcome message for the logged in user
         TextView loginInfo = (TextView) findViewById(R.id.patientLoginInfo);
-        loginInfo.setText("Hi, " + curPatient.getUsername());
+        loginInfo.setText(">> Go to " + curPatient.getUsername()+"'s profile");
         loginInfo.setTextAppearance(R.style.UserHiStyle);
 
         // get doctor names

@@ -22,7 +22,7 @@
         <activity
             android:name=".LoggedInDoctorActivity"
             android:exported="true"
-            android:parentActivityName=".DoctorLoginActivity" />
+            android:parentActivityName=".DoctorLoginViewActivity" />
         <activity
             android:name=".PatientBookAppointmentActivity"
             android:exported="true"
@@ -30,21 +30,21 @@
         <activity
             android:name=".LoggedInPatientActivity"
             android:exported="true"
-            android:parentActivityName=".PatientLoginActivity" />
+            android:parentActivityName=".PatientLoginViewActivity" />
         <activity
             android:name=".PatientSignupActivity"
             android:label="@string/title_activity_patient_signup"
-            android:parentActivityName=".PatientLoginActivity" />
+            android:parentActivityName=".PatientLoginViewActivity" />
         <activity
-            android:name=".PatientLoginActivity"
+            android:name=".PatientLoginViewActivity"
             android:label="@string/title_activity_patient_login"
             android:parentActivityName=".MainActivity" />
         <activity
             android:name=".DoctorSignupActivity"
             android:label="@string/title_activity_doctor_signup"
-            android:parentActivityName=".DoctorLoginActivity" />
+            android:parentActivityName=".DoctorLoginViewActivity" />
         <activity
-            android:name=".DoctorLoginActivity"
+            android:name=".DoctorLoginViewActivity"
             android:label="@string/title_activity_doctor_login"
             android:parentActivityName=".MainActivity" />
         <activity

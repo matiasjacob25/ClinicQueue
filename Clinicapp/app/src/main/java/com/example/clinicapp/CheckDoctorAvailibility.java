@@ -30,7 +30,7 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
 
         // add a welcome message for the logged in user
         TextView loginInfo = (TextView) findViewById(R.id.patientLoginInfo);
-        loginInfo.setText("Hi, " + curPatient.getUsername());
+        loginInfo.setText(">> Go to " + curPatient.getUsername()+"'s profile");
         loginInfo.setTextColor(getResources().getColor(R.color.userHi));
 
         // get the Doctor's id from the previous Activity

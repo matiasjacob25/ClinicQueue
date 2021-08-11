@@ -5,7 +5,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.view.View;
 import android.widget.TableLayout;
 import android.widget.TableRow;
@@ -140,7 +139,7 @@ public class PatientProfilePageActivity extends AppCompatActivity {
 
     public void patientLogout(View view) {
         AccountManager.logout();
-        Intent intent = new Intent(this, PatientLoginActivity.class);
+        Intent intent = new Intent(this, PatientLoginViewActivity.class);
         startActivity(intent);
     }
 }
