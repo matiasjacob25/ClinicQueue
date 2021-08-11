@@ -29,7 +29,7 @@ public class Patient extends User implements Appointable<PatientAppointmentServi
     public int getPatientAge() {  //need to debug
         Calendar dob = Calendar.getInstance();
         Calendar today = Calendar.getInstance();
-        dob.set(birthday.getYear(), birthday.getMonth(), birthday.getDate());
+        dob.set(birthday.getYear()+1900, birthday.getMonth()+1, birthday.getDate());
         int age = today.get(Calendar.YEAR) - dob.get(Calendar.YEAR);
         if (today.get(Calendar.DAY_OF_YEAR) < dob.get(Calendar.DAY_OF_YEAR))age--;
         return age;
