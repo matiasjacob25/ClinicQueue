@@ -69,8 +69,7 @@ public class PatientInfoActivity extends AppCompatActivity {
             String curName = curDoctor.getName();
 
             // get appointment details (date)
-            String startTime = appointment.getStartTime().toString();
-            //String endTime = appointment.getEndTime().toString();
+            String startTime = appointment.toString();
 
             // create a new TextView for the date of the appointment
             TextView textViewStartDate = new TextView(PatientInfoActivity.this);
@@ -93,6 +92,18 @@ public class PatientInfoActivity extends AppCompatActivity {
             // add TextViews to the row
             tableRow.addView(textViewStartDate);
             tableRow.addView(textViewDoctorName);
+
+            TableLayout.LayoutParams tableRowParams=
+                    new TableLayout.LayoutParams
+                            (TableLayout.LayoutParams.FILL_PARENT,TableLayout.LayoutParams.WRAP_CONTENT);
+            int topMargin=10;
+            int leftMargin=0;
+            int rightMargin=0;
+            int bottomMargin=10;
+            tableRowParams.setMargins(leftMargin, topMargin, rightMargin, bottomMargin);
+            tableRow.setLayoutParams(tableRowParams);
+            tableRow.setBackgroundColor(getResources().getColor(R.color.tableBackground));
+
             // then add the row to the layout
             layout.addView(tableRow);
         }
