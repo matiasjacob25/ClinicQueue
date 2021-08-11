@@ -60,7 +60,13 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
                 calendarViewer(didf, pidf);
             }
         });
-
+        TextView dd=(TextView) findViewById(R.id.textView3);
+        dd.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                calendarViewer(didf, pidf);
+            }
+        });
         final Calendar cldr = Calendar.getInstance();
         int day = cldr.get(Calendar.DAY_OF_MONTH);
         int month = cldr.get(Calendar.MONTH);
@@ -98,6 +104,7 @@ public class CheckDoctorAvailibility extends AppCompatActivity {
                     }
                 }, year, month, day);
         picker.getDatePicker().setMinDate(System.currentTimeMillis());
+        picker.getDatePicker().setMaxDate(System.currentTimeMillis()+60*60*1000*24*7);
         picker.show();
     }
     void initializer(int year, int month, int day,final int didf, final int pidf){

@@ -58,7 +58,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
     }
     private void setGender(){
         List<String> genderList = Gender.getInstance().getList();
-        genderList.add(0, "Not selected..");
+        genderList.add(0, "Any");
         // add the specializations to the spinner
         Spinner spinner = findViewById(R.id.spinner2);
         ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, genderList);
@@ -69,7 +69,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 String gender = parent.getItemAtPosition(position).toString();
-                if(gender=="Not selected.."){
+                if(gender=="Any"){
                     genderFilter=null;
                 }
                 else {
@@ -86,7 +86,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
     }
     private void setSpecialization(){
         List<String> specializationsList = Specialization.getList();
-        specializationsList.add(0, "Not selected..");
+        specializationsList.add(0, "Any");
         // add the specializations to the spinner
         Spinner spinner = findViewById(R.id.spinner);
         ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, specializationsList);
@@ -97,7 +97,7 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 String specName = parent.getItemAtPosition(position).toString();
-                if(specName=="Not selected.."){
+                if(specName=="Any"){
                     specializationFilter=null;
                 }
                 else {
@@ -118,7 +118,11 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
         // find the table layout
         TableLayout layout = (TableLayout) findViewById(R.id.doctorList);
         layout.removeAllViews();
-
+        if(ids.size()==0){
+            TextView t = new TextView(this);
+            t.setText("No doctors found");
+            layout.addView(t);
+        }
         for (int i : ids) {
             // create a table row
             TableRow tableRow = new TableRow(PatientBookAppointmentActivity.this);

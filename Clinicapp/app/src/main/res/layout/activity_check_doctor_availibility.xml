@@ -312,14 +312,14 @@
 
     <TextView
         android:id="@+id/textView3"
-        android:layout_width="0dp"
+        android:layout_width="145dp"
         android:layout_height="0dp"
-        android:layout_marginStart="96dp"
-        android:layout_marginLeft="96dp"
+        android:layout_marginStart="70dp"
+        android:layout_marginLeft="70dp"
         android:layout_marginTop="100dp"
         android:layout_marginEnd="10dp"
         android:layout_marginRight="10dp"
-        android:text="Select a date: "
+        android:text=">> Change a date: "
         android:textColor="@color/ActionBarTitleBackground"
         android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="@+id/SelectDate"
