@@ -38,7 +38,7 @@ public class DoctorLoginViewActivity extends AppCompatActivity implements LoginV
     @Override
     public void displayWrong(){
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage("Wrong email or password. Please try again").setTitle("LoginView failed");
+        builder.setMessage("Wrong email or password. Please try again").setTitle("Login failed");
         builder.setPositiveButton("OK",null);
         builder.show();
     }

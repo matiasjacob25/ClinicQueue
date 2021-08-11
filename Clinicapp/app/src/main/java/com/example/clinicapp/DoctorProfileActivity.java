@@ -2,6 +2,8 @@ package com.example.clinicapp;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -154,12 +156,20 @@ public class DoctorProfileActivity extends AppCompatActivity {
 
     // Leave clinic
     public void openSignInPageUponLeaving(View view) {
-        Intent intent = new Intent(this, MainActivity.class);
-        // Cancel appointments related to this doctor
-        int doctorID = AccountManager.obtainCurrentUser().getId();
-        DoctorDatabase.removeDoctor(doctorID);
-        startActivity(intent);
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage("Once you leave the clinic, you will no longer have access to this account.").setTitle("Warning");
+        builder.setPositiveButton("Stay",null);
+        builder.setPositiveButton("Leave clinic",
+                new DialogInterface.OnClickListener() {
+            public void onClick(DialogInterface dialog, int id) {
+                Intent intent = new Intent(DoctorProfileActivity.this, MainActivity.class);
+                // Cancel appointments related to this doctor
+                int doctorID = AccountManager.obtainCurrentUser().getId();
+                DoctorDatabase.removeDoctor(doctorID);
+                startActivity(intent);
+            }
+        } );
+         builder.show();
     }
-
 
 }

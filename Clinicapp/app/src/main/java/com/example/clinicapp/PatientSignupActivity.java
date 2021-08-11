@@ -95,8 +95,8 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
             // check if the user used . or / while entering their birthday
             String[] dates = dobPatient.split("/");
 
-            int month = Integer.parseInt(dates[0]);
-            int day = Integer.parseInt(dates[1]);
+            int day = Integer.parseInt(dates[0]);
+            int month = Integer.parseInt(dates[1]);
             int year = Integer.parseInt(dates[2]);
 
             // change the month and year to suit it to the Date class since it starts from 0 and 1900
