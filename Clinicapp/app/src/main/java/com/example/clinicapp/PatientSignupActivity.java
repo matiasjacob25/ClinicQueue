@@ -2,6 +2,7 @@ package com.example.clinicapp;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.content.Context;
 import android.content.Intent;
@@ -14,6 +15,8 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import com.google.android.material.snackbar.Snackbar;
 
 import java.util.Calendar;
 import java.util.Date;
@@ -32,6 +35,7 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
                 calendarViewer(birthdayDate);
             }
         });
+
     }
     private void calendarViewer(TextView birthdayDate){
         final Calendar cldr = Calendar.getInstance();
@@ -45,7 +49,10 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
                         birthdayDate.setText(day + "/" + (month + 1) + "/" + year);
                     }
                 }, year, month, day);
+        picker.getDatePicker().setMaxDate(System.currentTimeMillis());
         picker.show();
+        RadioGroup view=(RadioGroup)findViewById(R.id.radioGroup2);
+        view.check(R.id.radioButtonMale);
     }
     // for now gender selection
     @Override
@@ -53,7 +60,6 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
         //Gender gender;
         String gender = null;
         RadioGroup view=(RadioGroup)findViewById(R.id.radioGroup2);
-
         switch(view.getCheckedRadioButtonId()) {
             case R.id.radioButtonMale:
                     gender = "Male";
@@ -67,74 +73,74 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
         }
         return gender;
     }
-
+    void empty(String s){
+        // 1. Instantiate an <code><a href="/reference/android/app/AlertDialog.Builder.html">AlertDialog.Builder</a></code> with its constructor
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage(s+" can not be empty").setTitle("aa");
+        builder.create();
+    }
     @Override
     public void addUser(View view) {
         // create new Intent after signing up to go back to Log in page
         Intent intent = new Intent(this, PatientLoginActivity.class);
 
-        //add patient to the database
-        EditText fullNameEditText = (EditText) findViewById(R.id.patientName);
-        String fullName = fullNameEditText.getText().toString();
+        try {
+            EditText fullNameEditText = (EditText) findViewById(R.id.patientName);
+            String fullName = fullNameEditText.getText().toString();
 
-        // get the birthday
-        TextView birthdayDate = (TextView) findViewById(R.id.editTextDate);
-        String dobPatient = birthdayDate.getText().toString();
+            TextView birthdayDate = (TextView) findViewById(R.id.editTextDate);
+            String dobPatient = birthdayDate.getText().toString();
 
 
-        // check if the user used . or / while entering their birthday
-        String[] dates = null;
-        if (dobPatient.contains("/")) {
-            dates = dobPatient.split("/");
-        } else if (dobPatient.contains(".")){
-            dates = dobPatient.split(".");
-        } else {
-            Context context = getApplicationContext();
-            CharSequence m = "Please use a valid birthday format";
-            int duration = Toast.LENGTH_LONG;
-            Toast toast = Toast.makeText(context, m, duration);
-            toast.show();
-            Intent i = new Intent(this, PatientSignupActivity.class);
-            startActivity(i);
+            // check if the user used . or / while entering their birthday
+            String[] dates = dobPatient.split("/");
+            int month = Integer.parseInt(dates[0]);
+            int day = Integer.parseInt(dates[1]);
+            int year = Integer.parseInt(dates[2]);
+
+            // change the month and year to suit it to the Date class since it starts from 0 and 1900
+            month = month - 1;
+            year = year - 1900;
+
+            // get username and the password
+            EditText usernameEditText = (EditText) findViewById(R.id.patientSignupUsername);
+            String username = usernameEditText.getText().toString();
+            if(username.isEmpty()){
+                empty("Username");
+                return;
+            }
+
+            EditText passwordEditText = (EditText) findViewById(R.id.patientSignupPassword);
+            String password = passwordEditText.getText().toString();
+            if(password.isEmpty()){
+                empty("Password");
+                return;
+            }
+
+            // create the gender
+            Gender gender = new Gender(getGender(view));
+
+            // create the new Patient
+            Patient newPatient = new Patient(username, password, fullName, new Date(year, month, day), gender);
+
+            // check if the user can sign up
+            boolean checkAndAddPatient = ((SignupProcessor) PatientDatabase.getInstance()).signup(newPatient);
+
+            if (checkAndAddPatient) {
+                // return to the Patient Login page
+                Button patientButton = (Button) findViewById(R.id.buttonPatientSignup);
+                startActivity(intent);
+            } else {
+                Context context = getApplicationContext();
+                CharSequence m = "A patient with given username already exists";
+                int duration = Toast.LENGTH_LONG;
+                Toast toast = Toast.makeText(context, m, duration);
+                toast.show();
+            }
         }
-        int month = Integer.parseInt(dates[0]);
-        int day = Integer.parseInt(dates[1]);
-        int year = Integer.parseInt(dates[2]);
-
-        // change the month and year to suit it to the Date class since it starts from 0 and 1900
-        month = month - 1;
-        year = year - 1900;
-
-        // then calculate the age
-
-        // get username and the password
-        EditText usernameEditText = (EditText) findViewById(R.id.patientSignupUsername);
-        String username = usernameEditText.getText().toString();
-
-        EditText passwordEditText = (EditText) findViewById(R.id.patientSignupPassword);
-        String password = passwordEditText.getText().toString();
-
-        // create the gender
-        Gender gender = new Gender(getGender(view));
-
-        // create the new Patient
-        Patient newPatient = new Patient(username, password, fullName, 14, new Date(year,month,day),gender);
-
-        // check if the user can sign up
-        boolean checkAndAddPatient = ((SignupProcessor) PatientDatabase.getInstance()).signup(newPatient);
-
-        if(checkAndAddPatient){
-            // return to the Patient Login page
-            Button patientButton = (Button) findViewById(R.id.buttonPatientSignup);
-            startActivity(intent);
-        }
-        else{
-            //when signup is failed bc the username is already in use
-
-            // password rules??????
-
+        catch(Exception e){
             Context context = getApplicationContext();
-            CharSequence m = "A patient with given username already exists";
+            CharSequence m = "Invalid inputs";
             int duration = Toast.LENGTH_LONG;
             Toast toast = Toast.makeText(context, m, duration);
             toast.show();
