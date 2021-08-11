@@ -57,7 +57,7 @@
             <TableLayout
                 android:id="@+id/tableOne"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="wrap_content" />
         </LinearLayout>
     </ScrollView>
 
@@ -80,7 +80,7 @@
             <TableLayout
                 android:id="@+id/tableTwo"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="wrap_content" />
         </LinearLayout>
     </ScrollView>
 
