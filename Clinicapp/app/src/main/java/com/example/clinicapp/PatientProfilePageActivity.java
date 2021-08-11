@@ -35,6 +35,17 @@ public class PatientProfilePageActivity extends AppCompatActivity {
         // find the table layout
         TableLayout layout = (TableLayout) findViewById(R.id.tableOne);
 
+        // table layout
+        TableLayout.LayoutParams tableRowParams=
+                new TableLayout.LayoutParams
+                        (TableLayout.LayoutParams.FILL_PARENT,TableLayout.LayoutParams.WRAP_CONTENT);
+        int topMargin=10;
+        int leftMargin=0;
+        int rightMargin=0;
+        int bottomMargin=10;
+        tableRowParams.setMargins(leftMargin, topMargin, rightMargin, bottomMargin);
+
+
         // add each upcoming appointment to the table
         for (PatientAppointmentService appointment : appointments) {
             // create a table row
@@ -71,7 +82,8 @@ public class PatientProfilePageActivity extends AppCompatActivity {
             // add TextViews to the row
             tableRow.addView(textViewDate);
             tableRow.addView(textViewDoctor);
-            // then add the row to the layout
+            tableRow.setLayoutParams(tableRowParams);
+            tableRow.setBackgroundColor(getResources().getColor(R.color.tableBackground));            // then add the row to the layout
             layout.addView(tableRow);
         }
 
@@ -118,18 +130,8 @@ public class PatientProfilePageActivity extends AppCompatActivity {
             // add TextViews to the row
             tableRow.addView(textViewDate);
             tableRow.addView(textViewDoctor);
-
-            TableLayout.LayoutParams tableRowParams=
-                    new TableLayout.LayoutParams
-                            (TableLayout.LayoutParams.FILL_PARENT,TableLayout.LayoutParams.WRAP_CONTENT);
-            int topMargin=10;
-            int leftMargin=0;
-            int rightMargin=0;
-            int bottomMargin=10;
-            tableRowParams.setMargins(leftMargin, topMargin, rightMargin, bottomMargin);
+            tableRow.setBackgroundColor(getResources().getColor(R.color.tableBackground));            // then add the row to the layout
             tableRow.setLayoutParams(tableRowParams);
-
-
             // then add the row to the layout
             layoutPrev.addView(tableRow);
         }
