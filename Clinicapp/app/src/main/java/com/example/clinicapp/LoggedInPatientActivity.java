@@ -19,32 +19,38 @@ public class LoggedInPatientActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // change the title to back to use it as a back function
         setTitle("Back");
         setContentView(R.layout.activity_logged_in_patient);
 
-        // find the patient
-        Patient curPatient = (Patient)AccountManager.obtainCurrentUser();
+        // get the current patient from the account manager
+        Patient curPatient = (Patient) AccountManager.obtainCurrentUser();
 
-        // add a welcome message for the logged in user
-        TextView loginInfo=(TextView)findViewById(R.id.patientLoginInfo);
+        // login info changed to logout function by Koichi
+        TextView loginInfo = (TextView) findViewById(R.id.patientLoginInfo);
         loginInfo.setText("> logout");
         loginInfo.setTextSize(16);
         loginInfo.setTextColor(getResources().getColor(R.color.userHi));
 
-        /*
-        //add onClick function on welcome message for current patient
-        loginInfo.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                openPatientProfile(view);
-            }
-        });*/
+        // add a welcome message for the patient
+        TextView welcomeMessage=(TextView)findViewById(R.id.patientWelcomeMessage);
+        welcomeMessage.setText("Hi " + curPatient.getName());
 
         // get the upcoming appointments
         List<PatientAppointmentService> appointments = curPatient.getUpcomingAppointments();
 
         // find the table layout
         TableLayout layout = (TableLayout) findViewById(R.id.appointmentList);
+
+        // add table layout margins for each row
+        TableLayout.LayoutParams tableRowParams=
+                new TableLayout.LayoutParams
+                        (TableLayout.LayoutParams.FILL_PARENT,TableLayout.LayoutParams.WRAP_CONTENT);
+        int topMargin=10;
+        int leftMargin=0;
+        int rightMargin=0;
+        int bottomMargin=10;
+        tableRowParams.setMargins(leftMargin, topMargin, rightMargin, bottomMargin);
 
         // add each upcoming appointment to the table
         for (PatientAppointmentService appointment : appointments) {
@@ -76,37 +82,26 @@ public class LoggedInPatientActivity extends AppCompatActivity {
             textViewDoctor.setPadding(10,30,10,20);
             textViewDoctor.setTextColor(Color.parseColor("#FF0A66B6"));
 
-
-            //textViewDate.setOnClickListener();
-            //textViewDoctor.setOnClickListener();
-
             // add TextViews to the row
             tableRow.addView(textViewDate);
             tableRow.addView(textViewDoctor);
-            // then add the row to the layout
             tableRow.setBackgroundColor(getResources().getColor(R.color.tableBackground));
-
-            TableLayout.LayoutParams tableRowParams=
-                    new TableLayout.LayoutParams
-                            (TableLayout.LayoutParams.FILL_PARENT,TableLayout.LayoutParams.WRAP_CONTENT);
-            int topMargin=10;
-            int leftMargin=0;
-            int rightMargin=0;
-            int bottomMargin=10;
-            tableRowParams.setMargins(leftMargin, topMargin, rightMargin, bottomMargin);
             tableRow.setLayoutParams(tableRowParams);
 
+            // then add the row to the layout
             layout.addView(tableRow);
         }
 
     }
 
+    // this method opens the PatientBookAppointmentActivity for the user to filter Doctors
     public void openBookAppointment(View view) {
         Intent intent = new Intent(this, PatientBookAppointmentActivity.class);
         startActivity(intent);
     }
-    
-    public void openPatientProfilePage(View view) {
+
+    // this method opens the PatientProfilePageActivity for the user to
+    public void logoutFromPatient(View view) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setMessage("You have logged out from "+AccountManager.obtainCurrentUser().getUsername()).setTitle("Logout");
         builder.show();
@@ -114,7 +109,9 @@ public class LoggedInPatientActivity extends AppCompatActivity {
         Intent intent = new Intent(this, PatientLoginViewActivity.class);
         startActivity(intent);
     }
-    public void openPatientProfilePage2(View view) {
+
+    // this method opens the PatientProfilePageActivity for user to see all of their appointments
+    public void openPatientProfilePage(View view) {
         Intent intent = new Intent(this, PatientProfilePageActivity.class);
         startActivity(intent);
     }
