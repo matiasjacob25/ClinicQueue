@@ -7,6 +7,7 @@ import android.app.DatePickerDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.DatePicker;
@@ -74,7 +75,6 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
         return gender;
     }
     void empty(String s){
-        // 1. Instantiate an <code><a href="/reference/android/app/AlertDialog.Builder.html">AlertDialog.Builder</a></code> with its constructor
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setMessage(s+" can not be empty").setTitle("aa");
         builder.create();
@@ -87,13 +87,20 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
         try {
             EditText fullNameEditText = (EditText) findViewById(R.id.patientName);
             String fullName = fullNameEditText.getText().toString();
-
+            if(fullName.isEmpty()){
+                empty("Name");
+                return;
+            }
             TextView birthdayDate = (TextView) findViewById(R.id.editTextDate);
             String dobPatient = birthdayDate.getText().toString();
-
+            if(!dobPatient.contains("/")){
+                empty("Date");
+                return;
+            }
 
             // check if the user used . or / while entering their birthday
             String[] dates = dobPatient.split("/");
+
             int month = Integer.parseInt(dates[0]);
             int day = Integer.parseInt(dates[1]);
             int year = Integer.parseInt(dates[2]);
@@ -135,6 +142,7 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
                 CharSequence m = "A patient with given username already exists";
                 int duration = Toast.LENGTH_LONG;
                 Toast toast = Toast.makeText(context, m, duration);
+                toast.setGravity(Gravity.TOP| Gravity.CENTER_HORIZONTAL, 0, 0);
                 toast.show();
             }
         }
