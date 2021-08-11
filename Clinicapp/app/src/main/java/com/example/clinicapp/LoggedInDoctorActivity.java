@@ -45,6 +45,7 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
             // get Patient's name
             Patient curPatient = appointment.getPatient();
             String curName = curPatient.getName();
+            int pid = curPatient.getId();
             String startTime = appointment.getStartTime().toString();
             //String endTime = appointment.getEndTime().toString();
 
@@ -63,8 +64,13 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
             textViewPatient.setPadding(10,30,10,20);
             textViewPatient.setTextColor(Color.parseColor("#FF0A66B6"));
 
-            //textViewDate.setOnClickListener();
-            //textViewPatient.setOnClickListener();
+            // open the Patient's info page when clicked
+            textViewPatient.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    openPatientInfoPage(pid);
+                }
+            });
 
             // add TextViews to the row
             tableRow.addView(textViewDate);
@@ -88,6 +94,13 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
 
     public void openDoctorSchedule(View view) {
         Intent intent = new Intent(this, DoctorScheduleActivity.class);
+        startActivity(intent);
+    }
+
+    // open the Patient's info page when clicked
+    public void openPatientInfoPage(int pid) {
+        Intent intent = new Intent(this, PatientInfoActivity.class);
+        intent.putExtra("ID", pid);
         startActivity(intent);
     }
 }
