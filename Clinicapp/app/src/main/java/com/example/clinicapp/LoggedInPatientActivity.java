@@ -75,6 +75,9 @@ public class LoggedInPatientActivity extends AppCompatActivity {
             textViewDoctor.setPadding(10,30,10,20);
             textViewDoctor.setTextColor(Color.parseColor("#FF0A66B6"));
 
+
+
+
             //textViewDate.setOnClickListener();
             //textViewDoctor.setOnClickListener();
 
@@ -82,6 +85,7 @@ public class LoggedInPatientActivity extends AppCompatActivity {
             tableRow.addView(textViewDate);
             tableRow.addView(textViewDoctor);
             // then add the row to the layout
+            tableRow.setBackgroundColor(getResources().getColor(R.color.DoctorElementBackgroundColor));
             layout.addView(tableRow);
         }
 
