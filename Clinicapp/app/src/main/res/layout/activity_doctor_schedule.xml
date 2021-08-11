@@ -15,6 +15,7 @@
         android:layout_marginTop="48dp"
         android:layout_marginEnd="32dp"
         android:layout_marginRight="32dp"
+        android:onClick="openLogoutPage"
         android:textColor="#333333"
         android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -34,11 +35,11 @@
 
     <ScrollView
         android:id="@+id/scrollView5"
-        android:layout_width="343dp"
-        android:layout_height="242dp"
+        android:layout_width="364dp"
+        android:layout_height="0dp"
         android:layout_marginStart="16dp"
         android:layout_marginLeft="16dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginRight="16dp"
         android:layout_marginBottom="48dp"
@@ -60,14 +61,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_marginBottom="10sp"
-                    android:background="#41673AB7">
+                    android:background="#DC47A3F6">
 
                     <TextView
-                        android:id="@+id/textView33"
+                        android:id="@+id/time1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingLeft="5sp"
-                        android:text="9:00 - 10:00am" />
+                        android:text="9:00 - 10:00am"
+                        android:textColor="@color/white" />
 
                     <TextView
                         android:id="@+id/nineSchedule"
@@ -82,14 +84,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_marginBottom="10sp"
-                    android:background="#41673AB7">
+                    android:background="#DC47A3F6">
 
                     <TextView
-                        android:id="@+id/textView34"
+                        android:id="@+id/time2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingLeft="5sp"
-                        android:text="10:00 - 11:00am" />
+                        android:text="10:00 - 11:00am"
+                        android:textColor="@color/white" />
 
                     <TextView
                         android:id="@+id/tenSchedule"
@@ -104,14 +107,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_marginBottom="10sp"
-                    android:background="#41673AB7">
+                    android:background="#DC47A3F6">
 
                     <TextView
-                        android:id="@+id/textView35"
+                        android:id="@+id/time3"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingLeft="5sp"
-                        android:text="11:00am - 12:00pm" />
+                        android:text="11:00am - 12:00pm"
+                        android:textColor="@color/white" />
 
                     <TextView
                         android:id="@+id/elevenSchedule"
@@ -127,14 +131,15 @@
                     android:layout_height="match_parent"
                     android:layout_marginBottom="10sp"
                     android:layout_weight="1"
-                    android:background="#41673AB7">
+                    android:background="#DC47A3F6">
 
                     <TextView
-                        android:id="@+id/textView36"
+                        android:id="@+id/time4"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingLeft="5sp"
-                        android:text="12:00 - 1:00pm" />
+                        android:text="12:00 - 1:00pm"
+                        android:textColor="@color/white" />
 
                     <TextView
                         android:id="@+id/twelveSchedule"
@@ -151,14 +156,15 @@
                     android:layout_height="match_parent"
                     android:layout_marginBottom="10sp"
                     android:layout_weight="1"
-                    android:background="#41673AB7">
+                    android:background="#DC47A3F6">
 
                     <TextView
-                        android:id="@+id/textView99"
+                        android:id="@+id/time5"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingLeft="5sp"
-                        android:text="1:00 - 2:00pm" />
+                        android:text="1:00 - 2:00pm"
+                        android:textColor="@color/white" />
 
                     <TextView
                         android:id="@+id/oneSchedule"
@@ -175,14 +181,15 @@
                     android:layout_height="match_parent"
                     android:layout_marginBottom="10sp"
                     android:layout_weight="1"
-                    android:background="#41673AB7">
+                    android:background="#DC47A3F6">
 
                     <TextView
-                        android:id="@+id/textView97"
+                        android:id="@+id/time6"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingLeft="5sp"
-                        android:text="2:00 - 3:00pm" />
+                        android:text="2:00 - 3:00pm"
+                        android:textColor="@color/white" />
 
                     <TextView
                         android:id="@+id/twoSchedule"
@@ -199,14 +206,15 @@
                     android:layout_height="match_parent"
                     android:layout_marginBottom="10sp"
                     android:layout_weight="1"
-                    android:background="#41673AB7">
+                    android:background="#DC47A3F6">
 
                     <TextView
-                        android:id="@+id/textView95"
+                        android:id="@+id/time7"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingLeft="5sp"
-                        android:text="3:00 - 4:00pm" />
+                        android:text="3:00 - 4:00pm"
+                        android:textColor="@color/white" />
 
                     <TextView
                         android:id="@+id/threeSchedule"
@@ -223,14 +231,15 @@
                     android:layout_height="match_parent"
                     android:layout_marginBottom="10sp"
                     android:layout_weight="1"
-                    android:background="#41673AB7">
+                    android:background="#DC47A3F6">
 
                     <TextView
-                        android:id="@+id/textView93"
+                        android:id="@+id/time8"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingLeft="5sp"
-                        android:text="4:00 - 5:00pm" />
+                        android:text="4:00 - 5:00pm"
+                        android:textColor="@color/white" />
 
                     <TextView
                         android:id="@+id/fourSchedule"
@@ -251,7 +260,7 @@
     <TextView
         android:id="@+id/textView39"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
         android:layout_marginStart="16dp"
         android:layout_marginLeft="16dp"
         android:layout_marginTop="16dp"

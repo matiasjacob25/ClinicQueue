@@ -11,6 +11,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getSupportActionBar().hide();
         setContentView(R.layout.activity_main);
         DataSaver.load(PatientDatabase.getInstance());
         DataSaver.load(DoctorDatabase.getInstance());
@@ -29,13 +30,13 @@ public class MainActivity extends AppCompatActivity {
     //added by Onur
     //OpenActivity interface?
     public void openPatientLogin(View view) {
-        Intent intent = new Intent(this, PatientLoginActivity.class);
+        Intent intent = new Intent(this, PatientLoginViewActivity.class);
         Button patientButton = (Button) findViewById(R.id.buttonPatient);
         startActivity(intent);
     }
 
     public void openDoctorLogin(View view) {
-        Intent intent = new Intent(this, DoctorLoginActivity.class);
+        Intent intent = new Intent(this, DoctorLoginViewActivity.class);
         Button patientButton = (Button) findViewById(R.id.buttonDoctor);
         startActivity(intent);
     }

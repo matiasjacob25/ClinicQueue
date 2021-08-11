@@ -9,9 +9,13 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.ClinicApp">
-        <activity android:name=".CheckDoctorAvailibility"
+        <activity android:name=".PatientProfilePageActivity"
+            android:exported="true"
+            android:parentActivityName=".LoggedInPatientActivity" />
+        <activity
+            android:name=".CheckDoctorAvailibility"
             android:parentActivityName=".PatientBookAppointmentActivity" />
-        <activity android:name=".DoctorInfoActivity"></activity>
+        <activity android:name=".DoctorInfoActivity" />
         <activity android:name=".PatientInfoActivity" />
         <activity
             android:name=".DoctorScheduleActivity"
@@ -20,7 +24,7 @@
         <activity
             android:name=".LoggedInDoctorActivity"
             android:exported="true"
-            android:parentActivityName=".DoctorLoginActivity" />
+            android:parentActivityName=".DoctorLoginViewActivity" />
         <activity
             android:name=".PatientBookAppointmentActivity"
             android:exported="true"
@@ -28,21 +32,21 @@
         <activity
             android:name=".LoggedInPatientActivity"
             android:exported="true"
-            android:parentActivityName=".PatientLoginActivity" />
+            android:parentActivityName=".PatientLoginViewActivity" />
         <activity
             android:name=".PatientSignupActivity"
             android:label="@string/title_activity_patient_signup"
-            android:parentActivityName=".PatientLoginActivity" />
+            android:parentActivityName=".PatientLoginViewActivity" />
         <activity
-            android:name=".PatientLoginActivity"
+            android:name=".PatientLoginViewActivity"
             android:label="@string/title_activity_patient_login"
             android:parentActivityName=".MainActivity" />
         <activity
             android:name=".DoctorSignupActivity"
             android:label="@string/title_activity_doctor_signup"
-            android:parentActivityName=".DoctorLoginActivity" />
+            android:parentActivityName=".DoctorLoginViewActivity" />
         <activity
-            android:name=".DoctorLoginActivity"
+            android:name=".DoctorLoginViewActivity"
             android:label="@string/title_activity_doctor_login"
             android:parentActivityName=".MainActivity" />
         <activity
@@ -55,6 +59,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <meta-data
+            android:name="preloaded_fonts"
+            android:resource="@array/preloaded_fonts" />
     </application>
 
 </manifest>
