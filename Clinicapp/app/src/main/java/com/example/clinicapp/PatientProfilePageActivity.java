@@ -26,7 +26,7 @@ public class PatientProfilePageActivity extends AppCompatActivity {
 
         // add a welcome message for the logged in user
         TextView loginInfo=(TextView) findViewById(R.id.patientNameProfile);
-        loginInfo.setText("Hi, " + curPatient.getUsername());
+        loginInfo.setText(curPatient.getUsername());
         loginInfo.setTextSize(16);
 
         // get the upcoming appointments

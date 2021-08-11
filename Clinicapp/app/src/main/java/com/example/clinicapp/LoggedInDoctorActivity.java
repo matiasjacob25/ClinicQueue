@@ -36,8 +36,6 @@ public class LoggedInDoctorActivity extends AppCompatActivity {
         // find the table layout
         TableLayout layout = (TableLayout) findViewById(R.id.appointmentList);
 
-
-
         for (DoctorAppointmentService appointment : appointments) {
             // create a table row
             TableRow tableRow = new TableRow(LoggedInDoctorActivity.this);

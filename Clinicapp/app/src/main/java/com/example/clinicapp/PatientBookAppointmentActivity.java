@@ -162,4 +162,9 @@ public class PatientBookAppointmentActivity extends AppCompatActivity {
         intent.putExtra("ID", did);
         startActivity(intent);
     }
+
+    public void openPatientProfilePage(View view) {
+        Intent intent = new Intent(this, PatientProfilePageActivity.class);
+        startActivity(intent);
+    }
 }
