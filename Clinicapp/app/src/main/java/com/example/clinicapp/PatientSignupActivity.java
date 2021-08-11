@@ -36,7 +36,8 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
                 calendarViewer(birthdayDate);
             }
         });
-
+        RadioGroup view=(RadioGroup)findViewById(R.id.radioGroup2);
+        view.check(R.id.radioButtonMale);
     }
     private void calendarViewer(TextView birthdayDate){
         final Calendar cldr = Calendar.getInstance();
@@ -52,8 +53,6 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
                 }, year, month, day);
         picker.getDatePicker().setMaxDate(System.currentTimeMillis());
         picker.show();
-        RadioGroup view=(RadioGroup)findViewById(R.id.radioGroup2);
-        view.check(R.id.radioButtonMale);
     }
     // for now gender selection
     @Override
@@ -76,8 +75,8 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
     }
     void empty(String s){
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage(s+" can not be empty").setTitle("aa");
-        builder.create();
+        builder.setMessage(s+" can not be empty").setTitle("Invalid input");
+        builder.show();
     }
     @Override
     public void addUser(View view) {
@@ -138,20 +137,15 @@ public class PatientSignupActivity extends AppCompatActivity implements SignUp {
                 Button patientButton = (Button) findViewById(R.id.buttonPatientSignup);
                 startActivity(intent);
             } else {
-                Context context = getApplicationContext();
-                CharSequence m = "A patient with given username already exists";
-                int duration = Toast.LENGTH_LONG;
-                Toast toast = Toast.makeText(context, m, duration);
-                toast.setGravity(Gravity.TOP| Gravity.CENTER_HORIZONTAL, 0, 0);
-                toast.show();
+                AlertDialog.Builder builder = new AlertDialog.Builder(this);
+                builder.setMessage("A patient with given username already exists").setTitle("Invalid username");
+                builder.show();
             }
         }
         catch(Exception e){
-            Context context = getApplicationContext();
-            CharSequence m = "Invalid inputs";
-            int duration = Toast.LENGTH_LONG;
-            Toast toast = Toast.makeText(context, m, duration);
-            toast.show();
+            AlertDialog.Builder builder = new AlertDialog.Builder(this);
+            builder.setMessage("Invalid inputs").setTitle("Error occurred");
+            builder.show();
         }
     }
 
