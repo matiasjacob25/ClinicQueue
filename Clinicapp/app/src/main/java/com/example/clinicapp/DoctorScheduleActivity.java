@@ -32,7 +32,14 @@ public class DoctorScheduleActivity extends AppCompatActivity {
 
         // other stuff to comment later
         final int didf=d.getId();
-        initializer(-1, -1, -1, didf);
+
+        final Calendar cldr = Calendar.getInstance();
+        int day = cldr.get(Calendar.DAY_OF_MONTH);
+        int month = cldr.get(Calendar.MONTH);
+        int year = cldr.get(Calendar.YEAR);
+
+
+        initializer(year, month, day, didf);
         CalendarView c=(CalendarView)findViewById(R.id.calendarView);
         c.setOnDateChangeListener(new CalendarView.OnDateChangeListener(){
             @Override
@@ -41,6 +48,7 @@ public class DoctorScheduleActivity extends AppCompatActivity {
                 initializer(year,month,day,didf);
             }
         });
+        c.setMinDate(System.currentTimeMillis());
     }
     void call(int status){
         Intent a = new Intent(DoctorScheduleActivity.this, PatientInfoActivity.class);
