@@ -3,16 +3,10 @@ package com.example.clinicapp;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.TableLayout;
-import android.widget.TableRow;
+import android.widget.Button;
 import android.widget.TextView;
-
-import org.w3c.dom.Text;
-
-import java.util.List;
 
 public class DoctorProfileActivity extends AppCompatActivity {
 
@@ -29,21 +23,45 @@ public class DoctorProfileActivity extends AppCompatActivity {
         TextView loginInfo = (TextView) findViewById(R.id.doctorName);
         loginInfo.setText(currDoctor.getUsername());
         loginInfo.setTextSize(16);
+
+        Button scheduledAppts = (Button) findViewById(R.id.scheduledAppointments);
+        scheduledAppts.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                // Do something in response to button click
+                openScheduledApptsPage(currDoctor.getId());
+            }
+        });
+
+        // TO-DO: CREATE CANCELLED APPOINTMENTS AND DISPLAY PATIENTS PAGE
+
+        Button cancelledAppts = (Button) findViewById(R.id.cancelledAppointments);
+        cancelledAppts.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                // Do something in response to button click
+                openCancelledApptPage(currDoctor.getId());
+            }
+        });
+
+        Button displayPatients = (Button) findViewById(R.id.myPatients);
+        displayPatients.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                // Do something in response to button click
+                openPatientDisplay(currDoctor.getId());
+            }
+        });
     }
 
 
-    // Past Appts
-    public void openPrevApptPage(int doctorID) {
-        Intent intent = new Intent(this, DoctorPrevApptPageActivity.class);
+    // Past and Upcoming Appts
+    public void openScheduledApptsPage(int doctorID) {
+        Intent intent = new Intent(this, DoctorScheduledApptPageActivity.class);
         intent.putExtra("ID", doctorID);
         startActivity(intent);
     }
-    // Upcoming Appts
-    public void openUpcomingApptPage(int doctorID) {
-        Intent intent = new Intent(this, DoctorFutureApptPageActivity.class);
-        intent.putExtra("ID", doctorID);
-        startActivity(intent);
-    }
+
     // Cancelled Appts
     public void openCancelledApptPage(int doctorID) {
         Intent intent = new Intent(this, DoctorCancelledApptPageActivity.class);
@@ -74,4 +92,6 @@ public class DoctorProfileActivity extends AppCompatActivity {
         DoctorDatabase.removeDoctor(doctorID);
         startActivity(intent);
     }
+
+
 }

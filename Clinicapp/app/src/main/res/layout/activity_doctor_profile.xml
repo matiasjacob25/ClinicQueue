@@ -7,11 +7,10 @@
     tools:context=".DoctorProfileActivity">
 
     <TextView
-        android:id="@+id/doctorName2"
+        android:id="@+id/doctorNameProfile"
         android:layout_width="wrap_content"
         android:layout_height="0dp"
         android:layout_marginTop="48dp"
-        android:text="doctorName"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
@@ -29,32 +28,21 @@
         app:layout_constraintTop_toBottomOf="@+id/cancelledAppointments" />
 
     <Button
-        android:id="@+id/pastAppointments"
+        android:id="@+id/scheduledAppointments"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="48dp"
-        android:text="Past Appointments"
+        android:text="Scheduled Appointments"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/doctorName2" />
-
-    <Button
-        android:id="@+id/upcomingAppointments"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Upcoming Appointments"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/pastAppointments" />
+        app:layout_constraintTop_toBottomOf="@+id/doctorNameProfile" />
 
     <Button
         android:id="@+id/logout"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="64dp"
+        android:layout_marginTop="96dp"
         android:onClick="openSignInPageUponLogout"
         android:text="Log Out"
         app:layout_constraintEnd_toEndOf="parent"
@@ -71,7 +59,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/upcomingAppointments" />
+        app:layout_constraintTop_toBottomOf="@+id/scheduledAppointments" />
 
     <Button
         android:id="@+id/button6"
