@@ -9,9 +9,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.ClinicApp">
-        <activity android:name=".DoctorScheduledApptPageActivity"></activity>
+        <activity android:name=".DoctorCancelledApptActivity"></activity>
+        <activity android:name=".DoctorScheduledApptPageActivity" />
         <activity android:name=".DoctorPatientDisplayActivity" />
-        <activity android:name=".DoctorCancelledApptPageActivity" />
         <activity android:name=".DoctorProfileActivity" />
         <activity
             android:name=".CheckDoctorAvailibility"

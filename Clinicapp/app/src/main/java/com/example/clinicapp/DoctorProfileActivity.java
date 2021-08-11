@@ -26,7 +26,7 @@ public class DoctorProfileActivity extends AppCompatActivity {
 
     // Cancelled Appts
     public void openCancelledApptPage(View view) {
-        Intent intent = new Intent(this, DoctorCancelledApptPageActivity.class);
+        Intent intent = new Intent(this, DoctorCancelledApptActivity.class);
         startActivity(intent);
     }
 

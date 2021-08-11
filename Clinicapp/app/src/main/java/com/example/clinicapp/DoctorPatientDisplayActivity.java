@@ -39,7 +39,7 @@ public class DoctorPatientDisplayActivity extends AppCompatActivity {
             TextView textViewPatient = new TextView(DoctorPatientDisplayActivity.this);
             textViewPatient.setText("Patient " + currName);
 
-            // add onClick function on the welcome message for the logged in user
+            // add onClick function for each patient
             textViewPatient.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
