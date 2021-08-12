@@ -54,7 +54,7 @@ public class AppointmentService implements Serializable, Comparable<AppointmentS
         Date a =getStartTime();
         int year=a.getYear()+1900;
         int month=a.getMonth()+1;
-        int day=a.getDay();
+        int day=a.getDate();
         int hour=a.getHours();
         return day+"/"+month+"/"+year+", "+hour+":00 - "+(hour+1)+":00";
     }

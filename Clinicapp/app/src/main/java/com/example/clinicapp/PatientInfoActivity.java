@@ -17,7 +17,7 @@ public class PatientInfoActivity extends AppCompatActivity {
     private String getB(Date a){
         int year=a.getYear()+1900;
         int month=a.getMonth()+1;
-        int day=a.getDay();
+        int day=a.getDate();
         return day+"/"+month+"/"+year;
     }
     @Override
